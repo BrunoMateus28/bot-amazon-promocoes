@@ -219,6 +219,7 @@ async def postar_tiktok(ctx, legenda, video, marca, dry=False, privado=False):
     await page.locator('input[type="file"]').first.set_input_files(video)
     editor = page.locator('div[contenteditable="true"]').first
     await editor.wait_for(timeout=90000)
+    await page.evaluate("document.getElementById('react-joyride-portal')?.remove()")
     await editor.click()
     await page.keyboard.press("Control+A")
     await page.keyboard.press("Delete")
