@@ -5,12 +5,13 @@ import os
 import random
 import re
 import time
+from datetime import datetime
 
 from bs4 import BeautifulSoup
 from curl_cffi import requests
 from curl_cffi.requests import AsyncSession
 
-CONCORRENCIA = int(os.getenv("COLETA_CONCORRENCIA", "4"))
+CONCORRENCIA = int(os.getenv("COLETA_CONCORRENCIA", "3"))
 POR_RODADA = int(os.getenv("COLETA_POR_RODADA", "80"))
 ORCAMENTO_SEG = int(os.getenv("COLETA_ORCAMENTO_MIN", "25")) * 60
 
@@ -93,53 +94,89 @@ def parse_preco(html, asin):
     return float(m.group(1)) if m else None
 
 
-async def _coletar_um(s, sem, item, asins):
+URL_BUSCA = "https://www.amazon.com.br/s?k={asin}&rh=p_6%3AA1ZZFT5FULY4LN"  # só vendido e entregue pela Amazon
+
+
+def _eh_bloqueio(r):
+    if r.status_code in (429, 503):
+        return True
+    c = r.content or b""
+    return b"validateCaptcha" in c or b"Digite os caracteres" in c
+
+
+async def _coletar_um(s, sem, item, asins, recentes):
+    """Devolve (id, asin, preco, status). status: ok | sem_estoque | bloqueio | erro.
+    sem_estoque = página válida (200) sem preço no filtro da Amazon: NÃO é bloqueio."""
     async with sem:
-        asin = asins.get(item["id"])
-        preco = None
+        asin, preco, status = asins.get(item["id"]), None, "erro"
         try:
             if not asin:
                 r = await s.get(item["url"], timeout=15, allow_redirects=True)
                 asin = extrair_asin(str(r.url))
                 if not asin:
-                    return item["id"], None, None
-            for _ in range(2):
-                r = await s.get(
-                    f"https://www.amazon.com.br/s?k={asin}&rh=p_6%3AA1ZZFT5FULY4LN", timeout=15)
-                if r.status_code == 200:
-                    preco = parse_preco(r.content, asin)
-                    break
-                if r.status_code in (429, 503):
+                    return item["id"], None, None, "erro"
+            # livro que tinha preço há poucos dias ganha uma tentativa extra (página degradada passageira)
+            tentativas = 3 if item["id"] in recentes else 2
+            for i in range(tentativas):
+                r = await s.get(URL_BUSCA.format(asin=asin), timeout=15)
+                if _eh_bloqueio(r):
+                    status = "bloqueio"
                     await asyncio.sleep(random.uniform(8, 15))
-                else:
+                    continue
+                if r.status_code != 200:
+                    status = "erro"
                     await asyncio.sleep(random.uniform(3, 6))
+                    continue
+                preco = parse_preco(r.content, asin)
+                if preco:
+                    status = "ok"
+                    break
+                status = "sem_estoque"
+                if item["id"] in recentes and i < tentativas - 1:
+                    await asyncio.sleep(random.uniform(4, 8))
+                    continue
+                break
         except Exception:
-            pass
+            status = "erro"
         await asyncio.sleep(random.uniform(1.0, 2.5))
-        return item["id"], asin, preco
+        return item["id"], asin, preco, status
 
 
-async def coletar_lotes(ofertas, asins, checagens):
-    """Gera listas de (item, asin, preco). Mais antigos primeiro, limite de livros e de tempo.
-    Se a Amazon começar a bloquear (3 lotes seguidos sem nenhum preço), encerra a rodada."""
+def _lote_suspeito(resultados, recentes):
+    """Um lote só é 'ruim' (sinal de bloqueio) se NENHUM item deu certo e todos os que falharam
+    eram bloqueio/erro, ou eram livros que tinham preço há poucos dias. Livro importado ou
+    esgotado, que nunca teve preço, é esperado e não conta."""
+    return all(st in ("bloqueio", "erro") or (st == "sem_estoque" and it["id"] in recentes)
+               for it, _asin, _p, st in resultados)
+
+
+async def coletar_lotes(ofertas, asins, checagens, adiar=None, recentes=None):
+    """Gera listas de (item, asin, preco, status). Pula livros adiados (sem estoque), mais antigos
+    primeiro, com limite de livros e de tempo. Só encerra a rodada diante de bloqueio de verdade."""
+    adiar, recentes = adiar or {}, recentes or set()
     inicio = time.time()
-    sem = asyncio.Semaphore(CONCORRENCIA)
-    fila = sorted(ofertas, key=lambda o: checagens.get(o["id"], ""))[:POR_RODADA]
+    agora = datetime.now().isoformat(timespec="seconds")
+    elegiveis = [o for o in ofertas if adiar.get(o["id"], {}).get("ate", "") <= agora]
+    print(f"Elegíveis: {len(elegiveis)} de {len(ofertas)} ({len(ofertas) - len(elegiveis)} adiados por falta de estoque)")
+    fila = sorted(elegiveis, key=lambda o: checagens.get(o["id"], ""))[:POR_RODADA]
     por_id = {o["id"]: o for o in fila}
+    sem = asyncio.Semaphore(CONCORRENCIA)
     tam = CONCORRENCIA * 2
     lotes_ruins = 0
-    async with AsyncSession(impersonate="chrome") as s:
-        for i in range(0, len(fila), tam):
-            if time.time() - inicio > ORCAMENTO_SEG:
-                print("⏱️ Orçamento de tempo da rodada esgotado. Segue na próxima.")
-                break
-            lote = fila[i:i + tam]
-            res = await asyncio.gather(*(_coletar_um(s, sem, o, asins) for o in lote))
-            lotes_ruins = lotes_ruins + 1 if all(p is None for _, _, p in res) else 0
-            yield [(por_id[iid], asin, preco) for iid, asin, preco in res]
-            if lotes_ruins >= 3:
-                print("🚧 Amazon parece estar bloqueando. Encerrando a rodada.")
-                break
+    for i in range(0, len(fila), tam):
+        if time.time() - inicio > ORCAMENTO_SEG:
+            print("⏱️ Orçamento de tempo da rodada esgotado. Segue na próxima.")
+            break
+        lote = fila[i:i + tam]
+        async with AsyncSession(impersonate="chrome") as s:   # sessão nova por lote: não acumula cookies
+            res = await asyncio.gather(*(_coletar_um(s, sem, o, asins, recentes) for o in lote))
+        res = [(por_id[iid], asin, preco, st) for iid, asin, preco, st in res]
+        lotes_ruins = lotes_ruins + 1 if _lote_suspeito(res, recentes) else 0
+        yield res
+        if lotes_ruins >= 3:
+            print("🚧 3 lotes seguidos sem sucesso em livros que tinham preço (ou 503/captcha). "
+                  "Parece bloqueio da Amazon. Encerrando a rodada.")
+            break
 
 
 # ----------------------------------------------------------------------

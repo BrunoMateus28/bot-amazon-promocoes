@@ -4,6 +4,7 @@ import asyncio
 import html
 import os
 import random
+from collections import Counter
 from datetime import datetime, timedelta
 
 from dotenv import load_dotenv
@@ -68,23 +69,43 @@ async def _rodada():
     estado = carregar_json(ESTADO_FILE, {})
     estado.setdefault("asins", {})
     estado.setdefault("checagens", {})
+    estado.setdefault("adiar", {})
     hoje = datetime.now().strftime("%Y-%m-%d")
     aprov = carregar_json(APROVADOS_FILE, {})
     if aprov.get("data") != hoje:
         aprov = {"data": hoje, "itens": []}
     ids_aprovados = {i["id"] for i in aprov["itens"]}
     candidatos_x = []
+    stats = Counter()
 
-    async for lote in coletar_lotes(ofertas, estado["asins"], estado["checagens"]):
-        for item, asin, preco in lote:
+    # livros que tinham preço nos últimos 3 dias: se falharem, é suspeito (não é "importado sem estoque")
+    corte = (datetime.now() - timedelta(days=3)).strftime("%Y-%m-%d")
+    recentes_ids = {iid for iid, d in historico.items()
+                    if d.get("valores_30_dias") and d["valores_30_dias"][-1]["data"] >= corte}
+
+    async for lote in coletar_lotes(ofertas, estado["asins"], estado["checagens"],
+                                    estado["adiar"], recentes_ids):
+        for item, asin, preco, status in lote:
             item_id = item["id"]
             agora = datetime.now()
-            estado["checagens"][item_id] = agora.isoformat(timespec="seconds")
+            stats["checados"] += 1
+            if status != "bloqueio":   # bloqueio não é culpa do livro: ele continua no topo da fila
+                estado["checagens"][item_id] = agora.isoformat(timespec="seconds")
             if asin:
                 estado["asins"][item_id] = asin
             if not preco:
-                print(f"   ⏭️ Sem preço agora: {item['titulo'][:40]}")
+                stats[status] += 1
+                if status in ("sem_estoque", "erro"):
+                    # espaça a próxima checagem: 3h se tinha preço recente, senão 12h -> 24h -> 72h
+                    n = estado["adiar"].get(item_id, {}).get("n", 0) + 1
+                    horas = 3 if item_id in recentes_ids else (12 if n == 1 else 24 if n == 2 else 72)
+                    estado["adiar"][item_id] = {
+                        "n": n, "ate": (agora + timedelta(hours=horas)).isoformat(timespec="seconds")}
+                if status != "sem_estoque" or item_id in recentes_ids:
+                    print(f"   ⏭️ Sem preço ({status}): {item['titulo'][:45]}")
                 continue
+            stats["ok"] += 1
+            estado["adiar"].pop(item_id, None)
             item["preco_atual"] = preco
 
             livro_novo = item_id not in historico
@@ -152,6 +173,10 @@ async def _rodada():
         salvar_json(HISTORICO_FILE, historico)
         salvar_json(ESTADO_FILE, estado)
         salvar_json(APROVADOS_FILE, aprov)
+
+    print(f"📊 Rodada: {stats['checados']} checados | {stats['ok']} com preço | "
+          f"{stats['sem_estoque']} sem estoque na Amazon | {stats['erro']} erros | "
+          f"{stats['bloqueio']} bloqueios | {len(candidatos_x)} aprovados")
 
     # Fila do X: só os maiores descontos da rodada
     por_id = {o["id"]: o for o in ofertas}

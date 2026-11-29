@@ -622,8 +622,10 @@ FILE: automacao_bardo.bat
 @echo off
 :: Navega ate a pasta do bot
 cd /d "C:\Users\ferag\OneDrive\Documents\bot-amazon-promocoes"
-:: Ativa o ambiente virtual
-call venv\Scripts\activate
+
+:: Ativa o ambiente virtual correto (.venv)
+call .venv\Scripts\activate.bat
+
 :: Forca o Python a ler e escrever emojis corretamente no Windows
 set PYTHONIOENCODING=utf-8
 
@@ -631,10 +633,16 @@ echo ========== >> execucao_log.txt
 echo Iniciando coleta em: %date% as %time% >> execucao_log.txt
 echo ========== >> execucao_log.txt
 
+:: Limpa index.lock orfao se nenhum git.exe estiver rodando
+tasklist /FI "IMAGENAME eq git.exe" 2>NUL | find /I /N "git.exe">NUL
+if "%ERRORLEVEL%"=="1" (
+    if exist ".git\index.lock" del /f /q ".git\index.lock"
+)
+
 git pull --rebase --autostash >> execucao_log.txt 2>&1
 
 :: Roda o bot (coleta em lote + Telegram + fila do X) e registra tudo no log
-python bot.py >> execucao_log.txt 2>&1
+.venv\Scripts\python.exe bot.py >> execucao_log.txt 2>&1
 
 :: Atualiza o GitHub Pages
 git add historico_precos.json *.html site.css site.js sitemap.xml assets/ >> execucao_log.txt 2>&1
@@ -648,7 +656,6 @@ if errorlevel 1 (
 echo Finalizado em: %date% as %time% >> execucao_log.txt
 echo. >> execucao_log.txt
 exit /b 0
-
 
 
 ================================================
@@ -849,6 +856,68 @@ remove the file manually to continue.
 Everything up-to-date
 Finalizado em: 29/11/2026 as 15:02:55,46 
  
+========== 
+Iniciando coleta em: 29/11/2026 as 15:46:48,58 
+========== 
+Already up to date.
+   ⏭️ Sem preço agora: O Quarto Reich
+   ⏭️ Sem preço agora: Máquinas Mortais
+   ⏭️ Sem preço agora: Contágio
+   ⏭️ Sem preço agora: Sementes malditas
+   ⏭️ Sem preço agora: Misericórdia ancilar: 3
+   ⏭️ Sem preço agora: Medo, terror e angústia: Entidades malév
+   ⏭️ Sem preço agora: Terror em Vila Reza
+   ⏭️ Sem preço agora: Colapso: Uma série de Sobrevivência Pós-
+   ⏭️ Sem preço agora: The Book of Concealment (Dungeons & Drag
+   ⏭️ Sem preço agora: D&d Ravenloft: The Horrors Within Core
+   ⏭️ Sem preço agora: Tormenta20 ― Edição Jogo do Ano (Versão 
+   ⏭️ Sem preço agora: Crônicas da Tormenta II - Série Tormenta
+   ⏭️ Sem preço agora: Pathfinder Rpg: Pathfinder Player Core P
+   ⏭️ Sem preço agora: Pathfinder Rpg: Pathfinder Player Core 2
+🌐 Site gerado: 408 livros, 255 guia(s).
+[main dde6c79] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 290 insertions(+), 998 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   7419c39..dde6c79  main -> main
+Finalizado em: 29/11/2026 as 15:50:48,45 
+ 
+========== 
+Iniciando coleta em: 29/11/2026 as 15:57:11,96 
+========== 
+Already up to date.
+   ⏭️ Sem preço agora: Pathfinder Rpg: Pathfinder GM Core Pocke
+   ⏭️ Sem preço agora: Pathfinder Rpg: Pathfinder Monster Core 
+   ⏭️ Sem preço agora: Pathfinder Monster Core 2
+   ⏭️ Sem preço agora: Pathfinder Rpg: Pathfinder Player Core (
+   ⏭️ Sem preço agora: Pathfinder Rpg: Pathfinder Monster Core 
+   ⏭️ Sem preço agora: Pathfinder Rpg: Guns & Gears (Remastered
+   ⏭️ Sem preço agora: Box Mistborn: A trilogia original
+   ⏭️ Sem preço agora: Roverando
+   ⏭️ Sem preço agora: Os Despossuídos
+   ⏭️ Sem preço agora: A mão esquerda da escuridão
+🌐 Site gerado: 414 livros, 255 guia(s).
+[main fe5a9fc] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 229 insertions(+), 829 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   dde6c79..fe5a9fc  main -> main
+Finalizado em: 29/11/2026 as 16:00:38,10 
+ 
+========== 
+Iniciando coleta em: 29/11/2026 as 16:09:10,21 
+========== 
+Already up to date.
+   ⏭️ Sem preço agora: O homem bicentenário
+   ⏭️ Sem preço agora: Box Asimov: O homem bicentenário & O cai
+   ⏭️ Sem preço agora: Lanterna verde: setor final vol. 2 (de 2
+   ⏭️ Sem preço agora: Necronomicon: Vida & Morte de H.P. Lovec
+   ⏭️ Sem preço agora: O oceano no fim do caminho
+🌐 Site gerado: 408 livros, 255 guia(s).
+[main ac104da] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 253 insertions(+), 913 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   fe5a9fc..ac104da  main -> main
+Finalizado em: 29/11/2026 as 16:13:36,42 
+ 
 
 
 
@@ -867,7 +936,7 @@ Error reading file with 'cp1252': 'charmap' codec can't decode byte 0x81 in posi
 ================================================
 FILE: index.html
 ================================================
-Error reading file with 'cp1252': 'charmap' codec can't decode byte 0x81 in position 71478: character maps to <undefined>
+Error reading file with 'cp1252': 'charmap' codec can't decode byte 0x9d in position 288261: character maps to <undefined>
 
 
 ================================================
@@ -42943,7 +43012,7 @@ Error reading file with 'cp1252': 'charmap' codec can't decode byte 0x8f in posi
 ================================================
 FILE: src/coleta.py
 ================================================
-Error reading file with 'cp1252': 'charmap' codec can't decode byte 0x8f in position 4837: character maps to <undefined>
+Error reading file with 'cp1252': 'charmap' codec can't decode byte 0x8f in position 5703: character maps to <undefined>
 
 
 ================================================

@@ -153,7 +153,7 @@ async def t_coleta():
     async def rodada(asins):
         t0, vistos = time.time(), []
         async for lote in coleta.coletar_lotes(amostra, asins, {}):
-            for it, asin, preco in lote:
+            for it, asin, preco, _st in lote:
                 vistos.append((it["titulo"][:30], asin, preco))
                 if asin:
                     asins[it["id"]] = asin

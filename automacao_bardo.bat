@@ -1,8 +1,10 @@
 @echo off
 :: Navega ate a pasta do bot
 cd /d "C:\Users\ferag\OneDrive\Documents\bot-amazon-promocoes"
-:: Ativa o ambiente virtual
-call venv\Scripts\activate
+
+:: Ativa o ambiente virtual correto (.venv)
+call .venv\Scripts\activate.bat
+
 :: Forca o Python a ler e escrever emojis corretamente no Windows
 set PYTHONIOENCODING=utf-8
 
@@ -10,10 +12,16 @@ echo ========== >> execucao_log.txt
 echo Iniciando coleta em: %date% as %time% >> execucao_log.txt
 echo ========== >> execucao_log.txt
 
+:: Limpa index.lock orfao se nenhum git.exe estiver rodando
+tasklist /FI "IMAGENAME eq git.exe" 2>NUL | find /I /N "git.exe">NUL
+if "%ERRORLEVEL%"=="1" (
+    if exist ".git\index.lock" del /f /q ".git\index.lock"
+)
+
 git pull --rebase --autostash >> execucao_log.txt 2>&1
 
 :: Roda o bot (coleta em lote + Telegram + fila do X) e registra tudo no log
-python bot.py >> execucao_log.txt 2>&1
+.venv\Scripts\python.exe bot.py >> execucao_log.txt 2>&1
 
 :: Atualiza o GitHub Pages
 git add historico_precos.json *.html site.css site.js sitemap.xml assets/ >> execucao_log.txt 2>&1

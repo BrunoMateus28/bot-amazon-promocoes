@@ -85,3 +85,86 @@ remove the file manually to continue.
 Everything up-to-date
 Finalizado em: 29/11/2026 as 15:02:55,46 
  
+========== 
+Iniciando coleta em: 29/11/2026 as 15:46:48,58 
+========== 
+Already up to date.
+   ⏭️ Sem preço agora: O Quarto Reich
+   ⏭️ Sem preço agora: Máquinas Mortais
+   ⏭️ Sem preço agora: Contágio
+   ⏭️ Sem preço agora: Sementes malditas
+   ⏭️ Sem preço agora: Misericórdia ancilar: 3
+   ⏭️ Sem preço agora: Medo, terror e angústia: Entidades malév
+   ⏭️ Sem preço agora: Terror em Vila Reza
+   ⏭️ Sem preço agora: Colapso: Uma série de Sobrevivência Pós-
+   ⏭️ Sem preço agora: The Book of Concealment (Dungeons & Drag
+   ⏭️ Sem preço agora: D&d Ravenloft: The Horrors Within Core
+   ⏭️ Sem preço agora: Tormenta20 ― Edição Jogo do Ano (Versão 
+   ⏭️ Sem preço agora: Crônicas da Tormenta II - Série Tormenta
+   ⏭️ Sem preço agora: Pathfinder Rpg: Pathfinder Player Core P
+   ⏭️ Sem preço agora: Pathfinder Rpg: Pathfinder Player Core 2
+🌐 Site gerado: 408 livros, 255 guia(s).
+[main dde6c79] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 290 insertions(+), 998 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   7419c39..dde6c79  main -> main
+Finalizado em: 29/11/2026 as 15:50:48,45 
+ 
+========== 
+Iniciando coleta em: 29/11/2026 as 15:57:11,96 
+========== 
+Already up to date.
+   ⏭️ Sem preço agora: Pathfinder Rpg: Pathfinder GM Core Pocke
+   ⏭️ Sem preço agora: Pathfinder Rpg: Pathfinder Monster Core 
+   ⏭️ Sem preço agora: Pathfinder Monster Core 2
+   ⏭️ Sem preço agora: Pathfinder Rpg: Pathfinder Player Core (
+   ⏭️ Sem preço agora: Pathfinder Rpg: Pathfinder Monster Core 
+   ⏭️ Sem preço agora: Pathfinder Rpg: Guns & Gears (Remastered
+   ⏭️ Sem preço agora: Box Mistborn: A trilogia original
+   ⏭️ Sem preço agora: Roverando
+   ⏭️ Sem preço agora: Os Despossuídos
+   ⏭️ Sem preço agora: A mão esquerda da escuridão
+🌐 Site gerado: 414 livros, 255 guia(s).
+[main fe5a9fc] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 229 insertions(+), 829 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   dde6c79..fe5a9fc  main -> main
+Finalizado em: 29/11/2026 as 16:00:38,10 
+ 
+========== 
+Iniciando coleta em: 29/11/2026 as 16:09:10,21 
+========== 
+Already up to date.
+   ⏭️ Sem preço agora: O homem bicentenário
+   ⏭️ Sem preço agora: Box Asimov: O homem bicentenário & O cai
+   ⏭️ Sem preço agora: Lanterna verde: setor final vol. 2 (de 2
+   ⏭️ Sem preço agora: Necronomicon: Vida & Morte de H.P. Lovec
+   ⏭️ Sem preço agora: O oceano no fim do caminho
+🌐 Site gerado: 408 livros, 255 guia(s).
+[main ac104da] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 253 insertions(+), 913 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   fe5a9fc..ac104da  main -> main
+Finalizado em: 29/11/2026 as 16:13:36,42 
+ 
+========== 
+Iniciando coleta em: 29/11/2026 as 16:21:06,57 
+========== 
+Already up to date.
+Elegíveis: 433 de 433 (0 adiados por falta de estoque)
+🔥 Aprovado: Corte de harmonias partidas (Vol. 6 Corte de espinhos e rosas)
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⏭️ Sem preço (sem_estoque): Box Corte de espinhos e rosas (Novas capas) -
+   ⏭️ Sem preço (sem_estoque): Kit Cidade da Lua Crescente
+   ⏭️ Sem preço (sem_estoque): Fúria Vermelha (Red Rising)
+   ⏭️ Sem preço (sem_estoque): Estrela da manhã
+📊 Rodada: 60 checados | 53 com preço | 7 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Corte de harmonias partidas (Vol. 6 Cort
+🌐 Site gerado: 413 livros, 255 guia(s).
+[main 6f4ccb5] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 243 insertions(+), 827 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   ac104da..6f4ccb5  main -> main
+Finalizado em: 29/11/2026 as 16:25:16,42 
+ 
