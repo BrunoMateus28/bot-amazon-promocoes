@@ -1,7 +1,24 @@
 .env
+venv/
+.venv/
 __pycache__/
 *.pyc
-.pytest_cache/
-.github/workflows/secrets/
-*.bat
-execucao_log.txt
+
+# Estado local do bot (não vai para o GitHub)
+fila.json
+fila.json.lock
+*.lock
+*.tmp
+PAUSE
+estado.json
+aprovados_hoje.json
+historico_posts.json
+
+# Mídia e logs locais
+saida/
+logs/
+bardo_perfis/
+assets/*.mp4
+assets/broll/
+assets/musica/
+preencher_cache.json

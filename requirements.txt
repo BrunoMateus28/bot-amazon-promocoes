@@ -3,12 +3,12 @@ tweepy==4.14.0
 python-dotenv==1.0.1
 matplotlib>=3.9.0
 Pillow>=10.4.0
-moviepy==1.0.3
 numpy
-google-genai>=0.3.0
+google-genai>=1.0.0
+pydantic>=2.6
 curl_cffi>=0.7.1
 beautifulsoup4>=4.12.0
 apify_client>=1.0.0
-
-
 markdown>=3.6
+edge-tts>=7.0.0
+playwright>=1.47.0

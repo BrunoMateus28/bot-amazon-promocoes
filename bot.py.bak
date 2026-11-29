@@ -1,0 +1,864 @@
+import os
+import re
+import csv
+import json
+import asyncio
+import numpy as np
+import textwrap
+import time
+import random
+from datetime import datetime, timedelta
+from bs4 import BeautifulSoup
+
+from dotenv import load_dotenv
+load_dotenv()
+
+# Motor de Falsificação de Assinatura (Burla o TLS Fingerprint da Amazon)
+from curl_cffi import requests 
+
+from google import genai
+from google.genai import types
+
+from src.telegram import enviar_mensagem_telegram, enviar_video_telegram
+from src.artigos import gerar_artigo_do_dia, html_secao_guias, xml_urls_posts
+from src.layout import pagina, salvar_assets_estaticos
+
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from PIL import Image, ImageDraw, ImageFont
+from io import BytesIO
+from moviepy.editor import ImageSequenceClip
+
+# ==========================================================
+# CONFIGURAÇÕES E UTILITÁRIOS
+# ==========================================================
+HISTORICO_FILE = "historico_precos.json"
+ASSETS_DIR = "assets"
+
+os.makedirs(ASSETS_DIR, exist_ok=True)
+
+def carregar_json(caminho, default):
+    if os.path.exists(caminho):
+        with open(caminho, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return default
+
+def salvar_json(caminho, dados):
+    with open(caminho, "w", encoding="utf-8") as f:
+        json.dump(dados, f, indent=2, ensure_ascii=False)
+
+def limpar_historico_antigo(valores):
+    limite_30_dias = datetime.now() - timedelta(days=30)
+    return [
+        v for v in valores 
+        if datetime.strptime(v["data"], "%Y-%m-%d") >= limite_30_dias
+    ]
+
+def formatar_real(valor):
+    return f"{valor:,.2f}".replace(",", "v").replace(".", ",").replace("v", ".")
+
+def remover_emojis(texto):
+    if not texto:
+        return ""
+    return re.sub(r'[^\x00-\x7F\x80-\xFF\u0100-\u017F\u0180-\u024F\u1E00-\u1EFF]', '', texto).strip()
+
+# ==========================================================
+# CÉREBRO DE RASPAGEM NATIVA
+# ==========================================================
+def obter_asin_do_link(url_curta):
+    try:
+        res = requests.get(url_curta, impersonate="chrome", timeout=15, allow_redirects=True)
+        url_final = res.url
+        
+        match = re.search(r'/(?:dp|product|ASIN)/([A-Z0-9]{10})', url_final, re.IGNORECASE)
+        if not match:
+            match = re.search(r'/([A-Z0-9]{10})(?:[/?]|$)', url_final, re.IGNORECASE)
+            
+        if match:
+            return match.group(1).upper()
+            
+    except Exception as e:
+        print(f"  ❌ Erro ao decodificar link: {e}")
+        
+    return None
+
+def raspar_preco_amazon_direto(url_original):
+    asin = obter_asin_do_link(url_original)
+    if not asin:
+        print("  ❌ ASIN não encontrado na URL final.")
+        return None
+        
+    url_busca = f"https://www.amazon.com.br/s?k={asin}&rh=p_6%3AA1ZZFT5FULY4LN"
+
+    for tentativa in range(3):
+        try:
+            res = requests.get(url_busca, impersonate="chrome", timeout=15)
+            if res.status_code == 200:
+                soup = BeautifulSoup(res.content, "html.parser")
+                preco_elemento = soup.select_one(f'div[data-asin="{asin}"] .a-price .a-offscreen')
+                if not preco_elemento:
+                    preco_elemento = soup.select_one('.s-result-item .a-price .a-offscreen')
+                
+                if preco_elemento:
+                    texto_preco = preco_elemento.get_text().strip()
+                    texto_limpo = texto_preco.replace("R$", "").replace("\xa0", "").replace(" ", "").replace(".", "").replace(",", ".").strip()
+                    match_preco = re.search(r"(\d+\.\d{2})", texto_limpo)
+                    if match_preco:
+                        return float(match_preco.group(1))
+                else:
+                    print(f"  ⚠️ [Tentativa {tentativa+1}/3] Fora de estoque ou layout dinâmico.")
+            else:
+                print(f"  ⚠️ [Tentativa {tentativa+1}/3] Erro HTTP: {res.status_code}")
+                
+        except Exception as e:
+            print(f"  ❌ Erro de conexão: {e}")
+            
+        time.sleep(random.uniform(2.0, 5.0))
+    return None
+
+# ==========================================================
+# INTEGRAÇÃO GEMINI: CONTEÚDO DO TELEGRAM + TIKTOK
+# ==========================================================
+def gerar_legenda_ia(titulo, preco_atual, media_preco):
+    api_key = os.getenv("GEMINI_API_KEY")
+
+    # Fallbacks para o caso da API do Gemini estar indisponível.
+    resultado_padrao = {
+        "gancho": "UMA LEITURA QUE MARCA",
+        "legenda": (
+            f"📖 {titulo}\n\n"
+            "Uma fantasia cheia de personagens marcantes, conflitos de poder "
+            "e escolhas que podem mudar completamente o rumo da história. "
+            "Se você gosta de histórias que prendem do começo ao fim, "
+            "essa pode ser uma ótima leitura. #BookTokBrasil #LivrosDeFantasia"
+        ),
+        "descricao_telegram": (
+            f"{titulo} é uma história de fantasia cheia de conflitos, "
+            "personagens marcantes e reviravoltas. Uma ótima pedida para "
+            "quem gosta de mundos envolventes e histórias difíceis de largar."
+        ),
+        "comentario_estrategico": (
+            "Qual o seu personagem favorito dessa história? 👇"
+        )
+    }
+
+    if not api_key:
+        return resultado_padrao
+
+    try:
+        client = genai.Client(api_key=api_key)
+
+        prompt = f"""
+        Você é um especialista em literatura de fantasia. Seu objetivo é criar 
+        conteúdo para a comunidade leitora (BookTok) e para um canal do Telegram.
+
+        Livro: "{titulo}"
+        Preço atual: R$ {preco_atual}
+        Média de preço: R$ {media_preco}
+
+        Gere conteúdo para DOIS canais diferentes: Telegram e TikTok.
+
+        REGRAS DA DESCRIÇÃO DO TELEGRAM:
+        - Escreva uma descrição curta e envolvente do livro.
+        - Entre 60 e 100 palavras.
+        - NÃO revele spoilers.
+        - Não conte o final, mortes, grandes reviravoltas ou revelações.
+        - Apresente a premissa, o tipo de mundo/conflito e o que torna a leitura interessante.
+        - O texto deve provocar vontade de ler.
+        - Não mencione preço, promoção, Amazon ou link (isso é adicionado depois).
+        - Não use hashtags.
+        - Escreva em português brasileiro natural.
+
+        REGRAS DO TIKTOK:
+
+        - O conteúdo deve parecer uma recomendação literária/editorial, não um anúncio agressivo.
+        - O gancho deve ter no máximo 8 palavras.
+        - O gancho deve gerar curiosidade sobre a história.
+        - O gancho NÃO deve mencionar preço, desconto ou promoção.
+        - NÃO use chamadas para compra.
+        - NÃO peça para clicar em links.
+        - NÃO mencione bio.
+        - NÃO peça para acessar comentários.
+        - NÃO mencione comentário fixado.
+        - NÃO use urgência.
+        - NÃO use escassez.
+        - NÃO diga "antes que acabe", "antes que zere", "última chance" ou similares.
+        - NÃO faça alegações como "menor preço", "menor preço do mês", "melhor preço" ou "imperdível".
+        - NÃO invente informações sobre preço, estoque ou disponibilidade.
+        - A legenda deve falar principalmente sobre a história, personagens, universo, atmosfera ou conflito.
+        - Não transforme a legenda em texto de venda.
+        - O comentário estratégico deve ser exclusivamente uma pergunta genuína sobre literatura.
+        - Não direcione o usuário para compra, links, bio ou outras plataformas.
+        - Use hashtags relacionadas ao livro e à comunidade literária.
+
+        Retorne EXATAMENTE UM JSON válido com estas chaves:
+        {{
+            "gancho": "gancho do TikTok",
+            "legenda": "legenda do TikTok",
+            "descricao_telegram": "descrição do livro para o canal do Telegram",
+            "comentario_estrategico": "comentário para fixar no TikTok"
+        }}
+
+        Não coloque markdown, ``` ou qualquer texto fora do JSON.
+        """
+
+        response = client.models.generate_content(
+            model='gemini-3.5-flash',
+            contents=prompt
+        )
+
+        if response.text:
+            texto_limpo = (
+                response.text
+                .replace("```json", "")
+                .replace("```", "")
+                .strip()
+            )
+            dados = json.loads(texto_limpo)
+
+            return {
+                "gancho": dados.get("gancho", resultado_padrao["gancho"]),
+                "legenda": dados.get("legenda", resultado_padrao["legenda"]),
+                "descricao_telegram": dados.get(
+                    "descricao_telegram",
+                    resultado_padrao["descricao_telegram"]
+                ),
+                "comentario_estrategico": dados.get(
+                    "comentario_estrategico",
+                    resultado_padrao["comentario_estrategico"]
+                )
+            }
+
+        return resultado_padrao
+
+    except Exception as e:
+        print(f"❌ Erro na IA: {e}")
+        return resultado_padrao
+
+def montar_mensagem_telegram(
+    titulo,
+    preco_atual,
+    media_preco,
+    menor_historico,
+    url,
+    descricao_ia
+):
+    """
+    Monta exclusivamente a mensagem da promoção do Telegram.
+
+    A IA fornece apenas a descrição literária.
+    A estrutura comercial é controlada pelo código para garantir
+    que preço, média e link sempre apareçam corretamente.
+    """
+
+    if preco_atual < menor_historico:
+        header = "🔥 MENOR PREÇO HISTÓRICO!"
+    else:
+        header = "📉 ABAIXO DA MÉDIA!"
+
+    return (
+        f"{header}\n\n"
+        f"📖 *{titulo}*\n\n"
+        f"{descricao_ia.strip()}\n\n"
+        f"💰 *Agora:* R$ {formatar_real(preco_atual)}\n"
+        f"📊 *Média:* R$ {formatar_real(media_preco)}\n\n"
+        f"🛒 *Comprar:*\n"
+        f"{url}"
+    )
+
+
+# ==========================================================
+# DESIGNER DE VÍDEO (LOOPING E RETENÇÃO)
+# ==========================================================
+def obter_fonte(tamanho):
+    caminho_fonte = os.path.join(ASSETS_DIR, "Montserrat-Bold.ttf")
+    if not os.path.exists(caminho_fonte):
+        url = "https://github.com/JulietaUla/Montserrat/raw/master/fonts/ttf/Montserrat-Bold.ttf"
+        try:
+            res = requests.get(url, impersonate="chrome", timeout=15)
+            with open(caminho_fonte, 'wb') as f:
+                f.write(res.content)
+        except Exception:
+            return ImageFont.load_default()
+    try:
+        return ImageFont.truetype(caminho_fonte, tamanho)
+    except IOError:
+        return ImageFont.load_default()
+
+def criar_gradiente_vertical(largura, altura, cor_topo, cor_base):
+    base = Image.new('RGBA', (largura, altura), cor_base)
+    topo = Image.new('RGBA', (largura, altura), cor_topo)
+    mask = Image.new('L', (largura, altura))
+    for y in range(altura):
+        val = int(255 * (y / altura))
+        ImageDraw.Draw(mask).line([(0, y), (largura, y)], fill=val)
+    return Image.composite(base, topo, mask)
+
+def gerar_video_tiktok(
+    item,
+    media_preco,
+    caminho_capa,
+    caminho_grafico,
+    caminho_saida_video,
+    gancho_ia="",
+    descricao_livro=""
+):
+    """
+    Gera vídeo vertical para TikTok/Reels mesclando:
+    1. Animações e elementos de alto dinamismo da versão antiga (piscar de cores,
+       barra de progresso superior, banner de topo, preço em destaque verde).
+    2. Elegância editorial e segurança do TikTok da versão nova.
+    3. Descrição literária/premissa curta do livro para enriquecer o conteúdo.
+    """
+    largura, altura = 1080, 1920
+    fps = 24
+    duracao = 7.0
+    total_frames = int(fps * duracao)
+
+    # ==========================================================
+    # FONTES (Resgatadas e otimizadas)
+    # ==========================================================
+    fonte_marca = obter_fonte(36)
+    fonte_hook = obter_fonte(65)
+    fonte_header = obter_fonte(42)
+    fonte_titulo = obter_fonte(48)
+    fonte_desc = obter_fonte(30)
+    fonte_preco = obter_fonte(110)
+    fonte_info = obter_fonte(34)
+    fonte_small = obter_fonte(26)
+
+    # ==========================================================
+    # DADOS E TRATAMENTO
+    # ==========================================================
+    titulo = str(item.get("titulo", "Livro"))
+    preco_atual = float(item.get("preco_atual", 0) or 0)
+    media_preco = float(media_preco or 0)
+
+    economia_pct = 0
+    if media_preco > 0 and preco_atual < media_preco:
+        economia_pct = ((media_preco - preco_atual) / media_preco) * 100
+
+    # Sanitização do gancho
+    hooks_bloqueados = [
+        "comentário", "comentarios", "compre", "comprar", "compra", "link",
+        "bio", "corra", "garanta", "estoque", "zere", "zerar", "oferta",
+        "promoção", "promocao", "desconto", "menor preço", "menor preco",
+        "última chance", "ultima chance", "imperdível", "imperdivel", "clique"
+    ]
+
+    gancho_tela = remover_emojis(gancho_ia or "").strip()
+    if not gancho_tela or len(gancho_tela.split()) > 9 or any(p in gancho_tela.lower() for p in hooks_bloqueados):
+        gancho_tela = "UMA LEITURA QUE MARCA"
+    gancho_tela = gancho_tela.upper()
+
+    # Formatação da Descrição Literária Curta
+    desc_curta = ".".join(remover_emojis(descricao_livro or "").split(".")[:2]).strip()
+    print(f"  📝 Descrição literária para o vídeo: {desc_curta}...")
+
+    if desc_curta:
+        texto_final = desc_curta if desc_curta.endswith(".") else f"{desc_curta}."
+        linhas_desc = textwrap.wrap(texto_final, width=38)
+        desc_formatada = "\n".join(linhas_desc)
+    else:
+        desc_formatada = "Uma história envolvente de fantasia\ncom personagens inesquecíveis."
+
+    # ==========================================================
+    # IMAGENS
+    # ==========================================================
+    capa = None
+    grafico = None
+
+    if caminho_capa and os.path.exists(caminho_capa):
+        try:
+            capa = Image.open(caminho_capa).convert("RGBA")
+        except Exception:
+            capa = None
+
+    if caminho_grafico and os.path.exists(caminho_grafico):
+        try:
+            grafico = Image.open(caminho_grafico).convert("RGBA")
+        except Exception:
+            grafico = None
+
+    if capa:
+        altura_capa = 480
+        proporcao = capa.width / capa.height
+        largura_capa = int(altura_capa * proporcao)
+        capa = capa.resize((largura_capa, altura_capa), Image.Resampling.LANCZOS)
+
+    if grafico:
+        largura_grafico = 920
+        proporcao = grafico.width / grafico.height
+        altura_grafico = int(largura_grafico / proporcao)
+        grafico = grafico.resize((largura_grafico, altura_grafico), Image.Resampling.LANCZOS)
+
+    # ==========================================================
+    # FUNDOS
+    # ==========================================================
+    fundo_escuro = criar_gradiente_vertical(largura, altura, (20, 15, 40, 255), (10, 5, 20, 255))
+    fundo_contraste = criar_gradiente_vertical(largura, altura, (35, 18, 52, 255), (12, 6, 22, 255))
+    fundo_alerta = criar_gradiente_vertical(largura, altura, (22, 18, 32, 255), (8, 6, 14, 255))
+
+    # ==========================================================
+    # DESENHOS AUXILIARES
+    # ==========================================================
+    def desenhar_banner_topo(draw):
+        """Selo da marca no topo (Resgatado da versão antiga)"""
+        draw.rounded_rectangle([140, 50, 940, 130], radius=25, fill=(45, 20, 75, 230), outline=(255, 179, 0, 255), width=3)
+        draw.text((540, 90), "BARDO DAS PROMOÇÕES", font=fonte_header, fill=(255, 255, 255, 255), anchor="mm")
+
+    frames = []
+
+    for f_idx in range(total_frames):
+        t = f_idx / fps
+
+        # ======================================================
+        # CENA 1 — GANCHO COM TEXTO PISCANTE (0.0s -> 1.6s)
+        # ======================================================
+        if t < 1.6:
+            img = fundo_escuro.copy()
+            draw = ImageDraw.Draw(img)
+
+            # Efeito PISCAR DE TEXTO (Resgatado do vídeo antigo)
+            cor_gancho = (255, 179, 0, 255) if f_idx % 6 < 3 else (255, 255, 255, 255)
+
+            linhas_gancho = textwrap.wrap(gancho_tela, width=18)
+            y_g = 820 - (len(linhas_gancho[:3]) * 40)
+
+            for lg in linhas_gancho[:3]:
+                draw.text((540, y_g), lg, font=fonte_hook, fill=cor_gancho, anchor="mm")
+                y_g += 85
+
+            # Tag de indicação literária
+            draw.rounded_rectangle([270, 1150, 810, 1220], radius=20, fill=(255, 179, 0, 40), outline=(255, 179, 0, 180), width=2)
+            draw.text((540, 1185), "RECOMENDAÇÃO LITERÁRIA", font=fonte_small, fill=(255, 220, 130, 255), anchor="mm")
+
+        # ======================================================
+        # CENA 2 — CAPA + TÍTULO + SINOPSE + PREÇO (1.6s -> 4.0s)
+        # ======================================================
+        elif 1.6 <= t < 4.0:
+            img = fundo_contraste.copy()
+            draw = ImageDraw.Draw(img)
+
+            desenhar_banner_topo(draw)
+
+            if capa:
+                img.paste(capa, ((largura - capa.width) // 2, 170), capa)
+                pos_y_card = 680
+            else:
+                pos_y_card = 350
+
+            # Card com borda dourada destacada
+            altura_card = 720 if capa else 900
+            draw.rounded_rectangle(
+                [50, pos_y_card, 1030, pos_y_card + altura_card],
+                radius=32,
+                fill=(18, 15, 28, 240),
+                outline=(255, 179, 0, 255),
+                width=3
+            )
+
+            # Título do Livro
+            linhas_titulo = textwrap.wrap(titulo, width=28)
+            y_t = pos_y_card + 60
+            for linha in linhas_titulo[:2]:
+                draw.text((540, y_t), linha, font=fonte_titulo, fill=(255, 255, 255, 255), anchor="mm")
+                y_t += 55
+
+            # Linha divisória suave
+            draw.line([160, y_t + 10, 920, y_t + 10], fill=(100, 80, 130, 180), width=2)
+
+            # Descrição do Livro (Adicionada)
+            y_desc = y_t + 45
+            for linha_d in desc_formatada.split("\n"):
+                draw.text((540, y_desc), linha_d, font=fonte_desc, fill=(215, 205, 230, 255), anchor="mm")
+                y_desc += 38
+
+            # Preço em destaque Verde
+            draw.text((540, y_desc + 45), f"R$ {formatar_real(preco_atual)}", font=fonte_preco, fill=(16, 185, 129, 255), anchor="mm")
+            draw.text((540, y_desc + 120), "REGISTRADO NO MONITORAMENTO", font=fonte_small, fill=(170, 160, 185, 255), anchor="mm")
+
+        # ======================================================
+        # CENA 3 — HISTÓRICO E GRÁFICO (4.0s -> 5.8s)
+        # ======================================================
+        elif 4.0 <= t < 5.8:
+            img = fundo_alerta.copy()
+            draw = ImageDraw.Draw(img)
+
+            desenhar_banner_topo(draw)
+
+            draw.text((540, 190), "HISTÓRICO DE PREÇOS", font=fonte_header, fill=(255, 179, 0, 255), anchor="mm")
+            draw.text((540, 245), "Acompanhamento dos últimos 30 dias", font=fonte_small, fill=(180, 175, 195, 255), anchor="mm")
+
+            if grafico:
+                progresso_g = min((t - 4.0) / 0.8, 1.0)
+                escala = 1.0 + (0.02 * progresso_g)
+                nw, nh = int(grafico.width * escala), int(grafico.height * escala)
+                g_anim = grafico.resize((nw, nh), Image.Resampling.LANCZOS)
+                img.paste(g_anim, ((largura - nw) // 2, 330), g_anim)
+
+            # Box de Média
+            if media_preco > 0:
+                draw.rounded_rectangle([100, 1280, 980, 1450], radius=28, fill=(18, 16, 28, 235), outline=(255, 179, 0, 180), width=2)
+                draw.text((320, 1335), "MÉDIA DE PREÇO", font=fonte_small, fill=(160, 155, 175, 255), anchor="mm")
+                draw.text((320, 1395), f"R$ {formatar_real(media_preco)}", font=fonte_info, fill=(240, 235, 245, 255), anchor="mm")
+
+                if economia_pct > 0:
+                    draw.text((740, 1335), f"{economia_pct:.0f}% ABAIXO", font=fonte_header, fill=(255, 179, 0, 255), anchor="mm")
+                    draw.text((740, 1395), "DA MÉDIA REGISTRADA", font=fonte_small, fill=(160, 155, 175, 255), anchor="mm")
+
+        # ======================================================
+        # CENA 4 — FECHAMENTO EDITORIAL MARCANTE (5.8s -> 7.0s)
+        # ======================================================
+        else:
+            img = fundo_escuro.copy()
+            draw = ImageDraw.Draw(img)
+
+            desenhar_banner_topo(draw)
+
+            draw.text((540, 780), "VALE A LEITURA?", font=fonte_hook, fill=(255, 255, 255, 255), anchor="mm")
+            draw.text((540, 880), "Acompanhe mais dicas no perfil", font=fonte_info, fill=(210, 200, 225, 255), anchor="mm")
+
+            # Botão de Fechamento em Destaque
+            draw.rounded_rectangle([150, 1300, 930, 1420], radius=35, fill=(255, 179, 0, 255))
+            draw.text((540, 1360), "RECOMENDAÇÃO DO BARDO", font=fonte_header, fill=(15, 12, 22, 255), anchor="mm")
+
+        # ======================================================
+        # BARRAS DE PROGRESSO (SUPERIOR + INFERIOR)
+        # ======================================================
+        # Barra superior de 15px (Versão antiga)
+        largura_progresso_topo = int((f_idx / total_frames) * largura)
+        draw.rectangle([0, 0, largura_progresso_topo, 15], fill=(255, 179, 0, 255))
+
+        # Barra inferior fina estilo TikTok
+        draw.rounded_rectangle([40, altura - 30, largura - 40, altura - 20], radius=5, fill=(50, 45, 65, 180))
+        draw.rounded_rectangle([40, altura - 30, 40 + int((largura - 80) * (f_idx / total_frames)), altura - 20], radius=5, fill=(255, 179, 0, 255))
+
+        frames.append(np.array(img.convert("RGB")))
+
+    # ==========================================================
+    # EXPORTAÇÃO
+    # ==========================================================
+    clip = ImageSequenceClip(frames, fps=fps)
+    clip.write_videofile(
+        caminho_saida_video,
+        codec="libx264",
+        audio=False,
+        fps=fps,
+        logger=None,
+        preset="medium",
+        bitrate="5000k"
+    )
+    clip.close()
+
+# ==========================================================
+# GOOGLE SHEETS E PORTAL COM HOVER SWAP
+# ==========================================================
+def buscar_ofertas_csv():
+    url_csv = os.getenv("GOOGLE_SHEETS_CSV_URL")
+    if not url_csv:
+        return []
+    try:
+        res = requests.get(url_csv, impersonate="chrome", timeout=15)
+        res.encoding = 'utf-8'
+        res.raise_for_status()
+        linhas_csv = [linha for inline in res.text.splitlines() if (linha := inline.strip())]
+        if not linhas_csv:
+            return []
+        primeira_linha = linhas_csv[0]
+        delimitador = ';' if ';' in primeira_linha else ','
+        leitor = csv.DictReader(linhas_csv, delimiter=delimitador)
+        ofertas = []
+        for linha in leitor:
+            linha_limpa = {k.strip(): v.strip() for k, v in linha.items() if k and v}
+            id_item = linha_limpa.get("id", "").strip()
+            titulo = linha_limpa.get("titulo", "").strip()
+            preco_raw = linha_limpa.get("preco_atual", "")
+            preco_str = preco_raw.replace("R$", "").replace(" ", "").replace(",", ".").strip() if preco_raw else "0"
+            url = linha_limpa.get("url", "").strip()
+            imagem_url = linha_limpa.get("imagem_url", "").strip()
+            if id_item and titulo and url:
+                try:
+                    ofertas.append({
+                        "id": id_item, "titulo": titulo,
+                        "preco_atual": float(preco_str), "url": url, "imagem_url": imagem_url
+                    })
+                except ValueError:
+                    pass
+        return ofertas
+    except Exception as e:
+        print(f"-> Erro ao sincronizar CSV: {e}")
+        return []
+
+def gerar_sitemap():
+    url_base = "https://brunomateus28.github.io/bot-amazon-promocoes/"
+    data_hoje = datetime.now().strftime("%Y-%m-%d")
+    xml_content = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+   <url><loc>{url_base}</loc><lastmod>{data_hoje}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+{xml_urls_posts()}
+</urlset>"""
+    with open("sitemap.xml", "w", encoding="utf-8") as f:
+        f.write(xml_content)
+
+def _gerar_card_produto(item, preco_atual, media, menor):
+    item_id = item["id"]
+    titulo = item["titulo"]
+    badge_html = ""
+    if preco_atual < menor:
+        badge_html = '<div class="badges"><span class="badge badge-off">Recorde Histórico</span></div>'
+    elif preco_atual < media:
+        badge_html = '<div class="badges"><span class="badge badge-low">Abaixo da Média</span></div>'
+
+    caminho_capa = f"assets/capa_{item_id}.jpg"
+    caminho_grafico = f"assets/grafico_{item_id}.png"
+    img_capa = caminho_capa if os.path.exists(caminho_capa) else (item.get("imagem_url") or "bau.png")
+    img_grafico = caminho_grafico if os.path.exists(caminho_grafico) else img_capa
+
+    return f"""
+    <article class="card">
+        {badge_html}
+        <div class="thumb">
+            <img src="{img_capa}" alt="Capa de {titulo}" loading="lazy" />
+        </div>
+        <div class="card-body">
+            <h3>{titulo}</h3>
+            <div class="price">
+                <strong>R$ {formatar_real(preco_atual)}</strong>
+                <small>Histórico: R$ {formatar_real(media)}</small>
+            </div>
+            <div class="card-actions">
+                <a href="{item['url']}" target="_blank" rel="nofollow noopener" class="btn btn-gold">Comprar na Amazon</a>
+            </div>
+        </div>
+    </article>"""
+
+def gerar_site_estatico(ofertas, historico):
+    salvar_assets_estaticos(".")
+    cards_html_list = []
+    for item in ofertas:
+        item_id = item["id"]
+        preco_atual = item["preco_atual"]
+        if item_id in historico and historico[item_id]["valores_30_dias"]:
+            precos = [v["preco"] for v in historico[item_id]["valores_30_dias"]]
+            media = sum(precos) / len(precos)
+            menor = historico[item_id]["menor_preco_historico"]
+        else:
+            media, menor = preco_atual, preco_atual
+        cards_html_list.append(_gerar_card_produto(item, preco_atual, media, menor))
+
+    desc_home = (
+        "Monitoramento 24h de promoções de livros de Fantasia e Ficção Científica "
+        "na Amazon, com histórico de preços e guias de leitura."
+    )
+    og_img = next((o["imagem_url"] for o in ofertas if o.get("imagem_url")), "")
+    corpo = f"""
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Monitoramento 24h</div>
+        <h1>Promoções que valem a pena ler.</h1>
+        <p>Descubra ofertas de Fantasia, Ficção Científica e livros com histórico de preço para decidir sem perder tempo.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="https://t.me/bardodaspromos" target="_blank" rel="noopener">Entrar no Telegram</a>
+          <a class="btn btn-ghost" href="#ofertas">Ver ofertas hoje</a>
+        </div>
+        <div class="stats">
+          <div><strong>{len(ofertas)}</strong> livros em observação</div>
+          <div><strong>24h</strong> de monitoramento</div>
+          <div><strong>0</strong> anúncios de compra</div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="ofertas">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Ofertas do dia</h2>
+            <p>Preços reais, comparados com a média recente e com o menor histórico.</p>
+          </div>
+        </div>
+        <div class="grid">{''.join(cards_html_list)}</div>
+      </div>
+    </section>
+    {html_secao_guias()}
+    """
+    pagina_html = pagina(
+        titulo="Bardo das Promoções | Ofertas de Fantasia e Sci-Fi",
+        descricao=desc_home,
+        caminho="index.html",
+        corpo=corpo,
+        ativo="ofertas",
+        imagem=og_img,
+    )
+    with open("index.html", "w", encoding="utf-8") as f:
+        f.write(pagina_html)
+    gerar_sitemap()
+
+# ==========================================================
+# LÓGICA PRINCIPAL DO BOT
+# ==========================================================
+async def processar_ofertas():
+    ofertas = buscar_ofertas_csv()
+    if not ofertas:
+        print("Nenhuma oferta para processar.")
+        return
+
+    historico = carregar_json(HISTORICO_FILE, {})
+    data_hoje = datetime.now().strftime("%Y-%m-%d")
+    houve_mudanca_no_historico = False
+    aprovados = []  # promoções aprovadas hoje (candidatas a artigo SEO)
+
+    for item in ofertas:
+        item_id = item["id"]
+        print(f"\n🔍 Raspando a Amazon nativamente: {item['titulo'][:30]}...")
+        
+        preco_raspado = raspar_preco_amazon_direto(item["url"])
+        
+        if preco_raspado:
+            preco_atual = preco_raspado
+            item["preco_atual"] = preco_atual 
+            print(f"   ✅ Preço capturado com sucesso: R$ {preco_atual:.2f}")
+        else:
+            if item_id in historico and len(historico[item_id].get("valores_30_dias", [])) > 0:
+                preco_atual = historico[item_id]["valores_30_dias"][-1]["preco"]
+                item["preco_atual"] = preco_atual
+                print(f"   ⚠️ Falha na raspagem. Usando último preço do histórico: R$ {preco_atual:.2f}")
+            else:
+                print(f"   ⏭️ Pulando: Sem preço na Amazon e sem histórico local.")
+                continue
+
+        time.sleep(random.uniform(2.0, 4.0))
+
+        livro_novo = False
+        if item_id not in historico:
+            historico[item_id] = {"menor_preco_historico": preco_atual, "ultimo_preco_divulgado": preco_atual, "valores_30_dias": []}
+            livro_novo = True
+        
+        dados_item = historico[item_id]
+        dados_item["valores_30_dias"].append({"data": data_hoje, "preco": preco_atual})
+        dados_item["valores_30_dias"] = limpar_historico_antigo(dados_item["valores_30_dias"])
+        houve_mudanca_no_historico = True
+        
+        precos_30 = [v["preco"] for v in dados_item["valores_30_dias"]]
+        media_preco = sum(precos_30) / len(precos_30) if precos_30 else preco_atual
+        menor_historico = dados_item["menor_preco_historico"]
+        ultimo_divulgado = dados_item["ultimo_preco_divulgado"]
+        
+        condicao_1 = preco_atual < menor_historico
+        condicao_2 = (preco_atual < media_preco) and (preco_atual < ultimo_divulgado) if ultimo_divulgado is not None else False
+        condicao_forcada = ultimo_divulgado is None
+
+        if livro_novo:
+            print(f"   🆕 Primeira vez rastreando. Preço base salvo no histórico, não será postado hoje.")
+        elif condicao_1 or condicao_2 or condicao_forcada:
+            print(f"🔥 Aprovado para postagem: {item['titulo']}")
+            aprovados.append({
+                "titulo": item["titulo"],
+                "desconto": (media_preco - preco_atual) / media_preco if media_preco else 0,
+            })
+            mensagem = f"🚨 PROMOÇÃO!\n\n📚 *{item['titulo']}*\n💰 R$ {formatar_real(preco_atual)}\n\n🔗 {item['url']}"
+            
+            caminho_grafico = os.path.join(ASSETS_DIR, f"grafico_{item_id}.png")
+            caminho_capa = os.path.join(ASSETS_DIR, f"capa_{item_id}.jpg")
+            caminho_video = os.path.join(ASSETS_DIR, f"tiktok_{item_id}.mp4")
+            
+            if item.get("imagem_url"):
+                try:
+                    res_capa = requests.get(item["imagem_url"], impersonate="chrome", timeout=10)
+                    if res_capa.status_code == 200:
+                        with open(caminho_capa, 'wb') as f:
+                            f.write(res_capa.content)
+                except Exception:
+                    pass
+
+            try:
+                valores_ordenados = sorted(dados_item["valores_30_dias"], key=lambda x: x["data"])
+                plt.style.use('dark_background')
+                fig, ax = plt.subplots(figsize=(9, 4.5))
+                fig.patch.set_facecolor('#1d1d1d')
+                ax.set_facecolor('#1d1d1d')
+                ax.plot([v["data"] for v in valores_ordenados], [v["preco"] for v in valores_ordenados], color='#FFB300', marker='o', linewidth=2)
+                plt.savefig(caminho_grafico, facecolor=fig.get_facecolor(), dpi=120)
+                plt.close()
+            except Exception:
+                plt.close()
+                caminho_grafico = None
+
+            conteudo_ia = gerar_legenda_ia(
+                item['titulo'],
+                preco_atual,
+                media_preco
+            )
+
+            # Mensagem específica do canal:
+            # header dinâmico + descrição sem spoiler + preço + média + link.
+            mensagem = montar_mensagem_telegram(
+                titulo=item['titulo'],
+                preco_atual=preco_atual,
+                media_preco=media_preco,
+                menor_historico=menor_historico,
+                url=item['url'],
+                descricao_ia=conteudo_ia["descricao_telegram"]
+            )
+            
+            try:
+                gerar_video_tiktok(item, media_preco, caminho_capa if os.path.exists(caminho_capa) else None, caminho_grafico, caminho_video, gancho_ia=conteudo_ia["gancho"], descricao_livro=conteudo_ia.get("descricao_telegram", ""))
+            except Exception:
+                caminho_video = None
+
+            # CRIANDO O BANNER FUNDIDO PARA O TELEGRAM (CAPA + GRÁFICO LADO A LADO)
+            caminho_combo = None
+            if caminho_grafico and os.path.exists(caminho_grafico) and caminho_capa and os.path.exists(caminho_capa):
+                caminho_combo = os.path.join(ASSETS_DIR, f"combo_{item_id}.png")
+                try:
+                    img_grafico = Image.open(caminho_grafico)
+                    img_capa = Image.open(caminho_capa)
+                    altura_alvo = img_grafico.height
+                    largura_capa = int(altura_alvo * (img_capa.width / img_capa.height))
+                    img_capa_resized = img_capa.resize((largura_capa, altura_alvo), Image.Resampling.LANCZOS)
+                    
+                    largura_total = img_grafico.width + largura_capa
+                    img_combo = Image.new('RGB', (largura_total, altura_alvo), (29, 29, 29))
+                    img_combo.paste(img_capa_resized, (0, 0))
+                    img_combo.paste(img_grafico, (largura_capa, 0))
+                    img_combo.save(caminho_combo)
+                except Exception as e:
+                    print(f"Erro ao combinar imagens: {e}")
+                    caminho_combo = caminho_grafico 
+            else:
+                caminho_combo = caminho_grafico
+
+            try:
+                # 1. Envia Imagem Combinada + Promoção (O seu telegram.py já sabe que vai pro Canal)
+                await enviar_mensagem_telegram(mensagem, caminho_foto=caminho_combo)
+                
+                # 2. Envia Vídeo + Estratégia SEO (O seu telegram.py já sabe que vai pro Privado)
+                if caminho_video and os.path.exists(caminho_video):
+                    legenda_privada = (
+                        f"📱 *VÍDEO PRONTO PARA POSTAR*\n\n"
+                        f"📝 *LEGENDA (Focada em reter e sem 'link na bio'):*\n{conteudo_ia['legenda']}\n\n"
+                        f"💬 *COMENTÁRIO PARA FIXAR (Link + Polêmica):*\n{conteudo_ia['comentario_estrategico']}"
+                    )
+                    await enviar_video_telegram(legenda_privada, caminho_video)
+                    os.remove(caminho_video)
+                
+                dados_item["ultimo_preco_divulgado"] = preco_atual
+            except Exception as e:
+                print(f"Erro ao enviar: {e}")
+
+        if preco_atual < menor_historico:
+            historico[item_id]["menor_preco_historico"] = preco_atual
+
+    # Artigo SEO (máx. 1 por execução). Antes do site, para entrar no index e no sitemap.
+    try:
+        gerar_artigo_do_dia(aprovados, ofertas)
+    except Exception as e:
+        print(f"⚠️ Falha ao gerar artigo (bot segue normalmente): {e}")
+
+    gerar_site_estatico(ofertas, historico)
+    if houve_mudanca_no_historico:
+        salvar_json(HISTORICO_FILE, historico)
+
+if __name__ == "__main__":
+    asyncio.run(processar_ofertas())

@@ -1,0 +1,87 @@
+========== 
+Iniciando coleta em: 29/11/2026 as 14:18:55,96 
+========== 
+Already up to date.
+   ⏭️ Sem preço agora: O Hobbit + pôster
+   ⏭️ Sem preço agora: Box Trilogia O Senhor dos Anéis
+   ⏭️ Sem preço agora: O cavaleiro dos Sete Reinos
+   ⏭️ Sem preço agora: Palavras de Radiância
+   ⏭️ Sem preço agora: Box Trono de vidro - Novas capas
+   ⏭️ Sem preço agora: Box Corte de espinhos e rosas
+   ⏭️ Sem preço agora: Box Harry Potter - Edição Comemorativa
+   ⏭️ Sem preço agora: Desejos imortais
+   ⏭️ Sem preço agora: PRÍNCIPE FÊNIX - Destinos Cruzados: Um l
+   ⏭️ Sem preço agora: Pacto de Sangue
+   ⏭️ Sem preço agora: Floresta Sombria: O despertar do mal
+   ⏭️ Sem preço agora: A Sombra do Mago: Um Épico de Fantasia S
+📝 Gerando artigo SEO: Corte de asas e ruína -> posts/corte-de-asas-e-ruina.html
+❌ Erro ao gerar artigo (tentativa 1): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+❌ Erro ao gerar artigo (tentativa 2): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+🌐 Site gerado: 409 livros, 255 guia(s).
+fatal: Unable to create 'C:/Users/ferag/OneDrive/Documents/bot-amazon-promocoes/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/ferag/OneDrive/Documents/bot-amazon-promocoes/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/ferag/OneDrive/Documents/bot-amazon-promocoes/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+Everything up-to-date
+Finalizado em: 29/11/2026 as 14:24:46,15 
+ 
+========== 
+Iniciando coleta em: 29/11/2026 as 15:00:01,67 
+========== 
+Already up to date.
+   ⏭️ Sem preço agora: Box duologia Divinos Rivais
+   ⏭️ Sem preço agora: O cemitério de gigantes
+   ⏭️ Sem preço agora: O último ancestral: Uma distopia brasile
+   ⏭️ Sem preço agora: Memory Rift: Fenda da Memória: Um thrill
+   ⏭️ Sem preço agora: Cyberpunk 2077: trauma team
+   ⏭️ Sem preço agora: Kit Box Trilogia Sprawl + Cyberpunk + Cy
+   ⏭️ Sem preço agora: Cyberpunk 2077: Nenhum acaso
+   ⏭️ Sem preço agora: Cyberpunk: Edgerunners Madness 01 - Capa
+   ⏭️ Sem preço agora: Cyberpunk 2077 Omnibus Volume 1
+   ⏭️ Sem preço agora: Cyberpunk 2077: The Complete Official Gu
+   ⏭️ Sem preço agora: Kit Cyberpunk 2077: Nenhum + Cyberpunk 2
+   ⏭️ Sem preço agora: Cyberpunk 2077 Library Edition Volume 2
+   ⏭️ Sem preço agora: Nós
+   ⏭️ Sem preço agora: O Homem do Castelo Alto
+🌐 Site gerado: 408 livros, 255 guia(s).
+fatal: Unable to create 'C:/Users/ferag/OneDrive/Documents/bot-amazon-promocoes/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/ferag/OneDrive/Documents/bot-amazon-promocoes/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/ferag/OneDrive/Documents/bot-amazon-promocoes/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+Everything up-to-date
+Finalizado em: 29/11/2026 as 15:02:55,46 
+ 
