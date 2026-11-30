@@ -63,7 +63,13 @@ async def _render():
 
         saida = f"saida/tiktok_{item_id}.mp4"
         try:
-            ok = await montar_video(roteiro, capa, graf if tem_graf else None, saida)
+            ok = await montar_video(
+                roteiro,
+                capa,
+                graf if tem_graf else None,
+                saida,
+                fatos=it["fatos"],
+            )
         except Exception as e:
             print(f"   ❌ Falha no vídeo: {e}")
             ok = False

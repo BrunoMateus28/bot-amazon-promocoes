@@ -153,7 +153,8 @@ async def t_coleta():
     async def rodada(asins):
         t0, vistos = time.time(), []
         async for lote in coleta.coletar_lotes(amostra, asins, {}):
-            for it, asin, preco, _st in lote:
+            for item_lote in lote:
+                it, asin, preco = item_lote[0], item_lote[1], item_lote[2]
                 vistos.append((it["titulo"][:30], asin, preco))
                 if asin:
                     asins[it["id"]] = asin
@@ -198,15 +199,17 @@ def t_gemini():
     rot = conteudo.gerar_roteiro(fatos, opiniao)
     assert rot, "gerar_roteiro falhou"
     CTX["roteiro"] = rot
-    print(f"     Gancho  : {rot.gancho}\n     Falas   : {' '.join(rot.falas)}\n     Legenda : {rot.legenda_tiktok}")
-    saida.append("roteiro")
+    fmt = getattr(rot, "formato", "desconhecido")
+    audio_sub = getattr(rot, "subgenero_audio", "epico")
+    print(f"     Formato : {fmt} (trilha: {audio_sub})\n     Gancho  : {rot.gancho}\n     Falas   : {' '.join(rot.falas)}\n     Legenda : {rot.legenda_tiktok}")
+    saida.append(f"roteiro ({fmt})")
 
-    for fmt, dados in (("debate", []), ("espera", [{"titulo": fatos["titulo"], "preco_atual": 61.9,
-                                                    "media_30d": 49.0, "alta_pct": 26}])):
-        t = conteudo.gerar_engajamento(fmt, dados, "fantasia, grimdark", [])
-        assert t, f"gerar_engajamento({fmt}) falhou"
-        print(f"     {fmt:<8}: {t}")
-        saida.append(fmt)
+    for fmt_eng, dados in (("debate", []), ("espera", [{"titulo": fatos["titulo"], "preco_atual": 61.9,
+                                                        "media_30d": 49.0, "alta_pct": 26}])):
+        t = conteudo.gerar_engajamento(fmt_eng, dados, "fantasia, grimdark", [])
+        assert t, f"gerar_engajamento({fmt_eng}) falhou"
+        print(f"     {fmt_eng:<8}: {t}")
+        saida.append(fmt_eng)
     return "gerou: " + ", ".join(saida)
 
 
@@ -231,17 +234,36 @@ def t_imagens():
     return "capa, gráficos e combo gerados"
 
 
-async def t_video():
+async def t_video(formato_forcado=None):
     from src import conteudo, video
-    rot = CTX.get("roteiro") or conteudo.Roteiro(
-        gancho="Esse livro tem uma capa que ninguém esquece.",
-        falas=["A premissa cabe numa frase e a edição é capa dura.",
-               "Hoje ele está abaixo da média dos últimos dias.",
-               "Tá quarenta e dois reais, a média era cinquenta e dois.",
-               "Pergunta honesta: você começaria por ele?"],
-        legenda_tiktok="Você começaria por esse? #fantasia #booktok", comentario_fixado="Qual o seu favorito?")
+    rot = CTX.get("roteiro")
+    if not rot:
+        fmt_demo = formato_forcado or "atmosferico_narrado"
+        rot = conteudo.Roteiro(
+            formato=fmt_demo,
+            gancho="Esse livro caiu bem abaixo da média.",
+            falas=[
+                "A edição é capa dura e tem história fechada.",
+                "Hoje ele está saindo por quarenta e dois reais.",
+                "A média dos últimos dias por aqui era cinquenta e dois.",
+                "O link com desconto tá na bio antes que suba."
+            ],
+            subgenero_audio="epico",
+            legenda_tiktok="Você já leu esse? #fantasia #booktok (link de afiliado) #ad",
+            comentario_fixado="Qual o seu favorito dessa série?"
+        )
+    elif formato_forcado:
+        rot.formato = formato_forcado
+
     saida = os.path.join("saida", "teste_video.mp4")
-    ok = await video.montar_video(rot, CTX["capa"], CTX["grafico_grande"], saida)
+    ok = await video.montar_video(
+        rot,
+        CTX["capa"],
+        CTX["grafico_grande"],
+        saida,
+        fatos=_fatos(),
+        formato=getattr(rot, "formato", None),
+    )
     assert ok, "vídeo não foi gerado"
     info = subprocess.run([video.FFPROBE, "-v", "error", "-show_entries", "stream=codec_type,width,height",
                            "-show_entries", "format=duration", "-of", "default=nw=1", saida],
@@ -251,7 +273,9 @@ async def t_video():
     dur = float(info.split("duration=")[1].split()[0])
     assert 12 <= dur <= 40, f"duração fora do esperado: {dur:.0f}s"
     CTX["video"], CTX["rot"] = os.path.abspath(saida), rot
-    return f"{saida} | {dur:.0f}s | 1080x1920 | com voz. ABRA E ASSISTA."
+    fmt_usado = getattr(rot, "formato", "padrao")
+    modo_audio = "mudo (só trilha)" if fmt_usado == "trailer_mudo" else "narrado + ducking"
+    return f"{saida} | formato: {fmt_usado} | {dur:.1f}s | 1080x1920 | {modo_audio}. ABRA E ASSISTA."
 
 
 # ======================================================================
@@ -296,7 +320,8 @@ async def t_publicar(rede, real):
                 r = await poster.postar_x(ctx, texto_x, CTX.get("video") if os.getenv("TESTE_X_VIDEO") else None,
                                           marca, dry=not real)
             else:
-                r = await poster.postar_tiktok(ctx, "Teste do Bardo, pode ignorar. #teste", CTX["video"], marca,
+                legenda_tt = CTX["rot"].legenda_tiktok if CTX.get("rot") else "Teste do Bardo. #teste (link de afiliado) #ad"
+                r = await poster.postar_tiktok(ctx, legenda_tt, CTX["video"], marca,
                                                dry=not real, privado=real)
         except poster.SessaoExpirada:
             raise AssertionError(f"sessão do {rede} expirada: rode login_{rede}.bat")
@@ -314,6 +339,8 @@ def main():
     ap.add_argument("--sem-coleta", action="store_true")
     ap.add_argument("--sem-video", action="store_true")
     ap.add_argument("--sem-gemini", action="store_true")
+    ap.add_argument("--formato", choices=["trailer_mudo", "atmosferico_narrado", "tropes_rapido", "radar_oferta"],
+                    help="Força um formato específico de vídeo no teste")
     ap.add_argument("--x-dry", action="store_true")
     ap.add_argument("--x-real", action="store_true")
     ap.add_argument("--tiktok-dry", action="store_true")
@@ -332,7 +359,7 @@ def main():
         etapa("7. Gemini: prompts novos + lint", t_gemini)
     etapa("8. Capa, gráfico e combo", t_imagens)
     if not a.sem_video:
-        etapa("9. Vídeo (voz + legendas + FFmpeg)", t_video)
+        etapa("9. Vídeo (voz + legendas + FFmpeg)", t_video, a.formato)
     etapa("10. Mensagem do canal", t_mensagem_canal)
     etapa("11. Telegram privado (alerta + vídeo)", t_telegram)
 

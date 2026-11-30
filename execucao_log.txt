@@ -168,3 +168,88 @@ To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
    ac104da..6f4ccb5  main -> main
 Finalizado em: 29/11/2026 as 16:25:16,42 
  
+========== 
+Iniciando coleta em: 29/11/2026 as 17:00:01,39 
+========== 
+Already up to date.
+Elegíveis: 426 de 433 (7 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): Ritos de passagem
+   ⏭️ Sem preço (sem_estoque): Elos da mente: 2
+   ⏭️ Sem preço (sem_estoque): Box Ficção Completa de Edgar Allan Poe
+   ⏭️ Sem preço (sem_estoque): O sacrifício
+   ⏭️ Sem preço (sem_estoque): A cabeça do santo
+   ⏭️ Sem preço (sem_estoque): A Biblioteca da Meia-Noite
+   ⏭️ Sem preço (sem_estoque): Box Trilogia O Senhor dos Anéis
+   ⏭️ Sem preço (sem_estoque): Box Trilogia O Senhor dos Anéis
+   ⏭️ Sem preço (sem_estoque): Palavras de Radiância
+   ⏭️ Sem preço (sem_estoque): Ritmo da Guerra
+   ⏭️ Sem preço (sem_estoque): O alquimista
+   ⏭️ Sem preço (sem_estoque): O nome do vento
+   ⏭️ Sem preço (sem_estoque): A música do silêncio
+   ⏭️ Sem preço (sem_estoque): O temor do sábio
+   ⏭️ Sem preço (sem_estoque): Box As crônicas de Artur
+   ⏭️ Sem preço (sem_estoque): Mistborn: O Poço da Ascensão
+   ⏭️ Sem preço (sem_estoque): Mistborn: O Herói das Eras
+   ⏭️ Sem preço (sem_estoque): Box Trono de vidro - Novas capas
+   ⏭️ Sem preço (sem_estoque): Box Corte de espinhos e rosas
+   ⏭️ Sem preço (sem_estoque): O Feiticeiro de Terramar
+   ⏭️ Sem preço (sem_estoque): Circe
+   ⏭️ Sem preço (sem_estoque): As Crônicas de Nárnia (Volume Único)
+   ⏭️ Sem preço (sem_estoque): Duna
+📊 Rodada: 60 checados | 35 com preço | 25 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 407 livros, 255 guia(s).
+[main 9fb75a1] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 54 insertions(+), 278 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   46897a4..9fb75a1  main -> main
+Finalizado em: 29/11/2026 as 17:05:04,58 
+ 
+========== 
+Iniciando coleta em: 29/11/2026 as 19:00:01,81 
+========== 
+Already up to date.
+Elegíveis: 401 de 433 (32 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): Box Harry Potter - Edição Comemorativa
+   ⏭️ Sem preço (erro): Percy Jackson e os Olimpianos (Box)
+   ⏭️ Sem preço (sem_estoque): A ordem dos mantos prateados (Vol. 1 Silvercl
+   ⏭️ Sem preço (sem_estoque): Os garotos corvos (Vol. 1 A saga dos corvos)
+   ⏭️ Sem preço (sem_estoque): Crônicas de dragonlance vol. 1 - dragões do c
+   ⏭️ Sem preço (sem_estoque): A linguagem dos dragões (Vol. 1)
+   ⏭️ Sem preço (sem_estoque): Uma chama entre as cinzas (Vol. 1)
+   ⏭️ Sem preço (sem_estoque): Colheita de fogo e sangue – Uma fantasia somb
+   ⏭️ Sem preço (sem_estoque): O último rei Dragão: Os reis de Avalier – Vol
+   ⏭️ Sem preço (sem_estoque): A guardiã de pedras – Romantasia slow burn em
+   ⏭️ Sem preço (sem_estoque): Desejos imortais
+   ⏭️ Sem preço (sem_estoque): Pacto de Sangue
+   ⏭️ Sem preço (sem_estoque): O cemitério de gigantes
+📊 Rodada: 60 checados | 44 com preço | 15 sem estoque na Amazon | 1 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 408 livros, 255 guia(s).
+[main 6f0fa90] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 8 insertions(+), 20 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   9fb75a1..6f0fa90  main -> main
+Finalizado em: 29/11/2026 as 19:04:57,13 
+ 
+========== 
+Iniciando coleta em: 29/11/2026 as 21:00:01,87 
+========== 
+Already up to date.
+Elegíveis: 412 de 433 (21 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): Tênebra: Narrativas brasileiras de horror [18
+   ⏭️ Sem preço (sem_estoque): Desencantos: fantasia dramática
+   ⏭️ Sem preço (sem_estoque): Neuromancer: 1
+   ⏭️ Sem preço (sem_estoque): Cyberpunk 2077: trauma team
+   ⏭️ Sem preço (sem_estoque): Cyberpunk: Edgerunners Madness 01 - Capa Vari
+   ⏭️ Sem preço (sem_estoque): Nós
+   ⏭️ Sem preço (sem_estoque): O Homem do Castelo Alto
+📊 Rodada: 60 checados | 41 com preço | 19 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 408 livros, 255 guia(s).
+[main 04ce20c] Atualizacao automatica: Novos precos, graficos e artigos
+ 5 files changed, 6 insertions(+), 6 deletions(-)
+ create mode 100644 assets/trilhas/01_taverna_arpejo.mp3
+ create mode 100644 assets/trilhas/02_suspense_pulso.mp3
+ create mode 100644 assets/trilhas/03_booktok_lofi.mp3
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   68bef60..04ce20c  main -> main
+Finalizado em: 29/11/2026 as 21:03:43,49 
+ 

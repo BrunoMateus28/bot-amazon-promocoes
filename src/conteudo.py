@@ -40,6 +40,7 @@ não perca, corra, aproveite, confira, vale cada centavo, você vai amar, obra-p
 """.strip()
 
 ANGULOS = ["preco_vs_media", "formato_edicao", "para_quem_curte", "serie_contexto", "pergunta_aberta"]
+FORMATOS_ROTEIRO = ["radar", "vitrine", "comparativo"]
 
 P_OFERTA_X = """
 FATOS: {fatos}
@@ -67,17 +68,26 @@ Exemplo bom (só ilustra o tom; use os números reais dos FATOS):
 P_ROTEIRO = """
 FATOS: {fatos}
 OPINIAO_DONO: {opiniao}
+FORMATO DO VÍDEO: {formato}
 
-Escreva um roteiro FALADO de 20 a 28 segundos para TikTok.
-- "gancho": até 7 palavras. Pergunta específica ou afirmação estranha sobre o livro. Sem preço, sem "promoção".
-- "falas": 4 a 6 frases curtas, lidas em voz alta, somando de 50 a 75 palavras.
-  A 1ª expande o gancho com UM fato concreto. Uma das falas mostra o preço como fato
-  ("tá R$ X, a média era R$ Y"), sem verbo de venda. A última fecha o loop, ecoando o gancho.
-- "legenda_tiktok": até 120 caracteres, com 1 pergunta real e no máximo 3 hashtags.
-- "comentario_fixado": uma pergunta de leitor, sem link.
+Crie o roteiro de um micro-trailer de TikTok (18 a 24 segundos) para este livro.
+REGRA DE OURO: Só cite tropes, elementos ou clima que estejam comprovados nos FATOS (sinopse, tags, categoria, edição). Nunca invente enredo.
 
-Proibido: chamada para compra, "link na bio", urgência, escassez, "menor preço", "melhor preço".
-Escreva para ser FALADO: sem parênteses, sem siglas, sem emoji.
+Formatos:
+- trailer_mudo: vídeo SEM narração (só texto cinematográfico na tela + música). Gancho sensorial ou de identificação (0-3s), 3 frases curtas de atmosfera/tropes na tela, revelação do preço atual vs média e CTA para o link na bio.
+- atmosferico_narrado: micro-trailer narrado pelo Bardo. Gancho intrigante, 3 frases curtas situando edição/clima e a queda de preço frente à média, fechando com CTA.
+- tropes_rapido: ritmo rápido destacando 3 características/tags reais do livro antes de revelar o preço de momento e o link na bio.
+- radar_oferta: direto ao ponto na queda de preço frente à média dos últimos dias, edição e CTA para o link na bio.
+
+Campos obrigatórios:
+- "formato": devolva exatamente "{formato}".
+- "gancho": até 8 palavras. Impacto imediato para os primeiros 3 segundos. Sem preço no formato trailer_mudo.
+- "falas": lista de 4 a 5 frases curtas (8 a 13 palavras cada). No formato "trailer_mudo", são os textos que aparecem na tela; nos outros, são as falas do Bardo. A última frase DEVE indicar onde achar o link (ex: "O link tá na bio antes que suba"). Nunca crave o preço como eterno.
+- "subgenero_audio": escolha UMA palavra entre: "epico", "sombrio", "lofi".
+- "legenda_tiktok": até 170 caracteres, com 1 pergunta real, no máximo 3 hashtags e obrigatoriamente "(link de afiliado) #ad".
+- "comentario_fixado": uma pergunta de leitor sem link.
+
+Proibido: termos de vendedor ("corra", "imperdível", "aproveite", "compre agora", "garanta já"), parênteses, siglas e emojis nas falas.
 """.strip()
 
 P_TELEGRAM = """
@@ -119,11 +129,12 @@ class PostOferta(BaseModel):
 
 
 class Roteiro(BaseModel):
+    formato: str
     gancho: str
     falas: list[str]
+    subgenero_audio: str
     legenda_tiktok: str
     comentario_fixado: str
-
 
 class TextoCurto(BaseModel):
     texto: str
@@ -207,9 +218,10 @@ PROIBIDAS = re.compile(
     r"aproveite|confira|vale cada centavo|voc[eê] vai amar|obra-prima|cativante|envolvente|"
     r"de tirar o f[oô]lego", re.I)
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF]")
-VENDA = re.compile(r"\b(compre|comprar|link|bio|corra|garanta|estoque|oferta|promo[cç][aã]o|"
-                   r"desconto|menor pre[cç]o|melhor pre[cç]o|[uú]ltima chance|imperd[ií]vel)\b", re.I)
-VENDA_FALAS = re.compile(r"\b(compre|comprar|link|bio|corra|garanta|estoque|[uú]ltima chance)\b", re.I)
+VENDA_GANCHO = re.compile(r"\b(compre|comprar|link|bio|corra|garanta|estoque|oferta|promo[cç][aã]o|"
+                          r"[uú]ltima chance|imperd[ií]vel)\b", re.I)
+VENDA_FALAS = re.compile(r"\b(compre|comprar|corra|garanta|estoque|[uú]ltima chance|imperd[ií]vel|aproveite)\b", re.I)
+CTA_FALAS = re.compile(r"\b(bio|perfil|coment[ae]|canal|link)\b", re.I)
 
 
 def lint(texto, recentes, max_chars=240, permitir_hashtag=False):
@@ -287,30 +299,42 @@ def gerar_post_oferta(fatos, opiniao, recentes_x):
     return _tentar(gerar, lambda o: [o.tweet], recentes_x, 3, 240, extra)
 
 
-def gerar_roteiro(fatos, opiniao=""):
+def gerar_roteiro(fatos, opiniao="", formato=None):
+    formato_escolhido = formato if formato in FORMATOS_ROTEIRO else random.choice(FORMATOS_ROTEIRO)
+
     def gerar(fb):
-        return chamar(P_ROTEIRO.format(fatos=_fj(fatos), opiniao=opiniao or "(vazio)") + fb, Roteiro)
+        res = chamar(P_ROTEIRO.format(fatos=_fj(fatos), opiniao=opiniao or "(vazio)",
+                                      formato=formato_escolhido) + fb, Roteiro)
+        if res:
+            res.formato = formato_escolhido
+        return res
 
     def textos(o):
         return [o.gancho, o.legenda_tiktok, o.comentario_fixado] + list(o.falas)
 
     def extra(o):
         erros = []
-        if len(o.gancho.split()) > 7:
-            erros.append("gancho com mais de 7 palavras")
-        if VENDA.search(o.gancho) or VENDA.search(o.legenda_tiktok):
-            erros.append("linguagem de venda no gancho ou na legenda")
+        if len(o.gancho.split()) > 8:
+            erros.append("gancho com mais de 8 palavras")
+        if VENDA_GANCHO.search(o.gancho):
+            erros.append("linguagem de venda no gancho")
+        if formato_escolhido == "vitrine" and re.search(r"r\$|\d+%|pre[cç]o|desconto", o.gancho, re.I):
+            erros.append("no formato vitrine o gancho não deve citar preço ou desconto")
         if any(VENDA_FALAS.search(f) for f in o.falas):
-            erros.append("chamada para compra/link nas falas")
+            erros.append("termo agressivo de venda nas falas")
+        if not o.falas or not CTA_FALAS.search(o.falas[-1]):
+            erros.append("a última fala precisa indicar onde achar o link (bio, perfil ou comentários)")
         if any(EMOJI.search(f) for f in o.falas):
             erros.append("emoji nas falas")
         total = sum(len(f.split()) for f in o.falas)
-        if not 45 <= total <= 85:
-            erros.append(f"falas com {total} palavras (precisa de 50 a 75)")
-        if not 3 <= len(o.falas) <= 7:
+        if not 50 <= total <= 85:
+            erros.append(f"falas com {total} palavras (precisa de 55 a 80)")
+        if not 4 <= len(o.falas) <= 6:
             erros.append("use de 4 a 6 falas")
-        if len(o.legenda_tiktok) > 160:
-            erros.append("legenda com mais de 160 caracteres")
+        if len(o.legenda_tiktok) > 185:
+            erros.append("legenda com mais de 185 caracteres")
+        if "afiliado" not in o.legenda_tiktok.lower() or "#ad" not in o.legenda_tiktok.lower():
+            erros.append("legenda_tiktok precisa conter '(link de afiliado) #ad'")
         return erros
 
     return _tentar(gerar, textos, [], 3, 400, extra, permitir_hashtag=True)
