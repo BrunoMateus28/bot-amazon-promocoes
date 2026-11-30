@@ -454655,7 +454655,7 @@
       },
       {
         "data": "2026-11-30",
-        "preco": 43.27
+        "preco": 43.21
       }
     ]
   },
@@ -478435,7 +478435,7 @@
   },
   "a_danca_dos_dragoes_5": {
     "menor_preco_historico": 74.28,
-    "ultimo_preco_divulgado": 74.28,
+    "ultimo_preco_divulgado": 78.99,
     "valores_30_dias": [
       {
         "data": "2026-11-01",
@@ -480003,7 +480003,7 @@
       },
       {
         "data": "2026-11-30",
-        "preco": 76.62
+        "preco": 78.99
       }
     ]
   },
@@ -494235,7 +494235,7 @@
   },
   "corte_de_harmonias_partidas_vol_6_corte_de_espinhos_e_rosas": {
     "menor_preco_historico": 57.44,
-    "ultimo_preco_divulgado": 57.44,
+    "ultimo_preco_divulgado": 70.62,
     "valores_30_dias": [
       {
         "data": "2026-11-01",
@@ -495803,7 +495803,7 @@
       },
       {
         "data": "2026-11-30",
-        "preco": 57.44
+        "preco": 70.62
       }
     ]
   },
@@ -614729,7 +614729,7 @@
   },
   "tudo_que_deixamos_inacabado": {
     "menor_preco_historico": 44.21,
-    "ultimo_preco_divulgado": 44.21,
+    "ultimo_preco_divulgado": 56.9,
     "valores_30_dias": [
       {
         "data": "2026-11-01",
@@ -616297,7 +616297,7 @@
       },
       {
         "data": "2026-11-30",
-        "preco": 44.21
+        "preco": 56.9
       }
     ]
   },
