@@ -28601,7 +28601,7 @@
       },
       {
         "data": "2026-11-30",
-        "preco": 90.0
+        "preco": 90.94
       }
     ]
   },
@@ -30313,7 +30313,7 @@
   },
   "sacramentadora": {
     "menor_preco_historico": 104.39,
-    "ultimo_preco_divulgado": 104.39,
+    "ultimo_preco_divulgado": 115.99,
     "valores_30_dias": [
       {
         "data": "2026-11-01",
@@ -31881,7 +31881,7 @@
       },
       {
         "data": "2026-11-30",
-        "preco": 104.39
+        "preco": 115.99
       }
     ]
   },
@@ -535559,7 +535559,7 @@
       },
       {
         "data": "2026-11-30",
-        "preco": 55.02
+        "preco": 57.03
       }
     ]
   },
@@ -538707,7 +538707,7 @@
       },
       {
         "data": "2026-11-30",
-        "preco": 76.68
+        "preco": 77.09
       }
     ]
   },
@@ -543435,7 +543435,7 @@
   },
   "filhos_de_sangue_e_outras_historias": {
     "menor_preco_historico": 54.0,
-    "ultimo_preco_divulgado": 62.13,
+    "ultimo_preco_divulgado": 79.53,
     "valores_30_dias": [
       {
         "data": "2026-11-01",
@@ -545003,7 +545003,7 @@
       },
       {
         "data": "2026-11-30",
-        "preco": 62.13
+        "preco": 79.53
       }
     ]
   },
@@ -548151,7 +548151,7 @@
       },
       {
         "data": "2026-11-30",
-        "preco": 61.11
+        "preco": 61.03
       }
     ]
   },
