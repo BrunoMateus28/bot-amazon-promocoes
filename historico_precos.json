@@ -304873,7 +304873,7 @@
   },
   "ferreiro_do_bosque_maior": {
     "menor_preco_historico": 31.35,
-    "ultimo_preco_divulgado": 31.35,
+    "ultimo_preco_divulgado": 41.81,
     "valores_30_dias": [
       {
         "data": "2026-11-02",
@@ -306369,7 +306369,7 @@
       },
       {
         "data": "2026-12-01",
-        "preco": 31.35
+        "preco": 41.81
       }
     ]
   },
@@ -307871,7 +307871,7 @@
       },
       {
         "data": "2026-12-01",
-        "preco": 50.93
+        "preco": 51.72
       }
     ]
   },
@@ -312383,84 +312383,8 @@
   },
   "o_silmarillion_j_r_r_tolkien_editado_por_christopher_tolkien_e_ilustrado_por_ted_nasmith": {
     "menor_preco_historico": 76.5,
-    "ultimo_preco_divulgado": 76.5,
+    "ultimo_preco_divulgado": 83.31,
     "valores_30_dias": [
-      {
-        "data": "2026-11-01",
-        "preco": 86.05
-      },
-      {
-        "data": "2026-11-01",
-        "preco": 86.05
-      },
-      {
-        "data": "2026-11-01",
-        "preco": 86.05
-      },
-      {
-        "data": "2026-11-01",
-        "preco": 86.05
-      },
-      {
-        "data": "2026-11-01",
-        "preco": 86.05
-      },
-      {
-        "data": "2026-11-01",
-        "preco": 86.05
-      },
-      {
-        "data": "2026-11-01",
-        "preco": 86.05
-      },
-      {
-        "data": "2026-11-01",
-        "preco": 97.93
-      },
-      {
-        "data": "2026-11-01",
-        "preco": 97.93
-      },
-      {
-        "data": "2026-11-01",
-        "preco": 97.93
-      },
-      {
-        "data": "2026-11-01",
-        "preco": 97.93
-      },
-      {
-        "data": "2026-11-01",
-        "preco": 97.93
-      },
-      {
-        "data": "2026-11-01",
-        "preco": 97.93
-      },
-      {
-        "data": "2026-11-01",
-        "preco": 97.93
-      },
-      {
-        "data": "2026-11-01",
-        "preco": 97.93
-      },
-      {
-        "data": "2026-11-01",
-        "preco": 97.93
-      },
-      {
-        "data": "2026-11-01",
-        "preco": 97.93
-      },
-      {
-        "data": "2026-11-01",
-        "preco": 97.93
-      },
-      {
-        "data": "2026-11-01",
-        "preco": 97.93
-      },
       {
         "data": "2026-11-02",
         "preco": 97.93
@@ -313952,6 +313876,10 @@
       {
         "data": "2026-11-30",
         "preco": 76.5
+      },
+      {
+        "data": "2026-12-01",
+        "preco": 83.31
       }
     ]
   },
@@ -321477,7 +321405,7 @@
   },
   "the_witcher_box_capa_dura": {
     "menor_preco_historico": 452.42,
-    "ultimo_preco_divulgado": 452.42,
+    "ultimo_preco_divulgado": 484.23,
     "valores_30_dias": [
       {
         "data": "2026-11-02",
@@ -322973,7 +322901,7 @@
       },
       {
         "data": "2026-12-01",
-        "preco": 457.68
+        "preco": 484.23
       }
     ]
   },
@@ -325977,7 +325905,7 @@
       },
       {
         "data": "2026-12-01",
-        "preco": 58.41
+        "preco": 58.99
       }
     ]
   },
@@ -330489,7 +330417,7 @@
   },
   "the_witcher_box_capa_game": {
     "menor_preco_historico": 362.08,
-    "ultimo_preco_divulgado": 414.38,
+    "ultimo_preco_divulgado": 579.9,
     "valores_30_dias": [
       {
         "data": "2026-11-02",
@@ -331985,7 +331913,7 @@
       },
       {
         "data": "2026-12-01",
-        "preco": 414.38
+        "preco": 579.9
       }
     ]
   },
@@ -339495,7 +339423,7 @@
       },
       {
         "data": "2026-12-01",
-        "preco": 85.83
+        "preco": 85.82
       }
     ]
   },
@@ -340997,13 +340925,13 @@
       },
       {
         "data": "2026-12-01",
-        "preco": 99.9
+        "preco": 93.43
       }
     ]
   },
   "os_despossuidos": {
     "menor_preco_historico": 58.12,
-    "ultimo_preco_divulgado": 66.4,
+    "ultimo_preco_divulgado": 77.16,
     "valores_30_dias": [
       {
         "data": "2026-11-02",
@@ -342491,7 +342419,7 @@
       },
       {
         "data": "2026-12-01",
-        "preco": 66.4
+        "preco": 77.16
       }
     ]
   },
@@ -371021,7 +370949,7 @@
       },
       {
         "data": "2026-12-01",
-        "preco": 175.67
+        "preco": 176.95
       }
     ]
   },
@@ -381533,7 +381461,7 @@
   },
   "os_gregos_a_trajetoria_de_um_povo_que_moldou_a_cultura_ocidental": {
     "menor_preco_historico": 59.18,
-    "ultimo_preco_divulgado": 65.09,
+    "ultimo_preco_divulgado": 68.73,
     "valores_30_dias": [
       {
         "data": "2026-11-02",
@@ -383029,7 +382957,7 @@
       },
       {
         "data": "2026-12-01",
-        "preco": 66.74
+        "preco": 68.73
       }
     ]
   },
