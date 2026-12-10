@@ -134,26 +134,31 @@ async def postar_x(ctx, textos, video, marca, dry=False):
         raise SessaoExpirada("x")
     await olhar_feed(page, (8, 25))
 
-    await page.goto("https://x.com/compose/post", wait_until="domcontentloaded")
-    modal = page.get_by_role("dialog")
-    caixa = modal.get_by_test_id("tweetTextarea_0")
-    await caixa.wait_for(timeout=25000)
+    btn_abrir = page.get_by_test_id("SideNav_NewTweet_Button")
+    if await btn_abrir.count() > 0:
+        await btn_abrir.first.click()
+    else:
+        await page.goto("https://x.com/compose/post", wait_until="domcontentloaded")
+    await pausa(1.5, 3)
+
+    caixa = page.locator('[data-testid="tweetTextarea_0"], div[role="dialog"] div[role="textbox"]').last
+    await caixa.wait_for(state="visible", timeout=25000)
     await mexer_mouse(page, 2)
     await digitar(page, caixa, textos[0])
 
     if video and os.path.exists(video):
-        await modal.locator('input[data-testid="fileInput"]').first.set_input_files(video)
+        await page.locator('input[data-testid="fileInput"]').last.set_input_files(video)
         await pausa(3, 6)
 
     if len(textos) > 1:  # thread: o 2º post leva o link de afiliado
         await pausa(1, 2.5)
-        await modal.get_by_test_id("addButton").click()
-        caixa2 = modal.get_by_test_id("tweetTextarea_1")
-        await caixa2.wait_for(timeout=10000)
+        await page.get_by_test_id("addButton").last.click()
+        caixa2 = page.locator('[data-testid="tweetTextarea_1"], div[role="dialog"] div[role="textbox"]').last
+        await caixa2.wait_for(state="visible", timeout=15000)
         await digitar(page, caixa2, textos[1])
 
     await pausa(1.5, 4)
-    botao = modal.get_by_test_id("tweetButton")
+    botao = page.get_by_test_id("tweetButton").last
     await botao.wait_for(timeout=15000)
     await esperar_habilitado(botao, 120)
     if dry:  # teste: tudo pronto, mas NÃO publica
