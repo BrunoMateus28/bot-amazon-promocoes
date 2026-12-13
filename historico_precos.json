@@ -30507,7 +30507,7 @@
       },
       {
         "data": "2026-12-13",
-        "preco": 57.52
+        "preco": 59.78
       }
     ]
   },
@@ -38817,7 +38817,7 @@
       },
       {
         "data": "2026-12-13",
-        "preco": 212.7
+        "preco": 212.0
       }
     ]
   },
@@ -64415,7 +64415,7 @@
       },
       {
         "data": "2026-12-13",
-        "preco": 129.66
+        "preco": 129.42
       }
     ]
   },
@@ -66666,8 +66666,8 @@
     ]
   },
   "binding_13_marcacao_cerrada_no_amor_1": {
-    "menor_preco_historico": 43.8,
-    "ultimo_preco_divulgado": 48.3,
+    "menor_preco_historico": 43.6,
+    "ultimo_preco_divulgado": 43.6,
     "valores_30_dias": [
       {
         "data": "2026-11-14",
@@ -67415,7 +67415,7 @@
       },
       {
         "data": "2026-12-13",
-        "preco": 48.3
+        "preco": 43.6
       }
     ]
   },
@@ -285363,13 +285363,13 @@
       },
       {
         "data": "2026-12-13",
-        "preco": 37.88
+        "preco": 37.67
       }
     ]
   },
   "a_guardia_de_pedras_romantasia_slow_burn_em_edicao_com_capa_dura_e_pintura_trilateral_primeiro_livro_da_serie_os_dragoes_originais": {
     "menor_preco_historico": 42.3,
-    "ultimo_preco_divulgado": 42.89,
+    "ultimo_preco_divulgado": 46.89,
     "valores_30_dias": [
       {
         "data": "2026-11-14",
@@ -286117,7 +286117,7 @@
       },
       {
         "data": "2026-12-13",
-        "preco": 42.89
+        "preco": 46.89
       }
     ]
   },
