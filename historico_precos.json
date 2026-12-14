@@ -76447,7 +76447,7 @@
       },
       {
         "data": "2026-12-14",
-        "preco": 110.07
+        "preco": 111.76
       }
     ]
   },
@@ -198023,7 +198023,7 @@
   },
   "hereges_de_duna": {
     "menor_preco_historico": 70.06,
-    "ultimo_preco_divulgado": 83.78,
+    "ultimo_preco_divulgado": 91.6,
     "valores_30_dias": [
       {
         "data": "2026-11-15",
@@ -198707,7 +198707,7 @@
       },
       {
         "data": "2026-12-14",
-        "preco": 83.78
+        "preco": 91.6
       }
     ]
   },
@@ -252787,7 +252787,7 @@
   },
   "a_terra_longa_vol_1": {
     "menor_preco_historico": 48.0,
-    "ultimo_preco_divulgado": 57.02,
+    "ultimo_preco_divulgado": 54.74,
     "valores_30_dias": [
       {
         "data": "2026-11-15",
@@ -253479,7 +253479,7 @@
       },
       {
         "data": "2026-12-14",
-        "preco": 57.02
+        "preco": 54.74
       }
     ]
   },
