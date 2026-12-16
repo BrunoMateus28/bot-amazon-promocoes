@@ -3143,7 +3143,7 @@
   },
   "a_ascensao_do_dragon": {
     "menor_preco_historico": 113.8,
-    "ultimo_preco_divulgado": 113.8,
+    "ultimo_preco_divulgado": 139.9,
     "valores_30_dias": [
       {
         "data": "2026-11-16",
@@ -3767,7 +3767,7 @@
       },
       {
         "data": "2026-12-15",
-        "preco": 113.8
+        "preco": 139.9
       }
     ]
   },
@@ -6169,13 +6169,13 @@
       },
       {
         "data": "2026-12-15",
-        "preco": 91.44
+        "preco": 95.92
       }
     ]
   },
   "fogo_sangue_1": {
     "menor_preco_historico": 57.07,
-    "ultimo_preco_divulgado": 72.7,
+    "ultimo_preco_divulgado": 71.25,
     "valores_30_dias": [
       {
         "data": "2026-11-16",
@@ -6799,7 +6799,7 @@
       },
       {
         "data": "2026-12-15",
-        "preco": 72.7
+        "preco": 71.25
       }
     ]
   },
@@ -99581,7 +99581,7 @@
       },
       {
         "data": "2026-12-15",
-        "preco": 36.4
+        "preco": 39.8
       }
     ]
   },
@@ -103971,7 +103971,7 @@
       },
       {
         "data": "2026-12-15",
-        "preco": 59.26
+        "preco": 59.7
       }
     ]
   },
@@ -208831,7 +208831,7 @@
   },
   "corte_de_harmonias_partidas_vol_6_corte_de_espinhos_e_rosas": {
     "menor_preco_historico": 57.44,
-    "ultimo_preco_divulgado": 67.4,
+    "ultimo_preco_divulgado": 66.9,
     "valores_30_dias": [
       {
         "data": "2026-11-16",
@@ -209455,7 +209455,7 @@
       },
       {
         "data": "2026-12-15",
-        "preco": 67.4
+        "preco": 66.9
       }
     ]
   },
@@ -210767,7 +210767,7 @@
   },
   "cidade_da_lua_crescente_casa_de_chama_e_sombra_vol_3": {
     "menor_preco_historico": 49.95,
-    "ultimo_preco_divulgado": 61.09,
+    "ultimo_preco_divulgado": 66.4,
     "valores_30_dias": [
       {
         "data": "2026-11-16",
@@ -211395,7 +211395,7 @@
       },
       {
         "data": "2026-12-15",
-        "preco": 61.09
+        "preco": 66.4
       }
     ]
   },
@@ -218359,7 +218359,7 @@
       },
       {
         "data": "2026-12-15",
-        "preco": 106.78
+        "preco": 104.6
       }
     ]
   },
@@ -261783,7 +261783,7 @@
       },
       {
         "data": "2026-12-15",
-        "preco": 49.78
+        "preco": 50.54
       }
     ]
   },
