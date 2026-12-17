@@ -67544,34 +67544,6 @@
     "ultimo_preco_divulgado": 54.89,
     "valores_30_dias": [
       {
-        "data": "2026-11-17",
-        "preco": 43.01
-      },
-      {
-        "data": "2026-11-17",
-        "preco": 43.01
-      },
-      {
-        "data": "2026-11-17",
-        "preco": 43.01
-      },
-      {
-        "data": "2026-11-17",
-        "preco": 43.01
-      },
-      {
-        "data": "2026-11-17",
-        "preco": 43.01
-      },
-      {
-        "data": "2026-11-17",
-        "preco": 43.01
-      },
-      {
-        "data": "2026-11-17",
-        "preco": 43.01
-      },
-      {
         "data": "2026-11-18",
         "preco": 43.01
       },
@@ -68105,6 +68077,10 @@
       },
       {
         "data": "2026-12-16",
+        "preco": 55.16
+      },
+      {
+        "data": "2026-12-17",
         "preco": 55.16
       }
     ]
@@ -73799,7 +73775,7 @@
       },
       {
         "data": "2026-12-17",
-        "preco": 49.78
+        "preco": 50.15
       }
     ]
   },
@@ -180490,34 +180466,6 @@
     "ultimo_preco_divulgado": 57.38,
     "valores_30_dias": [
       {
-        "data": "2026-11-17",
-        "preco": 61.29
-      },
-      {
-        "data": "2026-11-17",
-        "preco": 61.29
-      },
-      {
-        "data": "2026-11-17",
-        "preco": 61.29
-      },
-      {
-        "data": "2026-11-17",
-        "preco": 61.29
-      },
-      {
-        "data": "2026-11-17",
-        "preco": 61.29
-      },
-      {
-        "data": "2026-11-17",
-        "preco": 61.29
-      },
-      {
-        "data": "2026-11-17",
-        "preco": 61.29
-      },
-      {
         "data": "2026-11-18",
         "preco": 61.29
       },
@@ -181047,6 +180995,10 @@
       },
       {
         "data": "2026-12-16",
+        "preco": 57.38
+      },
+      {
+        "data": "2026-12-17",
         "preco": 57.38
       }
     ]
@@ -211051,7 +211003,7 @@
   },
   "carmilla_a_vampira_de_karnstein_o_vampiro_literatura_gotica_capa_dura_o_vampiro_de_john_william_polidori": {
     "menor_preco_historico": 22.93,
-    "ultimo_preco_divulgado": 23.4,
+    "ultimo_preco_divulgado": 22.93,
     "valores_30_dias": [
       {
         "data": "2026-11-18",
@@ -211583,7 +211535,7 @@
       },
       {
         "data": "2026-12-17",
-        "preco": 23.4
+        "preco": 22.93
       }
     ]
   },
