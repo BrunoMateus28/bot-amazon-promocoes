@@ -126,6 +126,32 @@ async def pagina(ctx):
 # ----------------------------------------------------------------------
 # X
 # ----------------------------------------------------------------------
+async def _esperar_pos_post_x(page, modal, caixa):
+    """Confirma que o envio avançou sem depender apenas de `detached` da textarea."""
+    prazo = time.time() + 45
+    while time.time() < prazo:
+        try:
+            if await modal.count() == 0 or not await modal.first.is_visible():
+                return
+        except Exception:
+            return
+
+        try:
+            if await caixa.count() == 0:
+                return
+            is_ro = await caixa.first.get_attribute("readonly")
+            aria_dis = await caixa.first.get_attribute("aria-disabled")
+            if is_ro is not None or aria_dis == "true":
+                await asyncio.sleep(2)
+                return
+        except Exception:
+            pass
+
+        await asyncio.sleep(1)
+
+    raise TimeoutError("compositor do X não fechou nem confirmou envio a tempo")
+
+
 async def postar_x(ctx, textos, video, marca, dry=False):
     page = await pagina(ctx)
     await page.goto("https://x.com/home", wait_until="domcontentloaded")
@@ -134,41 +160,76 @@ async def postar_x(ctx, textos, video, marca, dry=False):
         raise SessaoExpirada("x")
     await olhar_feed(page, (8, 25))
 
-    btn_abrir = page.get_by_test_id("SideNav_NewTweet_Button")
+    btn_abrir = page.locator('[data-testid="SideNav_NewTweet_Button"]')
     if await btn_abrir.count() > 0:
         await btn_abrir.first.click()
     else:
         await page.goto("https://x.com/compose/post", wait_until="domcontentloaded")
     await pausa(1.5, 3)
 
-    caixa = page.locator('[data-testid="tweetTextarea_0"], div[role="dialog"] div[role="textbox"]').last
-    await caixa.wait_for(state="visible", timeout=25000)
+    modal = page.locator('[data-slot="xds-modal-scroller"], div[role="dialog"]').last
+    await modal.wait_for(state="visible", timeout=25000)
+
+    formularios = modal.locator("form")
+    form1 = formularios.first
+    await form1.wait_for(state="visible", timeout=25000)
+
+    caixa1 = form1.locator(
+        'textarea[placeholder="O que está acontecendo?"], '
+        'textarea[aria-label="O que está acontecendo?"], '
+        '[data-testid="tweetTextarea_0"], '
+        'div[contenteditable="true"], '
+        'div[role="textbox"]'
+    ).first
+    await caixa1.wait_for(state="visible", timeout=25000)
+
     await mexer_mouse(page, 2)
-    await digitar(page, caixa, textos[0])
+    await digitar(page, caixa1, textos[0])
 
     if video and os.path.exists(video):
-        await page.locator('input[data-testid="fileInput"]').last.set_input_files(video)
+        await form1.locator('[data-media-upload-dropzone] input[type="file"], input[type="file"]').last.set_input_files(video)
         await pausa(3, 6)
 
     if len(textos) > 1:  # thread: o 2º post leva o link de afiliado
         await pausa(1, 2.5)
-        await page.get_by_test_id("addButton").last.click()
-        caixa2 = page.locator('[data-testid="tweetTextarea_1"], div[role="dialog"] div[role="textbox"]').last
+        btn_thread = form1.locator(
+            'button[aria-label="Adicionar outro post"], '
+            '[data-testid="addButton"], '
+            'button[aria-label*="Adicionar"]'
+        ).last
+        await btn_thread.click()
+
+        form2 = formularios.nth(1)
+        await form2.wait_for(state="visible", timeout=15000)
+
+        caixa2 = form2.locator(
+            'textarea[placeholder="O que está acontecendo?"], '
+            'textarea[aria-label="O que está acontecendo?"], '
+            '[data-testid^="tweetTextarea_"], '
+            'div[contenteditable="true"], '
+            'div[role="textbox"]'
+        ).first
         await caixa2.wait_for(state="visible", timeout=15000)
+        await caixa2.click()
+        await pausa(0.3, 0.7)
         await digitar(page, caixa2, textos[1])
 
     await pausa(1.5, 4)
-    botao = page.get_by_test_id("tweetButton").last
+    botao = modal.locator('[data-testid="tweetButton"], button[data-slot="xds-button"]').filter(
+        has_text=re.compile(r"^Postar( tudo)?$", re.I)
+    ).last
     await botao.wait_for(timeout=15000)
-    await esperar_habilitado(botao, 120)
+
+    timeout_habilitar = 20 if dry else 120
+    await esperar_habilitado(botao, timeout_habilitar)
+
     if dry:  # teste: tudo pronto, mas NÃO publica
         await _print_dry(page, "x")
         return "dry"
+
     await botao.click()
     marca["clicou"] = True
-    await caixa.wait_for(state="detached", timeout=45000)  # compositor fechou = publicou
-
-
+    await _esperar_pos_post_x(page, modal, caixa1)
 # ----------------------------------------------------------------------
 # TikTok
 # ----------------------------------------------------------------------
