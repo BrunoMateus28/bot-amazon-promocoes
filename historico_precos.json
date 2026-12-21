@@ -9927,7 +9927,7 @@
       },
       {
         "data": "2026-12-21",
-        "preco": 77.51
+        "preco": 78.09
       }
     ]
   },
@@ -21295,7 +21295,7 @@
       },
       {
         "data": "2026-12-21",
-        "preco": 66.99
+        "preco": 63.84
       }
     ]
   },
@@ -57851,13 +57851,13 @@
       },
       {
         "data": "2026-12-21",
-        "preco": 71.7
+        "preco": 72.92
       }
     ]
   },
   "guerra_primitiva_livro_que_inspirou_o_filme_guerra_primitiva_disponivel_nos_streamings_volume_1": {
-    "menor_preco_historico": 47.7,
-    "ultimo_preco_divulgado": 47.7,
+    "menor_preco_historico": 44.77,
+    "ultimo_preco_divulgado": 44.77,
     "valores_30_dias": [
       {
         "data": "2026-11-22",
@@ -58253,7 +58253,7 @@
       },
       {
         "data": "2026-12-21",
-        "preco": 49.14
+        "preco": 44.77
       }
     ]
   },
@@ -60968,46 +60968,6 @@
     "ultimo_preco_divulgado": 126.33,
     "valores_30_dias": [
       {
-        "data": "2026-11-21",
-        "preco": 126.34
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 126.34
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 126.34
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 126.34
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 126.34
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 126.34
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 126.34
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 126.34
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 126.34
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 126.34
-      },
-      {
         "data": "2026-11-22",
         "preco": 126.34
       },
@@ -61393,6 +61353,10 @@
       },
       {
         "data": "2026-12-20",
+        "preco": 126.33
+      },
+      {
+        "data": "2026-12-21",
         "preco": 126.33
       }
     ]
@@ -68515,7 +68479,7 @@
   },
   "guerra_dos_tronos_rpg": {
     "menor_preco_historico": 29.56,
-    "ultimo_preco_divulgado": 40.06,
+    "ultimo_preco_divulgado": 45.0,
     "valores_30_dias": [
       {
         "data": "2026-11-22",
@@ -68911,7 +68875,7 @@
       },
       {
         "data": "2026-12-21",
-        "preco": 40.06
+        "preco": 45.0
       }
     ]
   },
@@ -171739,6 +171703,10 @@
       },
       {
         "data": "2026-12-20",
+        "preco": 999.0
+      },
+      {
+        "data": "2026-12-21",
         "preco": 999.0
       }
     ]
