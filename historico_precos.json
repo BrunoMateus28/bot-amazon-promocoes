@@ -14275,7 +14275,7 @@
       },
       {
         "data": "2026-12-22",
-        "preco": 61.43
+        "preco": 61.89
       }
     ]
   },
@@ -15733,7 +15733,7 @@
   },
   "box_witcher": {
     "menor_preco_historico": 316.45,
-    "ultimo_preco_divulgado": 528.13,
+    "ultimo_preco_divulgado": 579.9,
     "valores_30_dias": [
       {
         "data": "2026-11-23",
@@ -16089,7 +16089,7 @@
       },
       {
         "data": "2026-12-22",
-        "preco": 528.13
+        "preco": 579.9
       }
     ]
   },
