@@ -3503,7 +3503,7 @@
       },
       {
         "data": "2026-12-21",
-        "preco": 299.9
+        "preco": 282.17
       }
     ]
   },
@@ -20541,7 +20541,7 @@
   },
   "box_percy_jackson": {
     "menor_preco_historico": 174.47,
-    "ultimo_preco_divulgado": 246.54,
+    "ultimo_preco_divulgado": 282.01,
     "valores_30_dias": [
       {
         "data": "2026-11-22",
@@ -20901,7 +20901,7 @@
       },
       {
         "data": "2026-12-21",
-        "preco": 232.46
+        "preco": 282.01
       }
     ]
   },
@@ -24574,46 +24574,6 @@
     "ultimo_preco_divulgado": 49.9,
     "valores_30_dias": [
       {
-        "data": "2026-11-21",
-        "preco": 49.9
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 49.9
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 49.9
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 49.9
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 49.9
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 49.9
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 49.9
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 49.9
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 49.9
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 49.9
-      },
-      {
         "data": "2026-11-22",
         "preco": 49.9
       },
@@ -24991,6 +24951,10 @@
       },
       {
         "data": "2026-12-20",
+        "preco": 49.9
+      },
+      {
+        "data": "2026-12-21",
         "preco": 49.9
       }
     ]
@@ -40950,8 +40914,8 @@
     ]
   },
   "lendas_brasilis_trilhas": {
-    "menor_preco_historico": 15.8,
-    "ultimo_preco_divulgado": 15.8,
+    "menor_preco_historico": 14.94,
+    "ultimo_preco_divulgado": 14.94,
     "valores_30_dias": [
       {
         "data": "2026-11-22",
@@ -41347,7 +41311,7 @@
       },
       {
         "data": "2026-12-21",
-        "preco": 15.8
+        "preco": 14.94
       }
     ]
   },
@@ -73303,7 +73267,7 @@
   },
   "tormenta20_livro_basico_versao_economica": {
     "menor_preco_historico": 63.71,
-    "ultimo_preco_divulgado": 63.71,
+    "ultimo_preco_divulgado": 76.9,
     "valores_30_dias": [
       {
         "data": "2026-11-22",
@@ -73691,7 +73655,7 @@
       },
       {
         "data": "2026-12-21",
-        "preco": 66.4
+        "preco": 76.9
       }
     ]
   },
@@ -80509,7 +80473,7 @@
   },
   "tress_a_garota_do_mar_esmeralda_projeto_secreto_1": {
     "menor_preco_historico": 84.89,
-    "ultimo_preco_divulgado": 84.89,
+    "ultimo_preco_divulgado": 94.45,
     "valores_30_dias": [
       {
         "data": "2026-11-22",
@@ -80905,7 +80869,7 @@
       },
       {
         "data": "2026-12-21",
-        "preco": 84.89
+        "preco": 94.45
       }
     ]
   },
@@ -81349,7 +81313,7 @@
       },
       {
         "data": "2026-12-21",
-        "preco": 59.8
+        "preco": 60.04
       }
     ]
   },
@@ -89801,7 +89765,7 @@
   },
   "the_witcher_box_capa_dura": {
     "menor_preco_historico": 444.1,
-    "ultimo_preco_divulgado": 444.1,
+    "ultimo_preco_divulgado": 689.9,
     "valores_30_dias": [
       {
         "data": "2026-11-22",
@@ -90197,7 +90161,7 @@
       },
       {
         "data": "2026-12-21",
-        "preco": 444.1
+        "preco": 689.9
       }
     ]
   },
@@ -91400,46 +91364,6 @@
     "ultimo_preco_divulgado": 65.34,
     "valores_30_dias": [
       {
-        "data": "2026-11-21",
-        "preco": 65.39
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 65.39
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 65.39
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 65.39
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 65.39
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 65.39
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 65.39
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 65.39
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 65.39
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 65.39
-      },
-      {
         "data": "2026-11-22",
         "preco": 65.39
       },
@@ -91829,6 +91753,10 @@
       },
       {
         "data": "2026-12-20",
+        "preco": 65.34
+      },
+      {
+        "data": "2026-12-21",
         "preco": 65.34
       }
     ]
@@ -93825,48 +93753,8 @@
   },
   "a_senhora_do_lago_the_witcher_a_saga_do_bruxo_geralt_de_rivia_livro_7": {
     "menor_preco_historico": 78.0,
-    "ultimo_preco_divulgado": 97.42,
+    "ultimo_preco_divulgado": 91.77,
     "valores_30_dias": [
-      {
-        "data": "2026-11-21",
-        "preco": 88.93
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 88.93
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 88.93
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 88.93
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 88.93
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 88.93
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 88.93
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 89.88
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 89.88
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 89.88
-      },
       {
         "data": "2026-11-22",
         "preco": 89.88
@@ -94258,6 +94146,10 @@
       {
         "data": "2026-12-20",
         "preco": 98.82
+      },
+      {
+        "data": "2026-12-21",
+        "preco": 91.77
       }
     ]
   },
@@ -94265,46 +94157,6 @@
     "menor_preco_historico": 62.9,
     "ultimo_preco_divulgado": 93.21,
     "valores_30_dias": [
-      {
-        "data": "2026-11-21",
-        "preco": 78.99
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 78.99
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 78.99
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 78.99
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 78.99
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 78.99
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 78.99
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 78.99
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 78.99
-      },
-      {
-        "data": "2026-11-21",
-        "preco": 78.99
-      },
       {
         "data": "2026-11-22",
         "preco": 78.99
@@ -94696,6 +94548,10 @@
       {
         "data": "2026-12-20",
         "preco": 91.02
+      },
+      {
+        "data": "2026-12-21",
+        "preco": 89.75
       }
     ]
   },
@@ -96659,7 +96515,7 @@
   },
   "box_gatos_alados_traducao_altamente_recomendavel_fnlij_2025": {
     "menor_preco_historico": 111.38,
-    "ultimo_preco_divulgado": 111.38,
+    "ultimo_preco_divulgado": 118.02,
     "valores_30_dias": [
       {
         "data": "2026-11-22",
@@ -97059,7 +96915,7 @@
       },
       {
         "data": "2026-12-21",
-        "preco": 111.38
+        "preco": 118.02
       }
     ]
   },
@@ -98273,7 +98129,7 @@
       },
       {
         "data": "2026-12-21",
-        "preco": 73.04
+        "preco": 72.8
       }
     ]
   },
@@ -101084,8 +100940,8 @@
     ]
   },
   "box_fundacao_saga_completa": {
-    "menor_preco_historico": 313.29,
-    "ultimo_preco_divulgado": 313.29,
+    "menor_preco_historico": 305.03,
+    "ultimo_preco_divulgado": 305.03,
     "valores_30_dias": [
       {
         "data": "2026-11-22",
@@ -101485,7 +101341,7 @@
       },
       {
         "data": "2026-12-21",
-        "preco": 313.29
+        "preco": 305.03
       }
     ]
   },
@@ -102293,7 +102149,7 @@
       },
       {
         "data": "2026-12-21",
-        "preco": 207.92
+        "preco": 198.56
       }
     ]
   },
@@ -105437,7 +105293,7 @@
       },
       {
         "data": "2026-12-21",
-        "preco": 39.92
+        "preco": 35.81
       }
     ]
   },
