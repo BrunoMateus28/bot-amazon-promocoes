@@ -7807,7 +7807,7 @@
   },
   "o_nome_do_vento": {
     "menor_preco_historico": 51.18,
-    "ultimo_preco_divulgado": 51.18,
+    "ultimo_preco_divulgado": 53.9,
     "valores_30_dias": [
       {
         "data": "2026-11-23",
@@ -8159,7 +8159,7 @@
       },
       {
         "data": "2026-12-22",
-        "preco": 51.18
+        "preco": 53.9
       }
     ]
   },
@@ -8883,7 +8883,7 @@
       },
       {
         "data": "2026-12-22",
-        "preco": 78.09
+        "preco": 78.68
       }
     ]
   },
@@ -26171,7 +26171,7 @@
       },
       {
         "data": "2026-12-22",
-        "preco": 45.65
+        "preco": 45.07
       }
     ]
   },
@@ -43557,7 +43557,7 @@
   },
   "o_que_podemos_saber": {
     "menor_preco_historico": 51.08,
-    "ultimo_preco_divulgado": 60.61,
+    "ultimo_preco_divulgado": 70.18,
     "valores_30_dias": [
       {
         "data": "2026-11-23",
@@ -43917,7 +43917,7 @@
       },
       {
         "data": "2026-12-22",
-        "preco": 60.27
+        "preco": 70.18
       }
     ]
   },
@@ -49595,7 +49595,7 @@
       },
       {
         "data": "2026-12-22",
-        "preco": 50.53
+        "preco": 50.91
       }
     ]
   },
@@ -52893,7 +52893,7 @@
       },
       {
         "data": "2026-12-22",
-        "preco": 44.77
+        "preco": 44.94
       }
     ]
   },
@@ -55319,7 +55319,7 @@
       },
       {
         "data": "2026-12-22",
-        "preco": 70.12
+        "preco": 64.9
       }
     ]
   },
@@ -59599,7 +59599,7 @@
       },
       {
         "data": "2026-12-22",
-        "preco": 68.6
+        "preco": 71.58
       }
     ]
   },
@@ -150974,8 +150974,8 @@
     ]
   },
   "cyberpunk_mercenarios_superposter_cinema_e_series": {
-    "menor_preco_historico": 20.91,
-    "ultimo_preco_divulgado": 29.9,
+    "menor_preco_historico": 19.86,
+    "ultimo_preco_divulgado": 19.86,
     "valores_30_dias": [
       {
         "data": "2026-11-23",
@@ -151339,7 +151339,7 @@
       },
       {
         "data": "2026-12-22",
-        "preco": 29.9
+        "preco": 19.86
       }
     ]
   },
