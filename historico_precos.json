@@ -4491,7 +4491,7 @@
   },
   "o_nome_do_vento": {
     "menor_preco_historico": 51.18,
-    "ultimo_preco_divulgado": 53.9,
+    "ultimo_preco_divulgado": 59.75,
     "valores_30_dias": [
       {
         "data": "2026-11-26",
@@ -4695,7 +4695,7 @@
       },
       {
         "data": "2026-12-25",
-        "preco": 53.9
+        "preco": 59.75
       }
     ]
   },
@@ -4911,7 +4911,7 @@
   },
   "o_temor_do_sabio": {
     "menor_preco_historico": 62.34,
-    "ultimo_preco_divulgado": 75.23,
+    "ultimo_preco_divulgado": 79.27,
     "valores_30_dias": [
       {
         "data": "2026-11-26",
@@ -5123,7 +5123,7 @@
       },
       {
         "data": "2026-12-25",
-        "preco": 78.68
+        "preco": 79.27
       }
     ]
   },
@@ -13873,7 +13873,7 @@
   },
   "jardim_noturno_shirley_jackson_em_uma_antologia_assombrada": {
     "menor_preco_historico": 79.43,
-    "ultimo_preco_divulgado": 82.71,
+    "ultimo_preco_divulgado": 80.01,
     "valores_30_dias": [
       {
         "data": "2026-11-26",
@@ -14073,7 +14073,7 @@
       },
       {
         "data": "2026-12-25",
-        "preco": 82.71
+        "preco": 80.01
       }
     ]
   },
@@ -18463,7 +18463,7 @@
       },
       {
         "data": "2026-12-25",
-        "preco": 44.12
+        "preco": 44.45
       }
     ]
   },
@@ -31893,7 +31893,7 @@
       },
       {
         "data": "2026-12-25",
-        "preco": 45.03
+        "preco": 46.4
       }
     ]
   },
@@ -35997,7 +35997,7 @@
       },
       {
         "data": "2026-12-25",
-        "preco": 44.69
+        "preco": 38.92
       }
     ]
   },
@@ -72627,7 +72627,7 @@
       },
       {
         "data": "2026-12-25",
-        "preco": 57.38
+        "preco": 59.8
       }
     ]
   },
@@ -86267,7 +86267,7 @@
       },
       {
         "data": "2026-12-25",
-        "preco": 37.13
+        "preco": 37.41
       }
     ]
   },
