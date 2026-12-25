@@ -14493,7 +14493,7 @@
       },
       {
         "data": "2026-12-25",
-        "preco": 53.1
+        "preco": 53.5
       }
     ]
   },
@@ -17835,7 +17835,7 @@
   },
   "coracao_de_gelo_e_rosas": {
     "menor_preco_historico": 33.75,
-    "ultimo_preco_divulgado": 36.44,
+    "ultimo_preco_divulgado": 43.0,
     "valores_30_dias": [
       {
         "data": "2026-11-26",
@@ -18039,7 +18039,7 @@
       },
       {
         "data": "2026-12-25",
-        "preco": 36.99
+        "preco": 43.0
       }
     ]
   },
@@ -18671,7 +18671,7 @@
   },
   "finais_violentos": {
     "menor_preco_historico": 59.9,
-    "ultimo_preco_divulgado": 86.62,
+    "ultimo_preco_divulgado": 80.99,
     "valores_30_dias": [
       {
         "data": "2026-11-26",
@@ -18867,7 +18867,7 @@
       },
       {
         "data": "2026-12-25",
-        "preco": 87.48
+        "preco": 80.99
       }
     ]
   },
@@ -24107,7 +24107,7 @@
       },
       {
         "data": "2026-12-25",
-        "preco": 48.7
+        "preco": 47.12
       }
     ]
   },
@@ -30593,7 +30593,7 @@
       },
       {
         "data": "2026-12-25",
-        "preco": 113.48
+        "preco": 110.41
       }
     ]
   },
