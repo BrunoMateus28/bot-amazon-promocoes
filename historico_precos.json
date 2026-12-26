@@ -523,7 +523,7 @@
   },
   "a_biblioteca_da_meia_noite": {
     "menor_preco_historico": 29.87,
-    "ultimo_preco_divulgado": 29.87,
+    "ultimo_preco_divulgado": 38.07,
     "valores_30_dias": [
       {
         "data": "2026-11-27",
@@ -679,7 +679,7 @@
       },
       {
         "data": "2026-12-26",
-        "preco": 29.87
+        "preco": 38.07
       }
     ]
   },
@@ -34491,7 +34491,7 @@
       },
       {
         "data": "2026-12-26",
-        "preco": 301.16
+        "preco": 301.15
       }
     ]
   },
