@@ -253,3 +253,1692 @@ To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
    68bef60..04ce20c  main -> main
 Finalizado em: 29/11/2026 as 21:03:43,49 
  
+========== 
+Iniciando coleta em: 21/12/2026 as 13:00:02,23 
+========== 
+Already up to date.
+Elegíveis: 386 de 439 (53 adiados por falta de estoque)
+🔥 Aprovado: Wind Weaver: A guardiã do vento (Vol. 1 Reino dos Remanescentes): A guardiã do vento
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 4s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⏭️ Sem preço (sem_estoque): Corte de espinhos e rosas
+   ⏭️ Sem preço (sem_estoque): A vontade de muitos (Hierarquia Livro 1)
+   ⏭️ Sem preço (sem_estoque): Filho dourado
+   ⏭️ Sem preço (sem_estoque): A música do silêncio
+📊 Rodada: 60 checados | 55 com preço | 5 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 4s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 4s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 7s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 11s...
+  ⚠️ Gemini falhou (tentativa 2/3): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 3s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Wind Weaver: A guardiã do vento (Vol. 1 
+🌐 Site gerado: 413 livros, 274 guia(s).
+[main d839730] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 178 insertions(+), 1322 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   9e8b111..d839730  main -> main
+Finalizado em: 21/12/2026 as 13:03:25,92 
+ 
+========== 
+Iniciando coleta em: 21/12/2026 as 15:00:02,16 
+========== 
+Already up to date.
+Elegíveis: 386 de 439 (53 adiados por falta de estoque)
+🔥 Aprovado: Finais violentos
+  ⚠️ Modelo 'gemini-3.8-flash' não existe mais. Ajuste no .env.
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⏭️ Sem preço (sem_estoque): Reinos de Ferro. RPG de Fantasia Forjada em M
+   ⏭️ Sem preço (sem_estoque): Space Opera. Jornadas inimagináveis em Uma Ga
+   ⏭️ Sem preço (sem_estoque): Senhor das Moscas (Nova edição): Prêmio Nobel
+   ⏭️ Sem preço (sem_estoque): O Homem do Castelo Alto
+   ⏭️ Sem preço (sem_estoque): Grimdark: 1
+   ⏭️ Sem preço (sem_estoque): 1984: a distopia do indivíduo sob controle
+   ⏭️ Sem preço (sem_estoque): Contos de suspense e terror
+   ⏭️ Sem preço (sem_estoque): Box do Terror. Frankenstein, Drácula e o Médi
+   ⏭️ Sem preço (sem_estoque): Admirável mundo novo
+   ⏭️ Sem preço (sem_estoque): Space Opera. Odisseias fantásticas além da fr
+   ⏭️ Sem preço (sem_estoque): Cyberpunk: Edgerunners Madness 01
+   ⏭️ Sem preço (sem_estoque): Amazon Kindle Paperwhite 16 GB (modelo mais r
+🚧 3 lotes seguidos sem sucesso em livros que tinham preço (ou 503/captcha). Parece bloqueio da Amazon. Encerrando a rodada.
+📊 Rodada: 40 checados | 27 com preço | 13 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⚠️ Sem texto aprovado para o X: Finais violentos
+🌐 Site gerado: 407 livros, 274 guia(s).
+[main b523706] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 8 insertions(+), 8 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   d839730..b523706  main -> main
+Finalizado em: 21/12/2026 as 15:03:21,72 
+ 
+========== 
+Iniciando coleta em: 21/12/2026 as 17:00:02,13 
+========== 
+Already up to date.
+Elegíveis: 380 de 439 (59 adiados por falta de estoque)
+🔥 Aprovado: Guerra Primitiva: Livro que inspirou o filme Guerra Primitiva disponível nos streamings: Volume 1
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⏭️ Sem preço (sem_estoque): O cavaleiro e a mariposa
+   ⏭️ Sem preço (sem_estoque): Caçadores de almas
+   ⏭️ Sem preço (sem_estoque): Dungeons & Dragons: Dragões & Tesouros
+   ⏭️ Sem preço (sem_estoque): Terra à deriva: Contos: Dez contos do autor d
+📊 Rodada: 60 checados | 53 com preço | 7 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 4s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Guerra Primitiva: Livro que inspirou o f
+🌐 Site gerado: 412 livros, 274 guia(s).
+[main 4d13f33] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 21 insertions(+), 53 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   b523706..4d13f33  main -> main
+Finalizado em: 21/12/2026 as 17:03:43,73 
+ 
+========== 
+Iniciando coleta em: 21/12/2026 as 19:00:02,12 
+========== 
+Already up to date.
+Elegíveis: 385 de 439 (54 adiados por falta de estoque)
+🔥 Aprovado: Fabula Ultima RPG ― Livro Básico
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+🔥 Aprovado: Tomara que você seja deportado: Uma viagem pela distopia americana
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+🔥 Aprovado: Sacramento RPG ― ISBN Antigo
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 3 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Tomara que você seja deportado: Uma viag
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Fabula Ultima RPG ― Livro Básico
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Sacramento RPG ― ISBN Antigo
+🌐 Site gerado: 410 livros, 274 guia(s).
+[main eec5f3d] Atualizacao automatica: Novos precos, graficos e artigos
+ 8 files changed, 19 insertions(+), 19 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   4d13f33..eec5f3d  main -> main
+Finalizado em: 21/12/2026 as 19:03:18,37 
+ 
+========== 
+Iniciando coleta em: 21/12/2026 as 21:00:02,14 
+========== 
+Already up to date.
+Elegíveis: 391 de 439 (48 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): Deuses de Arton
+   ⏭️ Sem preço (sem_estoque): A narrativa
+🔥 Aprovado: Box Fundação: saga completa
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+🔥 Aprovado: Lendas Brasilis: Trilhas
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+🔥 Aprovado: A Senhora do Lago (THE WITCHER: A Saga do Bruxo Geralt de Rívia Livro 7)
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 5s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 56 com preço | 4 sem estoque na Amazon | 0 erros | 0 bloqueios | 3 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⚠️ Sem texto aprovado para o X: Lendas Brasilis: Trilhas
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Box Fundação: saga completa
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: A Senhora do Lago (THE WITCHER: A Saga d
+🌐 Site gerado: 412 livros, 274 guia(s).
+[main a61e705] Atualizacao automatica: Novos precos, graficos e artigos
+ 8 files changed, 45 insertions(+), 189 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   eec5f3d..a61e705  main -> main
+Finalizado em: 21/12/2026 as 21:03:24,70 
+ 
+========== 
+Iniciando coleta em: 21/12/2026 as 23:00:02,18 
+========== 
+Already up to date.
+Elegíveis: 387 de 439 (52 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): O mundo de Rocannon
+   ⏭️ Sem preço (sem_estoque): Box Duna: Segunda Trilogia
+   ⏭️ Sem preço (sem_estoque): Duna: Edição especial de colecionador com cai
+   ⏭️ Sem preço (sem_estoque): Duna (Crônicas de Duna Livro 1)
+   ⏭️ Sem preço (sem_estoque): Messias de Duna (Crônicas de Duna Livro 2)
+   ⏭️ Sem preço (sem_estoque): Lua de sangue: 1
+   ⏭️ Sem preço (sem_estoque): Sombras do sol: 2
+   ⏭️ Sem preço (sem_estoque): Nós fazemos o mundo: 2
+🔥 Aprovado: Os reinos partidos (Vol. 2 Trilogia Legado)
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 4s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 52 com preço | 8 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Os reinos partidos (Vol. 2 Trilogia Lega
+🌐 Site gerado: 407 livros, 274 guia(s).
+[main 879bb28] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 17 insertions(+), 17 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   a61e705..879bb28  main -> main
+Finalizado em: 21/12/2026 as 23:03:19,88 
+ 
+========== 
+Iniciando coleta em: 22/12/2026 as  1:00:02,22 
+========== 
+Already up to date.
+Elegíveis: 381 de 439 (58 adiados por falta de estoque)
+🔥 Aprovado: Filhos de sangue e outras histórias
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 5s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+🔥 Aprovado: Box Torre negra
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+🔥 Aprovado: Box The Witcher
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 3s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 3 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Box The Witcher
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Filhos de sangue e outras histórias
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Box Torre negra
+📝 Gerando artigo SEO: Box Torre negra -> posts/box-torre-negra.html
+❌ Erro ao gerar artigo (tentativa 1): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+❌ Erro ao gerar artigo (tentativa 2): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+🌐 Site gerado: 409 livros, 274 guia(s).
+[main 9dfdd0a] Atualizacao automatica: Novos precos, graficos e artigos
+ 9 files changed, 323 insertions(+), 2883 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   879bb28..9dfdd0a  main -> main
+Finalizado em: 22/12/2026 as  1:03:53,26 
+ 
+========== 
+Iniciando coleta em: 22/12/2026 as  3:00:02,49 
+========== 
+Already up to date.
+Elegíveis: 391 de 439 (48 adiados por falta de estoque)
+🔥 Aprovado: The Witcher - Box capa clássica
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 58 com preço | 2 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 4s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: The Witcher - Box capa clássica
+🌐 Site gerado: 413 livros, 274 guia(s).
+[main 8474e26] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 309 insertions(+), 2701 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   9dfdd0a..8474e26  main -> main
+Finalizado em: 22/12/2026 as  3:03:49,29 
+ 
+========== 
+Iniciando coleta em: 22/12/2026 as  5:00:02,19 
+========== 
+Already up to date.
+Elegíveis: 390 de 439 (49 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): Uma chama entre as cinzas (Vol. 1)
+   ⏭️ Sem preço (sem_estoque): Herdeiras de Duna: livro 6
+   ⏭️ Sem preço (sem_estoque): H.P. Lovecraft - O Chamado de Cthulhu
+   ⏭️ Sem preço (sem_estoque): A bela e a adormecida
+   ⏭️ Sem preço (sem_estoque): Pactos sombrios
+   ⏭️ Sem preço (sem_estoque): Binding 13: Marcação cerrada no amor: 1
+   ⏭️ Sem preço (sem_estoque): Assistente do Vilão (Sucesso no TikTok)
+📊 Rodada: 60 checados | 51 com preço | 9 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 412 livros, 274 guia(s).
+[main c06d960] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 271 insertions(+), 2223 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   8474e26..c06d960  main -> main
+Finalizado em: 22/12/2026 as  5:02:57,21 
+ 
+========== 
+Iniciando coleta em: 22/12/2026 as  7:00:02,21 
+========== 
+Already up to date.
+Elegíveis: 381 de 439 (58 adiados por falta de estoque)
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 410 livros, 274 guia(s).
+[main 7f9fe51] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 305 insertions(+), 2661 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   c06d960..7f9fe51  main -> main
+Finalizado em: 22/12/2026 as  7:02:07,29 
+ 
+========== 
+Iniciando coleta em: 22/12/2026 as  9:00:02,22 
+========== 
+Already up to date.
+Elegíveis: 388 de 439 (51 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): Percy Jackson e os Olimpianos (Box)
+   ⏭️ Sem preço (sem_estoque): Mistborn: História Secreta
+   ⏭️ Sem preço (sem_estoque): The Witcher - Box capa dura
+   ⏭️ Sem preço (sem_estoque): Box Série dos robôs
+📊 Rodada: 60 checados | 56 com preço | 4 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 410 livros, 274 guia(s).
+[main 350c865] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 292 insertions(+), 2536 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   7f9fe51..350c865  main -> main
+Finalizado em: 22/12/2026 as  9:02:35,39 
+ 
+========== 
+Iniciando coleta em: 22/12/2026 as 11:00:02,27 
+========== 
+Already up to date.
+Elegíveis: 384 de 439 (55 adiados por falta de estoque)
+🔥 Aprovado: Tempo de Tempestade: The Witcher, Livro 8
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 3s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⏭️ Sem preço (sem_estoque): Messias de Duna (Crônicas de Duna Livro 2)
+🔥 Aprovado: Pathfinder Rpg: Player Core 2 (P2)
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 4s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 59 com preço | 1 sem estoque na Amazon | 0 erros | 0 bloqueios | 2 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 4s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 4s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Pathfinder Rpg: Player Core 2 (P2)
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Tempo de Tempestade: The Witcher, Livro 
+🌐 Site gerado: 411 livros, 274 guia(s).
+[main 122a093] Atualizacao automatica: Novos precos, graficos e artigos
+ 7 files changed, 319 insertions(+), 2679 deletions(-)
+ create mode 100644 assets/capa_tempo_de_tempestade_the_witcher_livro_8.jpg
+ create mode 100644 assets/combo_tempo_de_tempestade_the_witcher_livro_8.png
+ create mode 100644 assets/grafico_tempo_de_tempestade_the_witcher_livro_8.png
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   350c865..122a093  main -> main
+Finalizado em: 22/12/2026 as 11:04:20,41 
+ 
+========== 
+Iniciando coleta em: 22/12/2026 as 13:00:02,27 
+========== 
+Already up to date.
+Elegíveis: 388 de 439 (51 adiados por falta de estoque)
+🔥 Aprovado: Fogo & Sangue – Volume 1
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⏭️ Sem preço (sem_estoque): Os pequenos homens livres
+   ⏭️ Sem preço (sem_estoque): A deusa em chamas: 3
+   ⏭️ Sem preço (sem_estoque): Nas montanhas da loucura e outros contos
+   ⏭️ Sem preço (sem_estoque): A mitologia em game of thrones: As referência
+   ⏭️ Sem preço (sem_estoque): Uma razão para acreditar: 1
+   ⏭️ Sem preço (sem_estoque): Mistborn: O Poço da Ascensão
+   ⏭️ Sem preço (sem_estoque): Mistborn: O Herói das Eras
+   ⏭️ Sem preço (sem_estoque): As coisas belas e preciosas
+📊 Rodada: 60 checados | 51 com preço | 9 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Fogo & Sangue – Volume 1
+🌐 Site gerado: 407 livros, 274 guia(s).
+[main 9f8a96f] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 128 insertions(+), 1088 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   122a093..9f8a96f  main -> main
+Finalizado em: 22/12/2026 as 13:04:14,34 
+ 
+========== 
+Iniciando coleta em: 22/12/2026 as 15:00:02,32 
+========== 
+Already up to date.
+Elegíveis: 380 de 439 (59 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): Desejos imortais
+   ⏭️ Sem preço (sem_estoque): A rainha dos condenados: capa dura
+   ⏭️ Sem preço (sem_estoque): Amazon Kindle Paperwhite Signature Edition 32
+   ⏭️ Sem preço (sem_estoque): Os fragmentos de Bovadium
+📊 Rodada: 60 checados | 56 com preço | 4 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 411 livros, 274 guia(s).
+[main afad0f8] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 8 insertions(+), 8 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   9f8a96f..afad0f8  main -> main
+Finalizado em: 22/12/2026 as 15:02:43,87 
+ 
+========== 
+Iniciando coleta em: 22/12/2026 as 17:00:02,31 
+========== 
+Already up to date.
+Elegíveis: 384 de 439 (55 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): O último rei Dragão: Os reis de Avalier – Vol
+   ⏭️ Sem preço (sem_estoque): The Witcher - Box capa clássica
+   ⏭️ Sem preço (sem_estoque): Kindred: uma adaptação em graphic novel
+   ⏭️ Sem preço (sem_estoque): A guardiã de pedras – Romantasia slow burn em
+   ⏭️ Sem preço (sem_estoque): As Crônicas das Sombras
+   ⏭️ Sem preço (sem_estoque): Do que você precisa para se aquecer
+   ⏭️ Sem preço (sem_estoque): O mestre
+   ⏭️ Sem preço (sem_estoque): Phantasma: Jogos perversos – vol. 1
+📊 Rodada: 60 checados | 52 com preço | 8 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 411 livros, 274 guia(s).
+[main df70a2a] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 36 insertions(+), 316 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   afad0f8..df70a2a  main -> main
+Finalizado em: 22/12/2026 as 17:03:01,22 
+ 
+========== 
+Iniciando coleta em: 22/12/2026 as 19:00:02,24 
+========== 
+Already up to date.
+Elegíveis: 380 de 439 (59 adiados por falta de estoque)
+🔥 Aprovado: Cyberpunk: Mercenários - Superpôster Cinema e Séries
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Cyberpunk: Mercenários - Superpôster Cin
+🌐 Site gerado: 413 livros, 274 guia(s).
+[main c603841] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 18 insertions(+), 18 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   df70a2a..c603841  main -> main
+Finalizado em: 22/12/2026 as 19:04:20,92 
+ 
+========== 
+Iniciando coleta em: 22/12/2026 as 21:00:02,35 
+========== 
+Already up to date.
+Elegíveis: 388 de 439 (51 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): O Silmarillion – J.R.R. Tolkien, editado por 
+   ⏭️ Sem preço (sem_estoque): Guerra perfeita
+   ⏭️ Sem preço (sem_estoque): Dados & Dragões: A história épica de Dungeons
+   ⏭️ Sem preço (sem_estoque): Yumi e o pintor de pesadelos: Uma história Co
+   ⏭️ Sem preço (sem_estoque): O Sangue dos Elfos
+   ⏭️ Sem preço (sem_estoque): Tomara que você seja deportado: Uma viagem pe
+   ⏭️ Sem preço (sem_estoque): Dungeons & Dragons: Tumbas & Masmorras
+   ⏭️ Sem preço (sem_estoque): As aventuras de Tom Bombadil – Poesia e histó
+   ⏭️ Sem preço (sem_estoque): Onde tudo começou: Contos do universo Uma raz
+   ⏭️ Sem preço (sem_estoque): Space Opera. Aventuras Fabulosas por Universo
+   ⏭️ Sem preço (sem_estoque): Roverando
+   ⏭️ Sem preço (sem_estoque): Narrenturm
+🚧 3 lotes seguidos sem sucesso em livros que tinham preço (ou 503/captcha). Parece bloqueio da Amazon. Encerrando a rodada.
+📊 Rodada: 56 checados | 44 com preço | 12 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 408 livros, 274 guia(s).
+[main cef1c1b] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 13 insertions(+), 13 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   c603841..cef1c1b  main -> main
+Finalizado em: 22/12/2026 as 21:03:17,10 
+ 
+========== 
+Iniciando coleta em: 22/12/2026 as 23:00:02,27 
+========== 
+Already up to date.
+Elegíveis: 376 de 439 (63 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): A narrativa
+   ⏭️ Sem preço (sem_estoque): Escolhida: 2
+   ⏭️ Sem preço (sem_estoque): Sr. Boaventura
+   ⏭️ Sem preço (sem_estoque): Box Gatos alados: Tradução altamente recomend
+   ⏭️ Sem preço (sem_estoque): O homem bicentenário
+   ⏭️ Sem preço (sem_estoque): Tormenta20 ― Livro Básico (Versão Econômica)
+   ⏭️ Sem preço (sem_estoque): Tress, a garota do Mar Esmeralda: Projeto Sec
+   ⏭️ Sem preço (sem_estoque): O duelo dos reis: 3
+🔥 Aprovado: Dungeons & Dragons Rpg: Players Handbook Hard Cover (2024)
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 52 com preço | 8 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Dungeons & Dragons Rpg: Players Handbook
+🌐 Site gerado: 411 livros, 274 guia(s).
+[main cc02076] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 30 insertions(+), 190 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   cef1c1b..cc02076  main -> main
+Finalizado em: 22/12/2026 as 23:04:52,58 
+ 
+========== 
+Iniciando coleta em: 23/12/2026 as  1:00:01,27 
+========== 
+Already up to date.
+Elegíveis: 380 de 439 (59 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): Como criar histórias: Um guia prático para es
+   ⏭️ Sem preço (sem_estoque): Mestre Giles d'Aldeia
+   ⏭️ Sem preço (sem_estoque): A Senhora do Lago (THE WITCHER: A Saga do Bru
+   ⏭️ Sem preço (sem_estoque): Tempo de Tempestade: The Witcher, Livro 8
+   ⏭️ Sem preço (sem_estoque): Box Corte de espinhos e rosas (Novas capas) -
+   ⏭️ Sem preço (sem_estoque): O mundo de Rocannon
+   ⏭️ Sem preço (sem_estoque): Box Duna: Segunda Trilogia
+   ⏭️ Sem preço (sem_estoque): Duna: Edição especial de colecionador com cai
+   ⏭️ Sem preço (sem_estoque): Duna (Crônicas de Duna Livro 1)
+   ⏭️ Sem preço (sem_estoque): Messias de Duna (Crônicas de Duna Livro 2)
+   ⏭️ Sem preço (sem_estoque): Lua de sangue: 1
+   ⏭️ Sem preço (sem_estoque): Sombras do sol: 2
+🚧 3 lotes seguidos sem sucesso em livros que tinham preço (ou 503/captcha). Parece bloqueio da Amazon. Encerrando a rodada.
+📊 Rodada: 12 checados | 0 com preço | 12 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+📝 Gerando artigo SEO: Porém Bruxa: 1 -> posts/porem-bruxa-1.html
+❌ Erro ao gerar artigo (tentativa 1): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+✅ Artigo publicado em posts/porem-bruxa-1.html
+🌐 Site gerado: 407 livros, 275 guia(s).
+[main cd55688] Atualizacao automatica: Novos precos, graficos e artigos
+ 279 files changed, 443 insertions(+), 286 deletions(-)
+ create mode 100644 posts/porem-bruxa-1.html
+ create mode 100644 posts/porem-bruxa-1.md
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   cc02076..cd55688  main -> main
+Finalizado em: 23/12/2026 as  1:03:22,72 
+ 
+========== 
+Iniciando coleta em: 23/12/2026 as  3:00:01,27 
+========== 
+Already up to date.
+Elegíveis: 392 de 439 (47 adiados por falta de estoque)
+🔥 Aprovado: Fogo & Sangue – Volume 1
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 4s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⚠️ Gemini falhou (tentativa 1/3): Gemini indisponível (prazo de 90s esgotado): 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⏭️ Sem preço (sem_estoque): A fúria dos reis: As Crônicas de Gelo e Fogo,
+   ⏭️ Sem preço (sem_estoque): A república do dragão: 2
+   ⏭️ Sem preço (sem_estoque): Fundação e Império: 2
+   ⏭️ Sem preço (sem_estoque): H.P. Lovecraft - Medo Clássico - Vol. 1 - Cos
+   ⏭️ Sem preço (sem_estoque): A dança dos dragões: 5
+   ⏭️ Sem preço (sem_estoque): As tumbas de atuan: 2
+   ⏭️ Sem preço (sem_estoque): Sem tempo a perder: reflexões sobre o que rea
+   ⏭️ Sem preço (sem_estoque): Contos completos
+   ⏭️ Sem preço (sem_estoque): Coraline: Acompanha marcador de páginas espec
+   ⏭️ Sem preço (sem_estoque): Cyberpunk 2077: trauma team
+   ⏭️ Sem preço (sem_estoque): Box Império Galáctico
+   ⏭️ Sem preço (sem_estoque): Duna com sobrecapa (Edição limitada): 1
+🚧 3 lotes seguidos sem sucesso em livros que tinham preço (ou 503/captcha). Parece bloqueio da Amazon. Encerrando a rodada.
+📊 Rodada: 40 checados | 12 com preço | 28 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Fogo & Sangue – Volume 1
+🌐 Site gerado: 407 livros, 275 guia(s).
+[main ec367fb] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 63 insertions(+), 687 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   cd55688..ec367fb  main -> main
+Finalizado em: 23/12/2026 as  3:05:13,67 
+ 
+========== 
+Iniciando coleta em: 23/12/2026 as  5:00:01,29 
+========== 
+Already up to date.
+Elegíveis: 376 de 439 (63 adiados por falta de estoque)
+🔥 Aprovado: Coraline: A Great Fall and Halloween Read for Kids
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 4s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Coraline: A Great Fall and Halloween Rea
+🌐 Site gerado: 408 livros, 275 guia(s).
+[main 1e8b122] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 328 insertions(+), 3800 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   ec367fb..1e8b122  main -> main
+Finalizado em: 23/12/2026 as  5:04:07,81 
+ 
+========== 
+Iniciando coleta em: 23/12/2026 as  7:00:01,32 
+========== 
+Already up to date.
+Elegíveis: 400 de 439 (39 adiados por falta de estoque)
+📊 Rodada: 60 checados | 48 com preço | 12 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 410 livros, 275 guia(s).
+[main fa08238] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 241 insertions(+), 2681 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   1e8b122..fa08238  main -> main
+Finalizado em: 23/12/2026 as  7:02:23,33 
+ 
+========== 
+Iniciando coleta em: 23/12/2026 as  9:00:01,29 
+========== 
+Already up to date.
+Elegíveis: 390 de 439 (49 adiados por falta de estoque)
+🔥 Aprovado: Cabelo doido
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 3s...
+  ⚠️ Gemini falhou (tentativa 1/3): Gemini indisponível (prazo de 90s esgotado): 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⏭️ Sem preço (sem_estoque): Herdeiras de Duna: livro 6
+   ⏭️ Sem preço (sem_estoque): H.P. Lovecraft - O Chamado de Cthulhu
+   ⏭️ Sem preço (sem_estoque): Magia oculta – Metal Slinger (Fogo e Metal - 
+   ⏭️ Sem preço (sem_estoque): Todas as minhas libélulas ― Dark fantasy com 
+   ⏭️ Sem preço (sem_estoque): Assistente do Vilão (Sucesso no TikTok)
+   ⏭️ Sem preço (sem_estoque): A bela e a adormecida
+   ⏭️ Sem preço (sem_estoque): O despertar da lua caída – Edição especial em
+   ⏭️ Sem preço (sem_estoque): Coração de gelo e rosas
+   ⏭️ Sem preço (sem_estoque): Finais violentos
+   ⏭️ Sem preço (sem_estoque): Necronomicon: Vida & Morte de H.P. Lovecraft
+   ⏭️ Sem preço (sem_estoque): Stars Above: Contos das Crônicas Lunares
+   ⏭️ Sem preço (sem_estoque): Ficção científica capitalista: Como os bilion
+🚧 3 lotes seguidos sem sucesso em livros que tinham preço (ou 503/captcha). Parece bloqueio da Amazon. Encerrando a rodada.
+📊 Rodada: 56 checados | 42 com preço | 14 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 4s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⚠️ Gemini falhou (tentativa 2/3): Gemini indisponível (prazo de 90s esgotado): 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⚠️ Sem texto aprovado para o X: Cabelo doido
+🌐 Site gerado: 411 livros, 275 guia(s).
+[main 4a627f3] Atualizacao automatica: Novos precos, graficos e artigos
+ 5 files changed, 224 insertions(+), 2352 deletions(-)
+ create mode 100644 assets/capa_cabelo_doido.jpg
+ create mode 100644 assets/combo_cabelo_doido.png
+ create mode 100644 assets/grafico_cabelo_doido.png
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   fa08238..4a627f3  main -> main
+Finalizado em: 23/12/2026 as  9:06:34,24 
+ 
+========== 
+Iniciando coleta em: 23/12/2026 as 11:00:01,37 
+========== 
+Already up to date.
+Elegíveis: 376 de 439 (63 adiados por falta de estoque)
+🔥 Aprovado: Space Opera. Jornadas inimagináveis em Uma Galáxia não Muito Distante
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⏭️ Sem preço (sem_estoque): 1984 - Edição de Luxo Almofadada
+   ⏭️ Sem preço (sem_estoque): Arca de Clay
+   ⏭️ Sem preço (sem_estoque): Grimdark: 1
+   ⏭️ Sem preço (sem_estoque): Senhor das Moscas (Nova edição): Prêmio Nobel
+   ⏭️ Sem preço (sem_estoque): Box Clássicos da distopia
+   ⏭️ Sem preço (sem_estoque): 1984: a distopia do indivíduo sob controle
+   ⏭️ Sem preço (sem_estoque): Admirável mundo novo
+   ⏭️ Sem preço (sem_estoque): Space Opera. Odisseias fantásticas além da fr
+   ⏭️ Sem preço (sem_estoque): Cyberpunk: Edgerunners Madness 01
+   ⏭️ Sem preço (sem_estoque): Contos de suspense e terror
+   ⏭️ Sem preço (sem_estoque): A vida invisível de Addie LaRue
+   ⏭️ Sem preço (sem_estoque): Cyberpunk 2077: Blackout
+🚧 3 lotes seguidos sem sucesso em livros que tinham preço (ou 503/captcha). Parece bloqueio da Amazon. Encerrando a rodada.
+📊 Rodada: 20 checados | 8 com preço | 12 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Space Opera. Jornadas inimagináveis em U
+🌐 Site gerado: 407 livros, 275 guia(s).
+[main c0008d6] Atualizacao automatica: Novos precos, graficos e artigos
+ 5 files changed, 38 insertions(+), 454 deletions(-)
+ create mode 100644 assets/capa_space_opera_jornadas_inimaginaveis_em_uma_galaxia_nao_muito_distante.jpg
+ create mode 100644 assets/combo_space_opera_jornadas_inimaginaveis_em_uma_galaxia_nao_muito_distante.png
+ create mode 100644 assets/grafico_space_opera_jornadas_inimaginaveis_em_uma_galaxia_nao_muito_distante.png
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   4a627f3..c0008d6  main -> main
+Finalizado em: 23/12/2026 as 11:03:51,71 
+ 
+========== 
+Iniciando coleta em: 23/12/2026 as 13:00:01,31 
+========== 
+Already up to date.
+Elegíveis: 376 de 439 (63 adiados por falta de estoque)
+🔥 Aprovado: O problema dos três corpos: O livro que inspirou a série da Netflix: 1
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: O problema dos três corpos: O livro que 
+🌐 Site gerado: 413 livros, 275 guia(s).
+[main 79d1329] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 330 insertions(+), 3282 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   c0008d6..79d1329  main -> main
+Finalizado em: 23/12/2026 as 13:04:22,63 
+ 
+========== 
+Iniciando coleta em: 23/12/2026 as 15:00:01,31 
+========== 
+Already up to date.
+Elegíveis: 388 de 439 (51 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): As aventuras de Tom Bombadil – Poesia e histó
+   ⏭️ Sem preço (sem_estoque): O Sangue dos Elfos
+   ⏭️ Sem preço (sem_estoque): Space Opera. Aventuras Fabulosas por Universo
+   ⏭️ Sem preço (sem_estoque): Roverando
+   ⏭️ Sem preço (sem_estoque): Narrenturm
+   ⏭️ Sem preço (sem_estoque): Onde tudo começou: Contos do universo Uma raz
+   ⏭️ Sem preço (sem_estoque): Antígona, a conspiradora
+   ⏭️ Sem preço (sem_estoque): Sacramento RPG ― ISBN Antigo
+📊 Rodada: 60 checados | 52 com preço | 8 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 409 livros, 275 guia(s).
+[main 9534483] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 286 insertions(+), 2990 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   79d1329..9534483  main -> main
+Finalizado em: 23/12/2026 as 15:03:03,83 
+ 
+========== 
+Iniciando coleta em: 23/12/2026 as 17:00:01,39 
+========== 
+Already up to date.
+Elegíveis: 380 de 439 (59 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): O homem bicentenário
+   ⏭️ Sem preço (sem_estoque): Messias de Duna (Crônicas de Duna Livro 2)
+📊 Rodada: 60 checados | 58 com preço | 2 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 412 livros, 275 guia(s).
+[main 68be959] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 308 insertions(+), 3328 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   9534483..68be959  main -> main
+Finalizado em: 23/12/2026 as 17:02:47,23 
+ 
+========== 
+Iniciando coleta em: 23/12/2026 as 19:00:01,44 
+========== 
+Already up to date.
+Elegíveis: 386 de 439 (53 adiados por falta de estoque)
+🔥 Aprovado: Os reinos partidos (Vol. 2 Trilogia Legado)
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⏭️ Sem preço (sem_estoque): O chamado de Cthulhu e outros contos
+   ⏭️ Sem preço (sem_estoque): H.P. Lovecraft - Medo Clássico - Vol. 1 - Mys
+   ⏭️ Sem preço (sem_estoque): Pathfinder Rpg: Player Core 2 (P2)
+   ⏭️ Sem preço (sem_estoque): H.P. Lovecraft - A cor que caiu do espaço
+   ⏭️ Sem preço (sem_estoque): Box H. P. Lovecraft: O melhores contos + Pôst
+   ⏭️ Sem preço (sem_estoque): Box - HP Lovecraft - 3 Clássicos (Volume 1)
+   ⏭️ Sem preço (sem_estoque): Desencantos: fantasia dramática
+   ⏭️ Sem preço (sem_estoque): Antes da forca: 2
+   ⏭️ Sem preço (sem_estoque): Deuses americanos 2: Ainsel, eu mesmo
+   ⏭️ Sem preço (sem_estoque): Fogo & Sangue – Volume 1
+   ⏭️ Sem preço (sem_estoque): A república do dragão: 2
+   ⏭️ Sem preço (sem_estoque): Fundação e Império: 2
+🚧 3 lotes seguidos sem sucesso em livros que tinham preço (ou 503/captcha). Parece bloqueio da Amazon. Encerrando a rodada.
+📊 Rodada: 16 checados | 4 com preço | 12 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⚠️ Sem texto aprovado para o X: Os reinos partidos (Vol. 2 Trilogia Lega
+🌐 Site gerado: 407 livros, 275 guia(s).
+[main 39ce37b] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 17 insertions(+), 121 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   68be959..39ce37b  main -> main
+Finalizado em: 23/12/2026 as 19:04:51,11 
+ 
+========== 
+Iniciando coleta em: 23/12/2026 as 21:00:01,34 
+========== 
+Already up to date.
+Elegíveis: 376 de 439 (63 adiados por falta de estoque)
+🔥 Aprovado: A fúria dos reis: As Crônicas de Gelo e Fogo, volume 2
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+🔥 Aprovado: H.P. Lovecraft - Nas Montanhas da Loucura Vol. 02
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 2 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: H.P. Lovecraft - Nas Montanhas da Loucur
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⚠️ Sem texto aprovado para o X: A fúria dos reis: As Crônicas de Gelo e 
+🌐 Site gerado: 407 livros, 275 guia(s).
+[main 6482de4] Atualizacao automatica: Novos precos, graficos e artigos
+ 7 files changed, 67 insertions(+), 587 deletions(-)
+ create mode 100644 assets/capa_h_p_lovecraft_nas_montanhas_da_loucura_vol_02.jpg
+ create mode 100644 assets/combo_h_p_lovecraft_nas_montanhas_da_loucura_vol_02.png
+ create mode 100644 assets/grafico_h_p_lovecraft_nas_montanhas_da_loucura_vol_02.png
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   39ce37b..6482de4  main -> main
+Finalizado em: 23/12/2026 as 21:02:54,30 
+ 
+========== 
+Iniciando coleta em: 23/12/2026 as 23:00:01,33 
+========== 
+Already up to date.
+Elegíveis: 388 de 439 (51 adiados por falta de estoque)
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 411 livros, 275 guia(s).
+[main c4f5e6b] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 16 insertions(+), 16 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   6482de4..c4f5e6b  main -> main
+Finalizado em: 23/12/2026 as 23:02:00,34 
+ 
+========== 
+Iniciando coleta em: 24/12/2026 as  1:00:01,37 
+========== 
+Already up to date.
+Elegíveis: 388 de 439 (51 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): As Crônicas das Sombras
+📊 Rodada: 60 checados | 59 com preço | 1 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+📝 Gerando artigo SEO: Medieval. Contos de Uma Era Fantástica -> posts/medieval-contos-de-uma-era-fantastica.html
+✅ Artigo publicado em posts/medieval-contos-de-uma-era-fantastica.html
+🌐 Site gerado: 411 livros, 276 guia(s).
+[main 015bd40] Atualizacao automatica: Novos precos, graficos e artigos
+ 281 files changed, 713 insertions(+), 4242 deletions(-)
+ create mode 100644 posts/medieval-contos-de-uma-era-fantastica.html
+ create mode 100644 posts/medieval-contos-de-uma-era-fantastica.md
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   c4f5e6b..015bd40  main -> main
+Finalizado em: 24/12/2026 as  1:03:14,85 
+ 
+========== 
+Iniciando coleta em: 24/12/2026 as  3:00:01,49 
+========== 
+Already up to date.
+Elegíveis: 387 de 439 (52 adiados por falta de estoque)
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 413 livros, 276 guia(s).
+[main cb93165] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 305 insertions(+), 3985 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   015bd40..cb93165  main -> main
+Finalizado em: 24/12/2026 as  3:02:09,55 
+ 
+========== 
+Iniciando coleta em: 24/12/2026 as  5:00:01,31 
+========== 
+Already up to date.
+Elegíveis: 388 de 439 (51 adiados por falta de estoque)
+🔥 Aprovado: Terra à deriva: Contos: Dez contos do autor do best-seller mundial o problema dos três corpos
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+🔥 Aprovado: Ignis Lacrimosa: + brinde (minilivro imantado)
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+🔥 Aprovado: As aventuras de Tom Bombadil – Poesia e histórias sobre o enigmático personagem de "O Senhor dos Anéis"
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 3 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Ignis Lacrimosa: + brinde (minilivro ima
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: As aventuras de Tom Bombadil – Poesia e 
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Terra à deriva: Contos: Dez contos do au
+🌐 Site gerado: 410 livros, 276 guia(s).
+[main 3160276] Atualizacao automatica: Novos precos, graficos e artigos
+ 8 files changed, 333 insertions(+), 3621 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   cb93165..3160276  main -> main
+Finalizado em: 24/12/2026 as  5:04:18,58 
+ 
+========== 
+Iniciando coleta em: 24/12/2026 as  7:00:01,35 
+========== 
+Already up to date.
+Elegíveis: 388 de 439 (51 adiados por falta de estoque)
+🔥 Aprovado: Sacramento RPG ― ISBN Antigo
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 4s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 8s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⚠️ Gemini falhou (tentativa 1/3): Gemini indisponível (prazo de 90s esgotado): 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⏭️ Sem preço (sem_estoque): O homem bicentenário
+🔥 Aprovado: O cair da noite
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 59 com preço | 1 sem estoque na Amazon | 0 erros | 0 bloqueios | 2 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Sacramento RPG ― ISBN Antigo
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: O cair da noite
+🌐 Site gerado: 411 livros, 276 guia(s).
+[main 0b486c1] Atualizacao automatica: Novos precos, graficos e artigos
+ 6 files changed, 247 insertions(+), 3543 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   3160276..0b486c1  main -> main
+Finalizado em: 24/12/2026 as  7:04:45,91 
+ 
+========== 
+Iniciando coleta em: 24/12/2026 as  9:00:01,32 
+========== 
+Already up to date.
+Elegíveis: 394 de 439 (45 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): Messias de Duna (Crônicas de Duna Livro 2)
+📊 Rodada: 60 checados | 52 com preço | 8 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 409 livros, 276 guia(s).
+[main f09e760] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 269 insertions(+), 3085 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   0b486c1..f09e760  main -> main
+Finalizado em: 24/12/2026 as  9:01:58,08 
+ 
+========== 
+Iniciando coleta em: 24/12/2026 as 11:00:01,38 
+========== 
+Already up to date.
+Elegíveis: 389 de 439 (50 adiados por falta de estoque)
+🔥 Aprovado: Mistborn: O Poço da Ascensão
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+🔥 Aprovado: Homens de armas
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 58 com preço | 2 sem estoque na Amazon | 0 erros | 0 bloqueios | 2 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Mistborn: O Poço da Ascensão
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⚠️ Sem texto aprovado para o X: Homens de armas
+🌐 Site gerado: 409 livros, 276 guia(s).
+[main 2976ea1] Atualizacao automatica: Novos precos, graficos e artigos
+ 6 files changed, 292 insertions(+), 3308 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   f09e760..2976ea1  main -> main
+Finalizado em: 24/12/2026 as 11:04:31,47 
+ 
+========== 
+Iniciando coleta em: 24/12/2026 as 13:00:01,41 
+========== 
+Already up to date.
+Elegíveis: 388 de 439 (51 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): As Crônicas das Sombras
+📊 Rodada: 60 checados | 59 com preço | 1 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 411 livros, 276 guia(s).
+[main 3e44499] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 206 insertions(+), 2074 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   2976ea1..3e44499  main -> main
+Finalizado em: 24/12/2026 as 13:02:08,59 
+ 
+========== 
+Iniciando coleta em: 24/12/2026 as 15:00:01,34 
+========== 
+Already up to date.
+Elegíveis: 388 de 439 (51 adiados por falta de estoque)
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 411 livros, 276 guia(s).
+[main 905fc96] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 15 insertions(+), 1131 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   3e44499..905fc96  main -> main
+Finalizado em: 24/12/2026 as 15:02:08,04 
+ 
+========== 
+Iniciando coleta em: 24/12/2026 as 17:00:01,45 
+========== 
+Already up to date.
+Elegíveis: 390 de 439 (49 adiados por falta de estoque)
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 412 livros, 276 guia(s).
+[main 0842275] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 12 insertions(+), 488 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   905fc96..0842275  main -> main
+Finalizado em: 24/12/2026 as 17:02:56,28 
+ 
+========== 
+Iniciando coleta em: 24/12/2026 as 19:00:01,43 
+========== 
+Already up to date.
+Elegíveis: 393 de 439 (46 adiados por falta de estoque)
+📊 Rodada: 60 checados | 57 com preço | 3 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 410 livros, 276 guia(s).
+[main ddde6a3] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 13 insertions(+), 13 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   0842275..ddde6a3  main -> main
+Finalizado em: 24/12/2026 as 19:02:00,11 
+ 
+========== 
+Iniciando coleta em: 24/12/2026 as 21:00:01,39 
+========== 
+Already up to date.
+Elegíveis: 390 de 439 (49 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): O homem bicentenário
+🔥 Aprovado: Dungeon Masters Guide
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+🔥 Aprovado: Tempo de Tempestade: The Witcher, Livro 8
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⏭️ Sem preço (sem_estoque): Messias de Duna (Crônicas de Duna Livro 2)
+📊 Rodada: 60 checados | 58 com preço | 2 sem estoque na Amazon | 0 erros | 0 bloqueios | 2 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Dungeon Masters Guide
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⚠️ Sem texto aprovado para o X: Tempo de Tempestade: The Witcher, Livro 
+🌐 Site gerado: 412 livros, 276 guia(s).
+[main 90671ea] Atualizacao automatica: Novos precos, graficos e artigos
+ 6 files changed, 15 insertions(+), 15 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   ddde6a3..90671ea  main -> main
+Finalizado em: 24/12/2026 as 21:03:57,43 
+ 
+========== 
+Iniciando coleta em: 24/12/2026 as 23:00:01,40 
+========== 
+Already up to date.
+Elegíveis: 390 de 439 (49 adiados por falta de estoque)
+🔥 Aprovado: Corte de asas e ruína
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 59 com preço | 1 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Corte de asas e ruína
+🌐 Site gerado: 407 livros, 276 guia(s).
+[main ea04e8c] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 18 insertions(+), 1070 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   90671ea..ea04e8c  main -> main
+Finalizado em: 24/12/2026 as 23:02:10,24 
+ 
+========== 
+Iniciando coleta em: 25/12/2026 as  1:00:01,42 
+========== 
+Already up to date.
+Elegíveis: 391 de 439 (48 adiados por falta de estoque)
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+📝 Gerando artigo SEO: Arca de Clay -> posts/arca-de-clay.html
+✅ Artigo publicado em posts/arca-de-clay.html
+🌐 Site gerado: 409 livros, 277 guia(s).
+[main 7877865] Atualizacao automatica: Novos precos, graficos e artigos
+ 282 files changed, 735 insertions(+), 3220 deletions(-)
+ create mode 100644 posts/arca-de-clay.html
+ create mode 100644 posts/arca-de-clay.md
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   ea04e8c..7877865  main -> main
+Finalizado em: 25/12/2026 as  1:02:40,01 
+ 
+========== 
+Iniciando coleta em: 25/12/2026 as  3:00:01,43 
+========== 
+Already up to date.
+Elegíveis: 391 de 439 (48 adiados por falta de estoque)
+🔥 Aprovado: Tempestade de Ônix
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⏭️ Sem preço (sem_estoque): As Crônicas das Sombras
+📊 Rodada: 60 checados | 59 com preço | 1 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Tempestade de Ônix
+🌐 Site gerado: 413 livros, 277 guia(s).
+[main 848ba02] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 289 insertions(+), 2789 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   7877865..848ba02  main -> main
+Finalizado em: 25/12/2026 as  3:02:38,66 
+ 
+========== 
+Iniciando coleta em: 25/12/2026 as  5:00:01,42 
+========== 
+Already up to date.
+Elegíveis: 392 de 439 (47 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): Sandman: edição especial de 30 anos vol.10
+📊 Rodada: 60 checados | 57 com preço | 3 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 413 livros, 277 guia(s).
+[main e73d580] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 260 insertions(+), 2672 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   848ba02..e73d580  main -> main
+Finalizado em: 25/12/2026 as  5:02:03,94 
+ 
+========== 
+Iniciando coleta em: 25/12/2026 as  7:00:01,43 
+========== 
+Already up to date.
+Elegíveis: 392 de 439 (47 adiados por falta de estoque)
+🔥 Aprovado: Terra à deriva: Contos: Dez contos do autor do best-seller mundial o problema dos três corpos
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 5s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⚠️ Gemini falhou (tentativa 1/3): Gemini indisponível (prazo de 90s esgotado): 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+🔥 Aprovado: Meu irmão é um vampiro
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 5s...
+📊 Rodada: 60 checados | 58 com preço | 2 sem estoque na Amazon | 0 erros | 0 bloqueios | 2 aprovados
+   📬 Na fila do X: Meu irmão é um vampiro
+   📬 Na fila do X: Terra à deriva: Contos: Dez contos do au
+🌐 Site gerado: 409 livros, 277 guia(s).
+[main f7a2dfb] Atualizacao automatica: Novos precos, graficos e artigos
+ 6 files changed, 252 insertions(+), 2756 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   e73d580..f7a2dfb  main -> main
+Finalizado em: 25/12/2026 as  7:06:08,52 
+ 
+========== 
+Iniciando coleta em: 25/12/2026 as  9:00:01,47 
+========== 
+Already up to date.
+Elegíveis: 391 de 439 (48 adiados por falta de estoque)
+🔥 Aprovado: Sacramento RPG ― ISBN Antigo
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+🔥 Aprovado: O homem bicentenário
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 2 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⚠️ Sem texto aprovado para o X: O homem bicentenário
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⚠️ Sem texto aprovado para o X: Sacramento RPG ― ISBN Antigo
+🌐 Site gerado: 411 livros, 277 guia(s).
+[main b0581b6] Atualizacao automatica: Novos precos, graficos e artigos
+ 6 files changed, 278 insertions(+), 3034 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   f7a2dfb..b0581b6  main -> main
+Finalizado em: 25/12/2026 as  9:05:22,05 
+ 
+========== 
+Iniciando coleta em: 25/12/2026 as 11:00:01,48 
+========== 
+Already up to date.
+Elegíveis: 391 de 439 (48 adiados por falta de estoque)
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 410 livros, 277 guia(s).
+[main 0eb5189] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 485 insertions(+), 3281 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   b0581b6..0eb5189  main -> main
+Finalizado em: 25/12/2026 as 11:02:00,14 
+ 
+========== 
+Iniciando coleta em: 25/12/2026 as 13:00:01,46 
+========== 
+Already up to date.
+Elegíveis: 391 de 439 (48 adiados por falta de estoque)
+🔥 Aprovado: Cidade da Lua Crescente: Casa de chama e sombra (Vol. 3)
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 4s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⚠️ Sem texto aprovado para o X: Cidade da Lua Crescente: Casa de chama e
+🌐 Site gerado: 407 livros, 277 guia(s).
+[main d2366d4] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 169 insertions(+), 1709 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   0eb5189..d2366d4  main -> main
+Finalizado em: 25/12/2026 as 13:03:30,98 
+ 
+========== 
+Iniciando coleta em: 25/12/2026 as 15:00:01,47 
+========== 
+Already up to date.
+Elegíveis: 392 de 439 (47 adiados por falta de estoque)
+📊 Rodada: 60 checados | 59 com preço | 1 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 412 livros, 277 guia(s).
+[main 197376a] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 17 insertions(+), 17 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   d2366d4..197376a  main -> main
+Finalizado em: 25/12/2026 as 15:02:03,84 
+ 
+========== 
+Iniciando coleta em: 25/12/2026 as 17:00:01,48 
+========== 
+Already up to date.
+Elegíveis: 391 de 439 (48 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): As Crônicas das Sombras
+🔥 Aprovado: Finais violentos
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 4s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 59 com preço | 1 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Finais violentos
+🌐 Site gerado: 410 livros, 277 guia(s).
+[main 5b14601] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 11 insertions(+), 11 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   197376a..5b14601  main -> main
+Finalizado em: 25/12/2026 as 17:04:13,46 
+ 
+========== 
+Iniciando coleta em: 25/12/2026 as 19:00:01,47 
+========== 
+Already up to date.
+Elegíveis: 390 de 439 (49 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): Sandman: edição especial de 30 anos vol.10
+🔥 Aprovado: JARDIM NOTURNO - SHIRLEY JACKSON EM UMA ANTOLOGIA ASSOMBRADA
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 59 com preço | 1 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: JARDIM NOTURNO - SHIRLEY JACKSON EM UMA 
+🌐 Site gerado: 414 livros, 277 guia(s).
+[main e52e169] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 16 insertions(+), 16 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   5b14601..e52e169  main -> main
+Finalizado em: 25/12/2026 as 19:02:24,92 
+ 
+========== 
+Iniciando coleta em: 25/12/2026 as 23:00:01,93 
+========== 
+Already up to date.
+Elegíveis: 391 de 439 (48 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): Ignis Lacrimosa: + brinde (minilivro imantado
+   ⏭️ Sem preço (sem_estoque): Kallocaína
+   ⏭️ Sem preço (sem_estoque): Misericórdia ancilar: 3
+   ⏭️ Sem preço (sem_estoque): Daggerheart Core Set
+   ⏭️ Sem preço (sem_estoque): Árvore Inexplicável
+   ⏭️ Sem preço (sem_estoque): O horror sobrenatural em literatura
+   ⏭️ Sem preço (sem_estoque): Box Diários do Vampiro – O Retorno
+   ⏭️ Sem preço (sem_estoque): Dungeons & Dragons: Dragões & Tesouros
+   ⏭️ Sem preço (sem_estoque): Império dos malditos (Império do vampiro #2)
+   ⏭️ Sem preço (sem_estoque): Dungeons & Dragons: Monstros e Criaturas
+   ⏭️ Sem preço (sem_estoque): Dados & Disputas – Um romance para fãs de RPG
+   ⏭️ Sem preço (sem_estoque): Discworld ― A Cor da Magia
+🚧 3 lotes seguidos sem sucesso em livros que tinham preço (ou 503/captcha). Parece bloqueio da Amazon. Encerrando a rodada.
+📊 Rodada: 12 checados | 0 com preço | 12 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 407 livros, 277 guia(s).
+[main 5c4f2d9] Atualizacao automatica: Novos precos, graficos e artigos
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   e52e169..5c4f2d9  main -> main
+Finalizado em: 25/12/2026 as 23:02:01,41 
+ 
+========== 
+Iniciando coleta em: 26/12/2026 as  1:00:01,95 
+========== 
+Already up to date.
+Elegíveis: 379 de 439 (60 adiados por falta de estoque)
+🔥 Aprovado: Ferreiro do Bosque Maior
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 3s...
+  ⚠️ Gemini falhou (tentativa 1/3): Gemini indisponível (prazo de 90s esgotado): 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⏭️ Sem preço (sem_estoque): O homem bicentenário
+📊 Rodada: 60 checados | 59 com preço | 1 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Ferreiro do Bosque Maior
+📝 Gerando artigo SEO: Ferreiro do Bosque Maior -> posts/ferreiro-do-bosque-maior.html
+❌ Erro ao gerar artigo (tentativa 1): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+✅ Artigo publicado em posts/ferreiro-do-bosque-maior.html
+🌐 Site gerado: 411 livros, 278 guia(s).
+Auto packing the repository for optimum performance.
+See "git help gc" for manual housekeeping.
+[main 4ed075ec] Atualizacao automatica: Novos precos, graficos e artigos
+ 285 files changed, 686 insertions(+), 2887 deletions(-)
+ create mode 100644 posts/ferreiro-do-bosque-maior.html
+ create mode 100644 posts/ferreiro-do-bosque-maior.md
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   5c4f2d9a..4ed075ec  main -> main
+Finalizado em: 26/12/2026 as  1:06:47,30 
+ 
+========== 
+Iniciando coleta em: 26/12/2026 as  3:00:02,08 
+========== 
+Already up to date.
+Elegíveis: 390 de 439 (49 adiados por falta de estoque)
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 411 livros, 278 guia(s).
+[main 6bd0a0ce] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 261 insertions(+), 2665 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   4ed075ec..6bd0a0ce  main -> main
+Finalizado em: 26/12/2026 as  3:01:57,29 
+ 
+========== 
+Iniciando coleta em: 26/12/2026 as  5:00:02,06 
+========== 
+Already up to date.
+Elegíveis: 407 de 439 (32 adiados por falta de estoque)
+📊 Rodada: 60 checados | 44 com preço | 16 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 407 livros, 278 guia(s).
+[main e8f7352b] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 200 insertions(+), 1960 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   6bd0a0ce..e8f7352b  main -> main
+Finalizado em: 26/12/2026 as  5:01:47,29 
+ 
+========== 
+Iniciando coleta em: 26/12/2026 as  7:00:02,05 
+========== 
+Already up to date.
+Elegíveis: 391 de 439 (48 adiados por falta de estoque)
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 409 livros, 278 guia(s).
+[main afcd721b] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 262 insertions(+), 2662 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   e8f7352b..afcd721b  main -> main
+Finalizado em: 26/12/2026 as  7:01:47,93 
+ 
+========== 
+Iniciando coleta em: 26/12/2026 as  9:00:02,10 
+========== 
+Already up to date.
+Elegíveis: 403 de 439 (36 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): As Crônicas das Sombras
+📊 Rodada: 60 checados | 47 com preço | 13 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 411 livros, 278 guia(s).
+[main 4250c4e1] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 207 insertions(+), 1999 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   afcd721b..4250c4e1  main -> main
+Finalizado em: 26/12/2026 as  9:02:00,22 
+ 
+========== 
+Iniciando coleta em: 26/12/2026 as 11:00:02,09 
+========== 
+Already up to date.
+Elegíveis: 392 de 439 (47 adiados por falta de estoque)
+🔥 Aprovado: Box Clássicos da distopia
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 58 com preço | 2 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⚠️ Sem texto aprovado para o X: Box Clássicos da distopia
+🌐 Site gerado: 410 livros, 278 guia(s).
+[main fab02d14] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 240 insertions(+), 2560 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   4250c4e1..fab02d14  main -> main
+Finalizado em: 26/12/2026 as 11:03:26,06 
+ 
+========== 
+Iniciando coleta em: 26/12/2026 as 13:00:02,16 
+========== 
+Already up to date.
+Elegíveis: 391 de 439 (48 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): Sandman: edição especial de 30 anos vol.10
+📊 Rodada: 60 checados | 59 com preço | 1 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 413 livros, 278 guia(s).
+[main 428cc142] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 266 insertions(+), 2494 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   fab02d14..428cc142  main -> main
+Finalizado em: 26/12/2026 as 13:02:07,30 
+ 
+========== 
+Iniciando coleta em: 26/12/2026 as 15:00:02,15 
+========== 
+Already up to date.
+Elegíveis: 390 de 439 (49 adiados por falta de estoque)
+🔥 Aprovado: Discworld ― A Cor da Magia
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+🔥 Aprovado: Antígona, a conspiradora
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 2 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 4s...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⚠️ Gemini falhou (tentativa 2/3): Gemini indisponível (prazo de 90s esgotado): 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 3s...
+  ⚠️ Gemini falhou (tentativa 3/3): Gemini indisponível (prazo de 90s esgotado): 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}
+   ⚠️ Sem texto aprovado para o X: Antígona, a conspiradora
+   📬 Na fila do X: Discworld ― A Cor da Magia
+🌐 Site gerado: 411 livros, 278 guia(s).
+[main 6d7f25f0] Atualizacao automatica: Novos precos, graficos e artigos
+ 8 files changed, 16 insertions(+), 56 deletions(-)
+ create mode 100644 assets/capa_antigona_a_conspiradora.jpg
+ create mode 100644 assets/capa_discworld_a_cor_da_magia.jpg
+ create mode 100644 assets/combo_antigona_a_conspiradora.png
+ create mode 100644 assets/combo_discworld_a_cor_da_magia.png
+ create mode 100644 assets/grafico_antigona_a_conspiradora.png
+ create mode 100644 assets/grafico_discworld_a_cor_da_magia.png
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   428cc142..6d7f25f0  main -> main
+Finalizado em: 26/12/2026 as 15:09:27,40 
+ 
+========== 
+Iniciando coleta em: 26/12/2026 as 17:00:02,14 
+========== 
+Already up to date.
+Elegíveis: 391 de 439 (48 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): O homem bicentenário
+📊 Rodada: 60 checados | 59 com preço | 1 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 411 livros, 278 guia(s).
+[main cee96085] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 9 insertions(+), 9 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   6d7f25f0..cee96085  main -> main
+Finalizado em: 26/12/2026 as 17:02:07,01 
+ 
+========== 
+Iniciando coleta em: 26/12/2026 as 19:00:02,13 
+========== 
+Already up to date.
+Elegíveis: 390 de 439 (49 adiados por falta de estoque)
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 407 livros, 278 guia(s).
+[main facba407] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 15 insertions(+), 15 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   cee96085..facba407  main -> main
+Finalizado em: 26/12/2026 as 19:01:52,04 
+ 
+========== 
+Iniciando coleta em: 26/12/2026 as 21:00:02,17 
+========== 
+Already up to date.
+Elegíveis: 391 de 439 (48 adiados por falta de estoque)
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 409 livros, 278 guia(s).
+[main f34c17aa] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 12 insertions(+), 12 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   facba407..f34c17aa  main -> main
+Finalizado em: 26/12/2026 as 21:01:51,92 
+ 
+========== 
+Iniciando coleta em: 26/12/2026 as 23:00:02,17 
+========== 
+Already up to date.
+Elegíveis: 391 de 439 (48 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): As Crônicas das Sombras
+📊 Rodada: 60 checados | 59 com preço | 1 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 413 livros, 278 guia(s).
+[main a966cf0e] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 8 insertions(+), 8 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   f34c17aa..a966cf0e  main -> main
+Finalizado em: 26/12/2026 as 23:02:14,53 
+ 
+========== 
+Iniciando coleta em: 27/12/2026 as  1:00:02,18 
+========== 
+Already up to date.
+Elegíveis: 390 de 439 (49 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): Sandman: edição especial de 30 anos vol.10
+📊 Rodada: 60 checados | 59 com preço | 1 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+📝 Gerando artigo SEO: Kindred: uma adaptação em graphic novel -> posts/kindred-uma-adaptacao-em-graphic-novel.html
+❌ Erro ao gerar artigo (tentativa 1): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+❌ Erro ao gerar artigo (tentativa 2): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+🌐 Site gerado: 413 livros, 278 guia(s).
+[main a6f4ce26] Atualizacao automatica: Novos precos, graficos e artigos
+ 3 files changed, 265 insertions(+), 2081 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   a966cf0e..a6f4ce26  main -> main
+Finalizado em: 27/12/2026 as  1:02:07,84 
+ 
+========== 
+Iniciando coleta em: 27/12/2026 as  3:00:02,29 
+========== 
+Already up to date.
+Elegíveis: 390 de 439 (49 adiados por falta de estoque)
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 409 livros, 278 guia(s).
+[main ce6bd03e] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 368 insertions(+), 2252 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   a6f4ce26..ce6bd03e  main -> main
+Finalizado em: 27/12/2026 as  3:02:08,55 
+ 
+========== 
+Iniciando coleta em: 27/12/2026 as  5:00:02,17 
+========== 
+Already up to date.
+Elegíveis: 391 de 439 (48 adiados por falta de estoque)
+🔥 Aprovado: O planeta do exílio
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: O planeta do exílio
+🌐 Site gerado: 412 livros, 278 guia(s).
+[main 14ded2e6] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 248 insertions(+), 2216 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   ce6bd03e..14ded2e6  main -> main
+Finalizado em: 27/12/2026 as  5:03:25,38 
+ 
+========== 
+Iniciando coleta em: 27/12/2026 as  7:00:02,17 
+========== 
+Already up to date.
+Elegíveis: 391 de 439 (48 adiados por falta de estoque)
+🔥 Aprovado: Guia de Deuses Menores
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+🔥 Aprovado: Pathfinder Rpg: Player Core 2 (P2)
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-4-hydrogen ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 3s...
+  ⚠️ Gemini falhou (tentativa 1/3): Gemini indisponível (prazo de 90s esgotado): 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+🔥 Aprovado: Messias de Duna (Crônicas de Duna Livro 2)
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 3 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Messias de Duna (Crônicas de Duna Livro 
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Guia de Deuses Menores
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Pathfinder Rpg: Player Core 2 (P2)
+🌐 Site gerado: 409 livros, 278 guia(s).
+[main 92a7c7a5] Atualizacao automatica: Novos precos, graficos e artigos
+ 8 files changed, 263 insertions(+), 2183 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   14ded2e6..92a7c7a5  main -> main
+Finalizado em: 27/12/2026 as  7:09:06,19 
+ 
+========== 
+Iniciando coleta em: 27/12/2026 as  9:00:02,20 
+========== 
+Already up to date.
+Elegíveis: 391 de 439 (48 adiados por falta de estoque)
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 409 livros, 278 guia(s).
+[main 6320404a] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 248 insertions(+), 2168 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   92a7c7a5..6320404a  main -> main
+Finalizado em: 27/12/2026 as  9:01:59,16 
+ 
+========== 
+Iniciando coleta em: 27/12/2026 as 11:00:02,18 
+========== 
+Already up to date.
+Elegíveis: 398 de 439 (41 adiados por falta de estoque)
+🔥 Aprovado: Sacramentadora
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 52 com preço | 8 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Sacramentadora
+🌐 Site gerado: 410 livros, 278 guia(s).
+[main b8e71eb6] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 230 insertions(+), 1858 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   6320404a..b8e71eb6  main -> main
+Finalizado em: 27/12/2026 as 11:04:16,51 
+ 
+========== 
+Iniciando coleta em: 27/12/2026 as 13:00:02,23 
+========== 
+Already up to date.
+Elegíveis: 392 de 439 (47 adiados por falta de estoque)
+📊 Rodada: 60 checados | 58 com preço | 2 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 410 livros, 278 guia(s).
+[main 134886ac] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 170 insertions(+), 1350 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   b8e71eb6..134886ac  main -> main
+Finalizado em: 27/12/2026 as 13:01:54,96 
+ 
+========== 
+Iniciando coleta em: 27/12/2026 as 15:00:02,28 
+========== 
+Already up to date.
+Elegíveis: 390 de 439 (49 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): Sandman: edição especial de 30 anos vol.10
+📊 Rodada: 60 checados | 59 com preço | 1 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 414 livros, 278 guia(s).
+[main 6c962840] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 8 insertions(+), 8 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   134886ac..6c962840  main -> main
+Finalizado em: 27/12/2026 as 15:02:16,17 
+ 
+========== 
+Iniciando coleta em: 27/12/2026 as 17:00:02,29 
+========== 
+Already up to date.
+Elegíveis: 389 de 439 (50 adiados por falta de estoque)
+🔥 Aprovado: Meu irmão é um vampiro
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   📬 Na fila do X: Meu irmão é um vampiro
+🌐 Site gerado: 409 livros, 278 guia(s).
+[main 6d028942] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 14 insertions(+), 14 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   6c962840..6d028942  main -> main
+Finalizado em: 27/12/2026 as 17:04:23,86 
+ 
+========== 
+Iniciando coleta em: 27/12/2026 as 19:00:02,31 
+========== 
+Already up to date.
+Elegíveis: 390 de 439 (49 adiados por falta de estoque)
+   ⏭️ Sem preço (sem_estoque): O homem bicentenário
+   ⏭️ Sem preço (sem_estoque): Box Trilogia O Senhor dos Anéis
+   ⏭️ Sem preço (sem_estoque): Box Trilogia O Senhor dos Anéis
+📊 Rodada: 60 checados | 57 com preço | 3 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 413 livros, 278 guia(s).
+[main d4841cde] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 10 insertions(+), 10 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   6d028942..d4841cde  main -> main
+Finalizado em: 27/12/2026 as 19:02:26,45 
+ 
+========== 
+Iniciando coleta em: 27/12/2026 as 21:00:02,39 
+========== 
+Already up to date.
+Elegíveis: 390 de 439 (49 adiados por falta de estoque)
+🔥 Aprovado: A fúria dos reis: As Crônicas de Gelo e Fogo, volume 2
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+📊 Rodada: 60 checados | 57 com preço | 3 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.8-flash ocupado. Tentando o próximo modelo...
+   ⚠️ Sem texto aprovado para o X: A fúria dos reis: As Crônicas de Gelo e 
+🌐 Site gerado: 407 livros, 278 guia(s).
+[main 630ddf4d] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 20 insertions(+), 20 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   d4841cde..630ddf4d  main -> main
+Finalizado em: 27/12/2026 as 21:02:38,89 
+ 
+========== 
+Iniciando coleta em: 27/12/2026 as 23:00:02,32 
+========== 
+Already up to date.
+Elegíveis: 391 de 439 (48 adiados por falta de estoque)
+📊 Rodada: 60 checados | 59 com preço | 1 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 409 livros, 278 guia(s).
+[main d5b1bb68] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 23 insertions(+), 23 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   630ddf4d..d5b1bb68  main -> main
+Finalizado em: 27/12/2026 as 23:02:12,97 
+ 

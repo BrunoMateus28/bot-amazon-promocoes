@@ -33,10 +33,13 @@ MARCAR_PROMO_TIKTOK = os.getenv("TIKTOK_MARCAR_PROMO", "0") == "1"
 
 LIMITES = {
     "x": {"dia": int(os.getenv("X_POR_DIA", "6")), "gap": int(os.getenv("X_GAP_MIN", "75")) * 60,
-          "tipos": {"oferta": int(os.getenv("X_OFERTAS_DIA", "4")),
-                    "engajamento": int(os.getenv("X_ENGAJ_DIA", "2"))}},
+          "tipos": {"oferta": 0,
+                    "engajamento": int(os.getenv("X_ENGAJ_DIA", "4")),
+                    "editorial": int(os.getenv("X_EDITORIAL_DIA", "4"))}},
     "tiktok": {"dia": int(os.getenv("TIKTOK_POR_DIA", "2")), "gap": int(os.getenv("TIKTOK_GAP_MIN", "240")) * 60,
-               "tipos": {"oferta": int(os.getenv("TIKTOK_POR_DIA", "2"))}},
+               "tipos": {"oferta": 0,
+                         "engajamento": int(os.getenv("TIKTOK_POR_DIA", "2")),
+                         "editorial": int(os.getenv("TIKTOK_POR_DIA", "2"))}},
 }
 
 URL_BLOQUEIO = re.compile(r"login|i/flow|logout|challenge|captcha|account/access|suspended|locked", re.I)
