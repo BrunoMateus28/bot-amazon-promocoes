@@ -2067,7 +2067,7 @@
   },
   "guerra_papoula_3": {
     "menor_preco_historico": 51.48,
-    "ultimo_preco_divulgado": 56.41,
+    "ultimo_preco_divulgado": 59.75,
     "valores_30_dias": [
       {
         "data": "2026-11-28",
@@ -2203,7 +2203,7 @@
       },
       {
         "data": "2026-12-27",
-        "preco": 57.69
+        "preco": 59.75
       }
     ]
   },
@@ -3599,7 +3599,7 @@
       },
       {
         "data": "2026-12-27",
-        "preco": 65.04
+        "preco": 65.53
       }
     ]
   },
@@ -3741,7 +3741,7 @@
       },
       {
         "data": "2026-12-27",
-        "preco": 78.99
+        "preco": 74.58
       }
     ]
   },
@@ -3883,7 +3883,7 @@
       },
       {
         "data": "2026-12-27",
-        "preco": 257.29
+        "preco": 259.22
       }
     ]
   },
@@ -4247,7 +4247,7 @@
   },
   "corte_asas_ruina": {
     "menor_preco_historico": 42.71,
-    "ultimo_preco_divulgado": 43.77,
+    "ultimo_preco_divulgado": 49.82,
     "valores_30_dias": [
       {
         "data": "2026-11-28",
@@ -4387,7 +4387,7 @@
       },
       {
         "data": "2026-12-27",
-        "preco": 43.77
+        "preco": 49.82
       }
     ]
   },
@@ -47723,7 +47723,7 @@
   },
   "a_furia_dos_reis_as_cronicas_de_gelo_e_fogo_volume_2": {
     "menor_preco_historico": 63.3,
-    "ultimo_preco_divulgado": 72.74,
+    "ultimo_preco_divulgado": 71.82,
     "valores_30_dias": [
       {
         "data": "2026-11-28",
@@ -47859,7 +47859,7 @@
       },
       {
         "data": "2026-12-27",
-        "preco": 72.74
+        "preco": 71.82
       }
     ]
   },
@@ -49577,7 +49577,7 @@
       },
       {
         "data": "2026-12-27",
-        "preco": 196.76
+        "preco": 199.4
       }
     ]
   },
@@ -51653,7 +51653,7 @@
       },
       {
         "data": "2026-12-27",
-        "preco": 36.48
+        "preco": 36.75
       }
     ]
   },
@@ -51925,7 +51925,7 @@
       },
       {
         "data": "2026-12-27",
-        "preco": 36.48
+        "preco": 37.81
       }
     ]
   },
@@ -62271,7 +62271,7 @@
       },
       {
         "data": "2026-12-27",
-        "preco": 74.81
+        "preco": 75.37
       }
     ]
   },
