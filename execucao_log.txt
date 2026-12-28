@@ -1942,3 +1942,151 @@ To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
    630ddf4d..d5b1bb68  main -> main
 Finalizado em: 27/12/2026 as 23:02:12,97 
  
+========== 
+Iniciando coleta em: 28/12/2026 as  1:00:02,35 
+========== 
+Already up to date.
+Elegíveis: 390 de 439 (49 adiados por falta de estoque)
+🔥 Aprovado: Duna
+🔥 Aprovado: Katábasis
+🔥 Aprovado: Os devoradores de livros
+🔥 Aprovado: Enchantra: Série Jogos perversos - vol. 2
+🔥 Aprovado: Crônicas de dragonlance vol. 1 - dragões do crepúsculo do outono
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+🔥 Aprovado: Box duologia Divinos Rivais
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 6 aprovados
+📝 Gerando artigo SEO: Duna -> posts/duna.html
+✅ Artigo publicado em posts/duna.html
+🌐 Site gerado: 413 livros, 279 guia(s).
+[main 7fe16b9f] Atualizacao automatica: Novos precos, graficos e artigos
+ 296 files changed, 695 insertions(+), 2381 deletions(-)
+ create mode 100644 posts/duna.html
+ create mode 100644 posts/duna.md
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   bdfdd708..7fe16b9f  main -> main
+Finalizado em: 28/12/2026 as  1:04:14,78 
+ 
+========== 
+Iniciando coleta em: 28/12/2026 as  3:00:02,33 
+========== 
+Already up to date.
+Elegíveis: 390 de 439 (49 adiados por falta de estoque)
+🔥 Aprovado: O despertar da lua caída – Edição especial em capa dura com pintura trilateral
+🔥 Aprovado: Assistente do Vilão (Sucesso no TikTok)
+🔥 Aprovado: Estrela da manhã
+🔥 Aprovado: Alerta vermelho: O livro que inspirou a série Diários de um Robô-Assassino: 1
+🔥 Aprovado: A bela e a adormecida
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 3s...
+🔥 Aprovado: Crueldade e maldição (Herança Sombria - Livro 2)
+🔥 Aprovado: H.P. Lovecraft - O Habitante da Escuridão
+📊 Rodada: 60 checados | 59 com preço | 1 sem estoque na Amazon | 0 erros | 0 bloqueios | 7 aprovados
+🌐 Site gerado: 411 livros, 279 guia(s).
+[main d0e4ab91] Atualizacao automatica: Novos precos, graficos e artigos
+ 17 files changed, 249 insertions(+), 2101 deletions(-)
+ create mode 100644 assets/capa_a_bela_e_a_adormecida.jpg
+ create mode 100644 assets/combo_a_bela_e_a_adormecida.png
+ create mode 100644 assets/grafico_a_bela_e_a_adormecida.png
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   7fe16b9f..d0e4ab91  main -> main
+Finalizado em: 28/12/2026 as  3:03:28,13 
+ 
+========== 
+Iniciando coleta em: 28/12/2026 as  5:00:01,40 
+========== 
+Already up to date.
+Elegíveis: 389 de 439 (50 adiados por falta de estoque)
+🔥 Aprovado: Diários do vampiro: A fúria (Vol. 3)
+🔥 Aprovado: Battle Royale
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 4s...
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+🔥 Aprovado: As Brigadas Fantasma: 2
+🔥 Aprovado: O sol é para todos
+🔥 Aprovado: Devoradores de estrelas: O livro que deu origem ao filme
+🔥 Aprovado: Sopro dos deuses: Os ancestrais do amanhã
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 6 aprovados
+🌐 Site gerado: 411 livros, 279 guia(s).
+[main b16f9f57] Atualizacao automatica: Novos precos, graficos e artigos
+ 14 files changed, 249 insertions(+), 2097 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   d0e4ab91..b16f9f57  main -> main
+Finalizado em: 28/12/2026 as  5:03:31,81 
+ 
+========== 
+Iniciando coleta em: 28/12/2026 as  7:00:01,50 
+========== 
+Already up to date.
+Elegíveis: 391 de 439 (48 adiados por falta de estoque)
+🔥 Aprovado: Fabula Ultima RPG ― Livro Básico
+🔥 Aprovado: Percy Jackson e os Olimpianos (Box)
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+🔥 Aprovado: The Witcher - Box capa game
+🔥 Aprovado: Mistborn: História Secreta
+🔥 Aprovado: Encruzilhada dos corvos - The Witcher
+   ⏭️ Sem preço (sem_estoque): O homem bicentenário
+   ⏭️ Sem preço (sem_estoque): Box Trilogia O Senhor dos Anéis
+   ⏭️ Sem preço (sem_estoque): Box Trilogia O Senhor dos Anéis
+📊 Rodada: 60 checados | 55 com preço | 5 sem estoque na Amazon | 0 erros | 0 bloqueios | 5 aprovados
+🌐 Site gerado: 411 livros, 279 guia(s).
+[main 4ad6e886] Atualizacao automatica: Novos precos, graficos e artigos
+ 12 files changed, 230 insertions(+), 1990 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   b16f9f57..4ad6e886  main -> main
+Finalizado em: 28/12/2026 as  7:03:49,32 
+ 
+========== 
+Iniciando coleta em: 28/12/2026 as  9:00:01,39 
+========== 
+Already up to date.
+Elegíveis: 388 de 439 (51 adiados por falta de estoque)
+🔥 Aprovado: O cair da noite
+   ⏭️ Sem preço (sem_estoque): Box Duna - A saga completa (Edição de Bolso)
+🔥 Aprovado: Nós fazemos o mundo: 2
+🔥 Aprovado: Sem tempo a perder: reflexões sobre o que realmente importa
+📊 Rodada: 60 checados | 57 com preço | 3 sem estoque na Amazon | 0 erros | 0 bloqueios | 3 aprovados
+🌐 Site gerado: 410 livros, 279 guia(s).
+[main b917278f] Atualizacao automatica: Novos precos, graficos e artigos
+ 8 files changed, 239 insertions(+), 2063 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   4ad6e886..b917278f  main -> main
+Finalizado em: 28/12/2026 as  9:02:55,46 
+ 
+========== 
+Iniciando coleta em: 28/12/2026 as 11:00:01,32 
+========== 
+Already up to date.
+Elegíveis: 388 de 439 (51 adiados por falta de estoque)
+🔥 Aprovado: Hereges de Duna
+🔥 Aprovado: A dança dos dragões: 5
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 4s...
+🔥 Aprovado: O Festim dos Corvos: As Crônicas de Gelo e Fogo, volume 4
+🔥 Aprovado: Box Trono de vidro - Novas capas
+🔥 Aprovado: O mundo de gelo e fogo
+🔥 Aprovado: Uma razão para acreditar: 1
+🔥 Aprovado: Box Harry Potter - Edição Comemorativa
+  ⏳ gemini-3.5-flash-lite ocupado. Tentando o próximo modelo...
+  ⏳ gemini-3.5-flash ocupado. Tentando o próximo modelo...
+  ⏳ Todos os modelos ocupados. Nova rodada em 5s...
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 7 aprovados
+🌐 Site gerado: 407 livros, 279 guia(s).
+[main 3772249e] Atualizacao automatica: Novos precos, graficos e artigos
+ 26 files changed, 285 insertions(+), 2175 deletions(-)
+ delete mode 100644 assets/fundos/01_epico_livraria.mp4
+ delete mode 100644 assets/fundos/02_sombrio_mapa_vela.mp4
+ delete mode 100644 assets/fundos/03_sombrio_paginas_escuro.mp4
+ delete mode 100644 assets/fundos/04_sombrio_lampada_estante.mp4
+ delete mode 100644 assets/fundos/05_lofi_cafe_leitura.mp4
+ create mode 100644 assets/fundos/cyberpunk_01.mp4
+ create mode 100644 assets/fundos/cyberpunk_02.mp4
+ create mode 100644 assets/fundos/cyberpunk_03.mp4
+ create mode 100644 assets/fundos/epico_01.mp4
+ create mode 100644 assets/fundos/manifest.json
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   b917278f..3772249e  main -> main
+Finalizado em: 28/12/2026 as 11:04:00,08 
+ 

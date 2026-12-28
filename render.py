@@ -1,6 +1,7 @@
-"""Gera os vídeos do TikTok só para os maiores descontos do dia e coloca na fila de postagem."""
+"""Gera os vídeos editoriais do TikTok (sem preço/afiliado) e coloca na fila de postagem."""
 import asyncio
 import os
+import re
 from datetime import datetime
 
 from dotenv import load_dotenv
@@ -8,13 +9,12 @@ load_dotenv()
 
 from src.util import carregar_json, salvar_json, trava
 from src.coleta import buscar_ofertas_csv
-from src.conteudo import gerar_roteiro
-from src.midia import baixar_capa, gerar_grafico
+from src.conteudo import gerar_roteiro_editorial
+from src.midia import baixar_capa
 from src.video import montar_video
 from src.fila import enfileirar
 from src.telegram import enviar_video_telegram
 
-HISTORICO_FILE = "historico_precos.json"
 APROVADOS_FILE = "aprovados_hoje.json"
 VIDEOS_POR_DIA = int(os.getenv("VIDEOS_POR_DIA", "2"))
 ENVIAR_VIDEO_TELEGRAM = os.getenv("ENVIAR_VIDEO_TELEGRAM", "0") == "1"
@@ -32,61 +32,76 @@ async def _render():
         print("Meta de vídeos do dia já cumprida.")
         return
     pendentes = sorted((i for i in itens if not i.get("video_em") and i.get("video_falhou", 0) < 2),
-                       key=lambda i: i["desconto"], reverse=True)[:restante]
+                       key=lambda i: i.get("desconto", 0), reverse=True)[:restante]
     if not pendentes:
         return
 
     ofertas = {o["id"]: o for o in buscar_ofertas_csv()}
-    historico = carregar_json(HISTORICO_FILE, {})
     os.makedirs("saida", exist_ok=True)
 
     for it in pendentes:
         item_id = it["id"]
         of = ofertas.get(item_id, {})
-        print(f"🎬 Gerando vídeo: {it['titulo'][:50]}")
-        roteiro = await asyncio.to_thread(gerar_roteiro, it["fatos"], of.get("opiniao_dono", ""))
+        fatos_orig = it.get("fatos", {})
+        print(f"?? Gerando vídeo editorial: {it['titulo'][:50]}")
+        roteiro = await asyncio.to_thread(
+            gerar_roteiro_editorial,
+            fatos_orig.get("titulo", it["titulo"]),
+            fatos_orig.get("categoria", of.get("categoria", "")),
+            fatos_orig.get("tags", of.get("tags", "")),
+            fatos_orig.get("sinopse", of.get("sinopse", "")),
+            fatos_orig.get("edicao", of.get("edicao", "")),
+            of.get("opiniao_dono", ""),
+        )
         if not roteiro:
             it["video_falhou"] = it.get("video_falhou", 0) + 1
-            print("   ⚠️ Roteiro não passou no lint. Tenta de novo na próxima rodada.")
+            print("   ?? Roteiro editorial não passou no lint. Tenta de novo na próxima rodada.")
             salvar_json(APROVADOS_FILE, aprov)
             continue
 
         capa = f"assets/capa_{item_id}.jpg"
         if not await asyncio.to_thread(baixar_capa, of.get("imagem_url"), capa):
             it["video_falhou"] = it.get("video_falhou", 0) + 1
-            print("   ⚠️ Sem capa. Pulando.")
+            print("   ?? Sem capa. Pulando.")
             salvar_json(APROVADOS_FILE, aprov)
             continue
-        graf = f"saida/grafico_{item_id}.png"
-        vals = historico.get(item_id, {}).get("valores_30_dias", [])
-        tem_graf = gerar_grafico(vals, graf, media=it["fatos"]["media_30d"], grande=True)
 
+        # Passa apenas título e edição (sem preço/desconto) para o card editorial ficar bonito
+        fatos_ed = {
+            "titulo": fatos_orig.get("titulo", it["titulo"]),
+            "edicao": fatos_orig.get("edicao", of.get("edicao", "")),
+            "preco_atual": 0,
+            "desconto_pct": 0,
+        }
         saida = f"saida/tiktok_{item_id}.mp4"
         try:
             ok = await montar_video(
                 roteiro,
                 capa,
-                graf if tem_graf else None,
+                None,
                 saida,
-                fatos=it["fatos"],
+                fatos=fatos_ed,
+                formato="atmosferico_narrado",
             )
         except Exception as e:
-            print(f"   ❌ Falha no vídeo: {e}")
+            print(f"   ? Falha no vídeo: {e}")
             ok = False
         if not ok:
             it["video_falhou"] = it.get("video_falhou", 0) + 1
             salvar_json(APROVADOS_FILE, aprov)
             continue
 
-        enfileirar("tiktok", [roteiro.legenda_tiktok.strip()], video=saida, tipo="oferta",
-                   prioridade=it["desconto"], expira_h=30)
+        legenda = re.sub(r"\(?link de afiliado\)?|#ad\b", "", roteiro.legenda_tiktok, flags=re.I)
+        legenda = re.sub(r"\s{2,}", " ", legenda).strip()
+        enfileirar("tiktok", [legenda], video=saida, tipo="editorial",
+                   prioridade=0.5, expira_h=30)
         it["video_em"] = datetime.now().isoformat(timespec="seconds")
         if ENVIAR_VIDEO_TELEGRAM:
             await enviar_video_telegram(
-                f"{roteiro.legenda_tiktok}\n\nComentário para fixar:\n{roteiro.comentario_fixado}\n\n{it['url']}",
+                f"{legenda}\n\nComentário para fixar:\n{roteiro.comentario_fixado}",
                 saida)
         salvar_json(APROVADOS_FILE, aprov)
-        print("   ✅ Vídeo na fila do TikTok.")
+        print("   ? Vídeo editorial na fila do TikTok.")
 
 
 async def main():

@@ -1,6 +1,7 @@
 """Fila de postagens (fila.json) e histórico de textos (historico_posts.json)."""
 import os
 import random
+import re
 import time
 from contextlib import contextmanager
 from datetime import datetime
@@ -56,6 +57,12 @@ def recentes(plataforma, n=40):
 
 def enfileirar(plataforma, textos, video=None, tipo="oferta", prioridade=0.0,
                expira_h=None, agendar_em=None):
+    if str(plataforma).strip().lower() == "tiktok":
+        tipo_norm = str(tipo or "").strip().lower()
+        texto_junto = " ".join(str(t or "") for t in (textos or []))
+        if tipo_norm != "editorial" or re.search(r"r\$|radar_oferta|promo[cç][aã]o|desconto|afiliado|amzn\.to", texto_junto, re.I):
+            print(f"[fila] Bloqueado no TikTok (apenas editorial): tipo={tipo!r}")
+            return None
     if isinstance(textos, str):
         textos = [textos]
     agora = time.time()
@@ -106,7 +113,6 @@ def proximo(plataforma, limite_dia, gap_seg, caps_tipo):
         for i in fila:
             if i["status"] == "pendente" and i.get("expira_ts") and i["expira_ts"] < agora:
                 i["status"] = "expirado"
-        # limpa itens finalizados com mais de 7 dias
         fila = [i for i in fila
                 if i["status"] == "pendente" or agora - i.get("postado_ts", i["agendar_ts"]) < 7 * 86400]
         salvar_json(FILA, fila)

@@ -40,7 +40,7 @@ não perca, corra, aproveite, confira, vale cada centavo, você vai amar, obra-p
 """.strip()
 
 ANGULOS = ["preco_vs_media", "formato_edicao", "para_quem_curte", "serie_contexto", "pergunta_aberta"]
-FORMATOS_ROTEIRO = ["radar", "vitrine", "comparativo"]
+FORMATOS_ROTEIRO = ["trailer_mudo", "atmosferico_narrado", "tropes_rapido", "radar_oferta", "vibe_microtrailer", "gancho_dialogo", "curiosidade_bastidores", "duelo_escolha", "lista_sensacao"]
 
 P_OFERTA_X = """
 FATOS: {fatos}
@@ -135,6 +135,7 @@ class Roteiro(BaseModel):
     subgenero_audio: str
     legenda_tiktok: str
     comentario_fixado: str
+
 
 class TextoCurto(BaseModel):
     texto: str
@@ -357,3 +358,84 @@ def gerar_engajamento(formato, dados, tags, recentes_x):
                                            limite=limite) + fb, TextoCurto)
     out = _tentar(gerar, lambda o: [o.texto], recentes_x, 3, limite)
     return out.texto.strip() if out else None
+
+
+P_ROTEIRO_EDITORIAL = """
+LIVRO (FATOS): {fatos}
+OPINIAO_DONO: {opiniao}
+FORMATO EDITORIAL: {formato}
+
+Crie o roteiro de um vídeo curto de TikTok (15 a 24 segundos) 100% EDITORIAL e de ENGAJAMENTO para este livro.
+REGRAS ANTI-QUEDA DE RETENÇÃO (OBRIGATÓRIAS):
+- PROIBIDO fazer resumo de sinopse ou contar enredo/plot. Foque em curiosidade, estética, sensação, bastidores ou escolha.
+- PROIBIDO falar de preço, desconto, promoção, média de preço, "link na bio", "compra", "oferta", "#ad" ou "link de afiliado".
+- NÃO invente fatos, citações literais ou prêmios que não estejam nos FATOS. Se faltar dado, use clima, estética do gênero e pergunta aberta.
+
+Formatos editoriais:
+- vibe_microtrailer: estética e atmosfera do universo (sem resumo), 3-4 frases curtas sensoriais.
+- gancho_dialogo: abertura em tensão/pergunta de leitor (sem inventar fala literal do livro) + reação/debate.
+- curiosidade_bastidores: foco em contexto de publicação, edição ou inspiração do gênero (apenas se coerente com FATOS).
+- duelo_escolha: contrapõe duas leituras/humores opostos para forçar escolha nos comentários.
+- lista_sensacao: enquadra o livro em uma situação/humor de leitura ("para noites de...", "quando você quer...").
+
+Campos obrigatórios:
+- "formato": devolva exatamente "{formato}".
+- "gancho": até 8 palavras. Forte, curioso, sem resumo.
+- "falas": lista de 4 a 5 frases curtas (8 a 13 palavras cada), fechando com pergunta aberta para comentários.
+- "subgenero_audio": escolha UMA palavra entre: "epico", "sombrio", "lofi".
+- "legenda_tiktok": até 160 caracteres, 1 pergunta real, no máximo 3 hashtags. SEM link, SEM afiliado, SEM #ad.
+- "comentario_fixado": uma pergunta curta para puxar conversa.
+""".strip()
+
+
+def _escolher_formato_editorial(categoria="", tags=""):
+    texto = f"{categoria} {tags}".lower()
+    if any(k in texto for k in ("cyberpunk", "ficção científica", "ficcao cientifica", "sci-fi", "distopia")):
+        pool = ["vibe_microtrailer", "gancho_dialogo", "duelo_escolha", "curiosidade_bastidores"]
+    elif any(k in texto for k in ("terror", "gótico", "gotico", "horror", "sombria", "grimdark")):
+        pool = ["vibe_microtrailer", "curiosidade_bastidores", "gancho_dialogo", "lista_sensacao"]
+    else:
+        pool = ["vibe_microtrailer", "lista_sensacao", "duelo_escolha", "gancho_dialogo", "curiosidade_bastidores"]
+    return random.choice(pool)
+
+
+def gerar_roteiro_editorial(titulo, categoria="", tags="", sinopse="", edicao="", opiniao="", formato=None):
+    formato_escolhido = formato or _escolher_formato_editorial(categoria, tags)
+    fatos_ed = {
+        "titulo": titulo,
+        "categoria": categoria,
+        "tags": tags,
+        "edicao": edicao,
+        "tem_sinopse_base": bool((sinopse or "").strip()),
+    }
+
+    def gerar(fb):
+        prompt = P_ROTEIRO_EDITORIAL.format(
+            fatos=_fj(fatos_ed),
+            opiniao=opiniao or "(vazio)",
+            formato=formato_escolhido,
+        )
+        res = chamar(prompt + fb, Roteiro)
+        if res:
+            res.formato = formato_escolhido
+        return res
+
+    def textos(o):
+        return [o.gancho, o.legenda_tiktok, o.comentario_fixado] + list(o.falas)
+
+    def extra(o):
+        erros = []
+        proib_promo = re.compile(r"r\$|pre[cç]o|desconto|promo[cç][aã]o|oferta|afiliado|#ad\b|\bbio\b|\blink\b", re.I)
+        if any(proib_promo.search(t) for t in textos(o)):
+            erros.append("NÃO cite preço, desconto, link, bio, afiliado ou #ad")
+        if any(re.search(r"\b(sinopse|resumo da hist[oó]ria|cap[ií]tulo 1)\b", t, re.I) for t in textos(o)):
+            erros.append("evite resumo de sinopse")
+        if len(o.gancho.split()) > 9:
+            erros.append("gancho muito longo (máx 8 palavras)")
+        if not 4 <= len(o.falas) <= 6:
+            erros.append("use de 4 a 5 falas")
+        if len(o.legenda_tiktok) > 180:
+            erros.append("legenda muito longa")
+        return erros
+
+    return _tentar(gerar, textos, [], 3, 400, extra, permitir_hashtag=True)

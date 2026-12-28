@@ -1,30 +1,105 @@
 {
-  "gotico": [],
+  "epico": [
+    {
+      "arquivo": "epico_01.mp4",
+      "origem": "procedural_geral",
+      "duracao": 8
+    },
+    {
+      "arquivo": "epico_02.mp4",
+      "origem": "procedural_geral",
+      "duracao": 8
+    }
+  ],
+  "romantasia": [
+    {
+      "arquivo": "romantasia_01.mp4",
+      "origem": "procedural_geral",
+      "duracao": 8
+    },
+    {
+      "arquivo": "romantasia_02.mp4",
+      "origem": "procedural_geral",
+      "duracao": 8
+    }
+  ],
+  "sombrio": [
+    {
+      "arquivo": "sombrio_01.mp4",
+      "origem": "procedural_geral",
+      "duracao": 8
+    },
+    {
+      "arquivo": "sombrio_02.mp4",
+      "origem": "procedural_geral",
+      "duracao": 8
+    }
+  ],
+  "gotico": [
+    {
+      "arquivo": "gotico_01.mp4",
+      "origem": "procedural_geral",
+      "duracao": 8
+    },
+    {
+      "arquivo": "gotico_02.mp4",
+      "origem": "procedural_geral",
+      "duracao": 8
+    }
+  ],
+  "scifi_espaco": [
+    {
+      "arquivo": "scifi_espaco_01.mp4",
+      "origem": "procedural_geral",
+      "duracao": 8
+    },
+    {
+      "arquivo": "scifi_espaco_02.mp4",
+      "origem": "procedural_geral",
+      "duracao": 8
+    }
+  ],
   "cyberpunk": [
     {
       "arquivo": "cyberpunk_01.mp4",
-      "origem": "wikimedia_commons",
+      "origem": "procedural_geral",
       "duracao": 8
     },
     {
       "arquivo": "cyberpunk_02.mp4",
-      "origem": "wikimedia_commons",
+      "origem": "procedural_geral",
+      "duracao": 8
+    }
+  ],
+  "rpg_mesa": [
+    {
+      "arquivo": "rpg_mesa_01.mp4",
+      "origem": "procedural_geral",
       "duracao": 8
     },
     {
-      "arquivo": "cyberpunk_03.mp4",
-      "origem": "wikimedia_commons",
+      "arquivo": "rpg_mesa_02.mp4",
+      "origem": "procedural_geral",
       "duracao": 8
     }
   ],
-  "aconchegante": [],
-  "epico": [
+  "lofi_satira": [
     {
-      "arquivo": "epico_01.mp4",
-      "origem": "wikimedia_commons",
+      "arquivo": "lofi_satira_01.mp4",
+      "origem": "procedural_geral",
+      "duracao": 8
+    },
+    {
+      "arquivo": "lofi_satira_02.mp4",
+      "origem": "procedural_geral",
       "duracao": 8
     }
   ],
-  "sombrio": [],
-  "lofi": []
+  "kindle_clean": [
+    {
+      "arquivo": "kindle_clean_01.mp4",
+      "origem": "procedural_geral",
+      "duracao": 8
+    }
+  ]
 }

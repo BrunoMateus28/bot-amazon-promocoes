@@ -5,6 +5,7 @@
   1) Selo de desconto + Título + Edição -> 2) Capa 3D + Título -> 3) Card de Preço + Gráfico
 - Legendas serifadas isoladas por frase dentro da Zona Segura do TikTok"""
 import asyncio
+import json
 import os
 import random
 import re
@@ -40,29 +41,103 @@ def _nome_fonte_ass():
     return "Georgia" if os.path.exists(r"C:\Windows\Fonts\georgia.ttf") else "Times New Roman"
 
 
-def _sortear_fundos_humanizados(subgenero="epico", qtd=3):
-    """Sorteia até `qtd` vídeos distintos em assets/fundos/ priorizando o clima do livro."""
-    pasta = Path("assets/fundos")
-    if not pasta.is_dir():
+def _perfil_visual_genero(fatos):
+    texto = f"{(fatos or {}).get('categoria', '')} {(fatos or {}).get('tags', '')} {(fatos or {}).get('titulo', '')}".lower()
+    if any(k in texto for k in ("cyberpunk", "neon", "distopia", "ficção científica", "ficcao cientifica", "sci-fi")):
+        return {"chaves": ("cyberpunk", "neon", "noturno"), "eq": "eq=brightness=-0.05:saturation=1.18:contrast=1.16", "rate": "+8%"}
+    if any(k in texto for k in ("gótico", "gotico", "terror", "horror", "sombria", "grimdark", "poe")):
+        return {"chaves": ("gotico", "vela", "escuro", "sombrio"), "eq": "eq=brightness=-0.09:saturation=0.72:contrast=1.18", "rate": "+3%"}
+    if any(k in texto for k in ("cozy", "aconchegante", "romance", "café", "cafe")):
+        return {"chaves": ("aconchegante", "lampada", "cafe", "lofi"), "eq": "eq=brightness=-0.02:saturation=1.05:contrast=1.04", "rate": "+5%"}
+    return {"chaves": ("epico", "taverna", "biblioteca"), "eq": "eq=brightness=-0.06:saturation=0.95:contrast=1.10", "rate": "+6%"}
+
+
+def _mapear_tematica(fatos=None, subgenero=""):
+    cat = str((fatos or {}).get("categoria", "")).lower()
+    tags = str((fatos or {}).get("tags", "")).lower()
+    titulo = str((fatos or {}).get("titulo", "")).lower()
+    sub = str(subgenero or "").lower()
+    texto = f"{cat} {tags} {titulo} {sub}"
+
+    if any(k in texto for k in ("kindle", "e-reader", "hardware")) and "fantasia" not in tags:
+        return "kindle_clean"
+
+    pesos = {
+        "epico": 0.0,
+        "romantasia": 0.0,
+        "sombrio": 0.0,
+        "gotico": 0.0,
+        "scifi_espaco": 0.0,
+        "cyberpunk": 0.0,
+        "rpg_mesa": 0.0,
+        "lofi_satira": 0.0,
+        "kindle_clean": 0.0,
+    }
+
+    regras = [
+        ("cyberpunk", 5.0, ("cyberpunk", "neon", "hack")),
+        ("rpg_mesa", 4.5, ("rpg", "d&d", "tormenta20", "pathfinder", "jrpg", "suplemento", "campanha")),
+        ("gotico", 4.0, ("gótico", "gotico", "horror cósmico", "weird fiction", "ocultismo", "vampiros", "poe", "lovecraft", "slasher")),
+        ("gotico", 2.2, ("terror", "folk horror", "bruxas", "paranormal", "sobrenatural", "folclore")),
+        ("romantasia", 4.2, ("romantasia", "feéricos", "dorama", "sáfico", "conto de fadas")),
+        ("romantasia", 2.5, ("romance", "novela", "cozy")),
+        ("sombrio", 3.8, ("grimdark", "dark fantasy", "fantasia sombria", "dark academia", "pós-apocalíptico")),
+        ("sombrio", 2.2, ("suspense", "thriller", "mistério", "intriga", "distopia", "guerra")),
+        ("scifi_espaco", 4.0, ("space opera", "hard sci-fi", "duna", "asimov", "butler", "robôs", "multiverso", "viagem no tempo")),
+        ("scifi_espaco", 2.2, ("ficção científica", "sci-fi", "scifi", "espaço")),
+        ("lofi_satira", 4.0, ("sátira", "humor", "comédia", "discworld", "ensaio", "crônica", "poesia")),
+        ("lofi_satira", 1.6, ("contos", "antologia", "fábula", "literatura nacional")),
+        ("epico", 3.6, ("alta fantasia", "épica", "epico", "cosmere", "tolkien", "witcher", "terramar", "dragões", "mitologia")),
+        ("epico", 2.0, ("fantasia", "aventura", "heist", "política", "impérios")),
+    ]
+
+    for tema, peso, chaves in regras:
+        hits = sum(1 for k in chaves if k in texto)
+        if hits:
+            pesos[tema] += peso * min(hits, 2)
+
+    if max(pesos.values()) <= 0.0:
+        return random.choice(["epico", "sombrio", "romantasia", "lofi_satira"])
+
+    return max(pesos.keys(), key=lambda t: pesos[t] + random.uniform(0.0, 0.35))
+
+
+def _sortear_fundos_humanizados(subgenero="epico", qtd=3, fatos=None):
+    base = Path("assets/fundos")
+    if not base.exists():
         return []
-    todos = [str(p) for p in pasta.glob("*.mp4")]
-    if not todos:
-        return []
 
-    chave = (subgenero or "").lower().strip()
-    preferidos = [v for v in todos if chave and chave in os.path.basename(v).lower()]
-    restantes = [v for v in todos if v not in preferidos]
+    tema = _mapear_tematica(fatos=fatos, subgenero=subgenero)
+    todos_temas = [
+        "epico", "romantasia", "sombrio", "gotico",
+        "scifi_espaco", "rpg_mesa", "lofi_satira", "cyberpunk", "kindle_clean",
+    ]
+    ordem_temas = [tema] + [t for t in todos_temas if t != tema]
 
-    random.shuffle(preferidos)
-    random.shuffle(restantes)
-    pool = preferidos + restantes
+    candidatos = []
+    manifest_path = base / "manifest.json"
+    if manifest_path.exists():
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            for t in ordem_temas:
+                itens = list(manifest.get(t) or [])
+                random.shuffle(itens)
+                for item in itens:
+                    nome = item.get("arquivo") if isinstance(item, dict) else str(item)
+                    arq = base / nome
+                    if arq.exists() and arq.stat().st_size > 1024 and str(arq) not in candidatos:
+                        candidatos.append(str(arq))
+                if len(candidatos) >= qtd:
+                    break
+        except Exception:
+            pass
 
-    escolhidos = []
-    while len(escolhidos) < qtd:
-        for item in pool:
-            if len(escolhidos) < qtd:
-                escolhidos.append(item)
-    return escolhidos
+    if len(candidatos) < qtd:
+        todos = [str(a) for a in base.glob("*.mp4") if a.stat().st_size > 1024 and str(a) not in candidatos]
+        random.shuffle(todos)
+        candidatos.extend(todos)
+
+    return candidatos[:qtd]
 
 
 def _quebrar_linhas_titulo(titulo, max_chars=26, max_linhas=2):
@@ -96,7 +171,7 @@ def _criar_assets_frente(capa_path, graf_path, ato1_png, ato2_png, ato3_png, fat
 
     titulo = (fatos or {}).get("titulo", "").strip()
     edicao = (fatos or {}).get("edicao", "").strip()
-    linhas_titulo = _quebrar_linhas_titulo(titulo, max_chars=26, max_linhas=2)
+    linhas_titulo = _quebrar_linhas_titulo(titulo, max_chars=28, max_linhas=3)
 
     # --- ATO 1: Selo de oferta + TÍTULO DO LIVRO em destaque + Pílula de Edição ---
     im1 = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -174,29 +249,47 @@ def _criar_assets_frente(capa_path, graf_path, ato1_png, ato2_png, ato3_png, fat
     capa_p = capa.resize((mw, mh), Image.Resampling.LANCZOS)
     im3.paste(capa_p, (card_x + 40, top_conteudo), capa_p)
 
-    if fatos:
-        tx = card_x + mw + 68
-        atual = fatos.get("preco_atual", 0)
-        media = fatos.get("media_30d", 0)
-        pct = round(fatos.get("desconto_pct", 0))
-        if pct >= 5:
-            d3.rounded_rectangle((tx, top_conteudo + 4, tx + 320, top_conteudo + 46), radius=21, fill=(185, 42, 52, 240))
-            d3.text((tx + 160, top_conteudo + 25), f"-{pct}% HOJE", font=f_tag, fill=(255, 248, 235, 255), anchor="mm")
+    tem_preco = bool(fatos and fatos.get("preco_atual", 0) > 0)
+    tem_graf = bool(graf_path and os.path.exists(graf_path))
 
-        d3.text((tx, top_conteudo + 68), f"R$ {atual:.2f}".replace(".", ","), font=f_preco, fill=(235, 195, 105, 255))
-        d3.text((tx, top_conteudo + 134), f"Media recente: R$ {media:.2f}".replace(".", ","),
-                font=f_serif, fill=(215, 218, 225, 255))
-        d3.text((tx, top_conteudo + 178), "Preco sujeito a alteracao",
-                font=ImageFont.truetype(_fonte_literaria(False), 23), fill=(160, 165, 175, 255))
+    if not tem_preco and not tem_graf:
+        # Modo editorial: capa grande centralizada + convite limpo para comentar (sem caixa vazia)
+        im3 = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d3 = ImageDraw.Draw(im3)
+        d3.rounded_rectangle(
+            (mx, my, mx + mw_box, my + mh_box),
+            radius=30, fill=(14, 16, 22, 220), outline=(235, 195, 105, 130), width=2
+        )
+        im3.paste(capa_m, ((W - alvo_w) // 2, 290), capa_m)
+        y_leg3 = 290 + alvo_h + 30
+        for linha in linhas_titulo:
+            d3.text((W // 2, y_leg3), linha, font=f_titulo_m, fill=(248, 244, 235, 255), anchor="mm")
+            y_leg3 += 38
+        d3.text((W // 2, y_leg3 + 6), "E VOCÊ, JÁ LEU ESSE?", font=f_tag, fill=(235, 195, 105, 255), anchor="mm")
+    else:
+        if tem_preco:
+            tx = card_x + mw + 68
+            atual = fatos.get("preco_atual", 0)
+            media = fatos.get("media_30d", 0)
+            pct = round(fatos.get("desconto_pct", 0))
+            if pct >= 5:
+                d3.rounded_rectangle((tx, top_conteudo + 4, tx + 320, top_conteudo + 46), radius=21, fill=(185, 42, 52, 240))
+                d3.text((tx + 160, top_conteudo + 25), f"-{pct}% HOJE", font=f_tag, fill=(255, 248, 235, 255), anchor="mm")
 
-    if graf_path and os.path.exists(graf_path):
-        graf = Image.open(graf_path).convert("RGBA")
-        gw = 830
-        gh = min(520, int(graf.height * (gw / graf.width)))
-        graf = graf.resize((gw, gh), Image.Resampling.LANCZOS)
-        gx = (W - gw) // 2
-        gy = top_conteudo + 275
-        im3.paste(graf, (gx, gy), graf)
+            d3.text((tx, top_conteudo + 68), f"R$ {atual:.2f}".replace(".", ","), font=f_preco, fill=(235, 195, 105, 255))
+            d3.text((tx, top_conteudo + 134), f"Media recente: R$ {media:.2f}".replace(".", ","),
+                    font=f_serif, fill=(215, 218, 225, 255))
+            d3.text((tx, top_conteudo + 178), "Preco sujeito a alteracao",
+                    font=ImageFont.truetype(_fonte_literaria(False), 23), fill=(160, 165, 175, 255))
+
+        if tem_graf:
+            graf = Image.open(graf_path).convert("RGBA")
+            gw = 830
+            gh = min(520, int(graf.height * (gw / graf.width)))
+            graf = graf.resize((gw, gh), Image.Resampling.LANCZOS)
+            gx = (W - gw) // 2
+            gy = top_conteudo + 275
+            im3.paste(graf, (gx, gy), graf)
 
     im3.save(ato3_png)
 
@@ -220,7 +313,6 @@ def _formatar_texto_cinematico(bloco_palavras):
 def _gerar_ass_cinematico(blocos_tempo_texto, ass_path, modo_mudo=False):
     fonte = _nome_fonte_ass()
     tam = 62 if modo_mudo else 60
-    # MarginV=390 mantém as legendas na Zona Segura logo abaixo do card (sem sobrepor gráfico nem UI do TikTok)
     margin_v = 390
 
     header = f"""[Script Info]
@@ -269,14 +361,21 @@ async def _sintetizar_blocos_frases(frases, audio_path):
                 comm = edge_tts.Communicate(f_limpa, VOZ_TTS, rate=VELOCIDADE_TTS)
 
             w_timings = []
-            with open(p_mp3, "wb") as f:
-                async for chunk in comm.stream():
-                    if chunk["type"] == "audio":
-                        f.write(chunk["data"])
-                    elif chunk["type"] == "WordBoundary":
-                        ini = chunk["offset"] / 10_000_000
-                        dur = chunk["duration"] / 10_000_000
-                        w_timings.append((ini, ini + max(dur, 0.12), chunk["text"]))
+            for _tent in range(3):
+                try:
+                    w_timings = []
+                    with open(p_mp3, "wb") as f:
+                        async for chunk in comm.stream():
+                            if chunk["type"] == "audio":
+                                f.write(chunk["data"])
+                            elif chunk["type"] == "WordBoundary":
+                                ini = chunk["offset"] / 10_000_000
+                                dur = chunk["duration"] / 10_000_000
+                                w_timings.append((ini, ini + max(dur, 0.12), chunk["text"]))
+                    if os.path.exists(p_mp3) and os.path.getsize(p_mp3) > 0:
+                        break
+                except Exception:
+                    await asyncio.sleep(1.5 * (_tent + 1))
 
             if not os.path.exists(p_mp3) or os.path.getsize(p_mp3) == 0:
                 continue
@@ -284,16 +383,40 @@ async def _sintetizar_blocos_frases(frases, audio_path):
             dur_f = _duracao_audio(p_mp3)
             partes_mp3.append(p_mp3)
 
+            def _agrupar_3_4(itens):
+                grupos, i, n = [], 0, len(itens)
+                while i < n:
+                    rest = n - i
+                    tam = 4 if rest == 4 else (3 if rest >= 3 else rest)
+                    grupos.append(itens[i:i + tam])
+                    i += tam
+                return grupos
+
             if w_timings:
-                for i in range(0, len(w_timings), 3):
-                    sub = w_timings[i:i + 3]
-                    blocos.append((cursor + sub[0][0], cursor + sub[-1][1], [x[2] for x in sub]))
+                grupos = _agrupar_3_4(w_timings)
+                for g_idx, sub in enumerate(grupos):
+                    ini_b = cursor + sub[0][0]
+                    fim_b = cursor + sub[-1][1] + 0.06
+                    if g_idx + 1 < len(grupos):
+                        prox_ini = cursor + grupos[g_idx + 1][0][0]
+                        fim_b = min(fim_b, max(ini_b + 0.22, prox_ini - 0.04))
+                    else:
+                        fim_b = min(fim_b, cursor + dur_f)
+                    if blocos and ini_b < blocos[-1][1]:
+                        ini_b = blocos[-1][1] + 0.03
+                    if fim_b > ini_b + 0.15:
+                        blocos.append((ini_b, fim_b, [x[2] for x in sub]))
             else:
                 palavras = f_limpa.split()
                 passo = dur_f / max(1, len(palavras))
-                for i in range(0, len(palavras), 3):
-                    sub = palavras[i:i + 3]
-                    blocos.append((cursor + i * passo, cursor + (i + len(sub)) * passo, sub))
+                for sub in _agrupar_3_4(list(enumerate(palavras))):
+                    i0, i1_idx = sub[0][0], sub[-1][0] + 1
+                    ini_b = cursor + i0 * passo
+                    fim_b = min(cursor + dur_f, cursor + i1_idx * passo)
+                    if blocos and ini_b < blocos[-1][1]:
+                        ini_b = blocos[-1][1] + 0.03
+                    if fim_b > ini_b + 0.15:
+                        blocos.append((ini_b, fim_b, [x[1] for x in sub]))
 
             cursor += dur_f
 
@@ -356,10 +479,15 @@ async def montar_video(roteiro, capa_path, graf_path, saida_mp4, fatos=None, for
             blocos_texto = await _sintetizar_blocos_frases(frases, audio_tts)
             if not blocos_texto:
                 return False
-            dur_total = _duracao_audio(audio_tts) + 0.5
+            dur_total = max(1.0, _duracao_audio(audio_tts) - 0.35)
             _gerar_ass_cinematico(blocos_texto, ass_file, modo_mudo=False)
 
-        fundos = _sortear_fundos_humanizados(subgenero, qtd=3)
+        perfil = _perfil_visual_genero(fatos)
+        fundos = _sortear_fundos_humanizados(
+            perfil["chaves"][0] if perfil["chaves"] else subgenero,
+            qtd=3,
+            fatos=fatos,
+        )
         if not fundos:
             bg_capa = os.path.join(tmp, "bg_capa.jpg")
             im_c = Image.open(capa_path).convert("RGB").resize((W, H), Image.Resampling.LANCZOS)
@@ -371,13 +499,13 @@ async def montar_video(roteiro, capa_path, graf_path, saida_mp4, fatos=None, for
         ato3_png = os.path.join(tmp, "ato3.png")
         _criar_assets_frente(capa_path, graf_path, ato1_png, ato2_png, ato3_png, fatos=fatos)
 
-        # 3 clipes distintos no fundo com transição xfade suave (0.5s) e brilho adaptativo por clipe
         n_cenas = len(fundos)
         xfade_dur = 0.5
         dur_cada = (dur_total + xfade_dur * (n_cenas - 1)) / n_cenas
 
         inputs = []
         filtros = []
+        perfil_eq = perfil["eq"]
         for idx, vid in enumerate(fundos):
             is_img = vid.lower().endswith((".jpg", ".jpeg", ".png"))
             if is_img:
@@ -385,11 +513,9 @@ async def montar_video(roteiro, capa_path, graf_path, saida_mp4, fatos=None, for
             else:
                 inputs.extend(["-stream_loop", "-1", "-t", f"{dur_cada:.3f}", "-i", vid])
 
-            nome_v = os.path.basename(vid).lower()
-            brilho = -0.02 if ("escuro" in nome_v or "lampada" in nome_v or "vela" in nome_v) else -0.18
             filtros.append(
                 f"[{idx}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},"
-                f"gblur=sigma=3.8,eq=brightness={brilho:.2f}:saturation=0.85:contrast=1.08,setsar=1,format=yuv420p[bg{idx}]"
+                f"gblur=sigma=3.8,{perfil_eq},setsar=1,format=yuv420p[bg{idx}]"
             )
 
         atual_bg = "[bg0]"
@@ -402,7 +528,6 @@ async def montar_video(roteiro, capa_path, graf_path, saida_mp4, fatos=None, for
             atual_bg = prox_bg
             offset += (dur_cada - xfade_dur)
 
-        # Adiciona os 3 atos visuais da frente (Ato 1: Título/Tags -> Ato 2: Capa 3D + Título -> Ato 3: Preço + Gráfico)
         idx_o1 = n_cenas
         idx_o2 = n_cenas + 1
         idx_o3 = n_cenas + 2
@@ -417,14 +542,13 @@ async def montar_video(roteiro, capa_path, graf_path, saida_mp4, fatos=None, for
         ass_escaped = ass_file.replace("\\", "/").replace(":", "\\:")
 
         filtros.append(
-            f"{atual_bg}noise=alls=4:allf=t+u,vignette=PI/4.0[base];"
+            f"{atual_bg}noise=alls=4:allf=t+u,vignette=PI/6.0[base];"
             f"[base][{idx_o1}:v]overlay=0:0:enable='lt(t,{t1:.2f})'[v1];"
             f"[v1][{idx_o2}:v]overlay=0:0:enable='between(t,{t1:.2f},{t2:.2f})'[v2];"
             f"[v2][{idx_o3}:v]overlay=0:0:enable='gte(t,{t2:.2f})'[v3];"
             f"[v3]subtitles=filename='{ass_escaped}'[vout]"
         )
 
-        # Mixagem de áudio
         idx_a1 = n_cenas + 3
         trilha = _escolher_trilha(subgenero)
         if not trilha:

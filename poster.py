@@ -25,6 +25,18 @@ from src import fila
 from src.telegram import enviar_alerta
 from src.util import trava
 
+_TIKTOK_PROIB_RE = re.compile(r"r\$|radar_oferta|promo[cç][aã]o|desconto|afiliado|amzn\.to", re.I)
+
+
+def _tiktok_permitido(tipo_item: str, textos) -> bool:
+    tipo_norm = str(tipo_item or "").strip().lower()
+    texto_junto = " ".join(str(t or "") for t in (textos or []))
+    if tipo_norm != "editorial" or _TIKTOK_PROIB_RE.search(texto_junto):
+        print(f"[poster] Bloqueado no TikTok (apenas editorial): tipo={tipo_item!r}")
+        return False
+    return True
+
+
 PERFIS = Path(os.getenv("BARDO_PERFIS", r"C:\bardo_perfis"))
 JANELA_INI = int(os.getenv("JANELA_INI", "8"))
 JANELA_FIM = int(os.getenv("JANELA_FIM", "22"))
@@ -233,6 +245,8 @@ async def postar_x(ctx, textos, video, marca, dry=False):
     await botao.click()
     marca["clicou"] = True
     await _esperar_pos_post_x(page, modal, caixa1)
+
+
 # ----------------------------------------------------------------------
 # TikTok
 # ----------------------------------------------------------------------
@@ -246,7 +260,10 @@ async def _ligar_switch_por_texto(page, padrao):
         sw = rotulo.locator("xpath=ancestor::div[.//input[@type='checkbox'] or .//*[@role='switch']][1]") \
                    .locator("input[type='checkbox'], [role='switch']").first
         if not await sw.is_checked():
-            await sw.click(force=True)
+            try:
+                await sw.click(force=True)
+            except Exception:
+                await sw.evaluate("el => el.click()")
         await pausa(0.8, 1.6)
     except Exception as e:
         print(f"   ⚠️ Não consegui marcar '{padrao}': {e}")
@@ -352,7 +369,8 @@ async def executar(plat, item):
             if plat == "x":
                 await postar_x(ctx, item["textos"], item.get("video"), marca)
             else:
-                await postar_tiktok(ctx, item["textos"][0], item["video"], marca)
+                if _tiktok_permitido(item.get("tipo"), item.get("textos")):
+                    await postar_tiktok(ctx, item["textos"][0], item["video"], marca)
             fila.atualizar(item["id"], status="ok", postado_em=datetime.now().isoformat(timespec="seconds"),
                            postado_ts=time.time())
             print(f"✅ Postado no {plat}: {item['textos'][0][:60]}")
