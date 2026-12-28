@@ -8,7 +8,7 @@ import time
 
 from google import genai
 from google.genai import types
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
 
@@ -135,6 +135,7 @@ class Roteiro(BaseModel):
     subgenero_audio: str
     legenda_tiktok: str
     comentario_fixado: str
+    consultas_visuais: list[str] = Field(default_factory=list)
 
 
 class TextoCurto(BaseModel):
@@ -361,81 +362,147 @@ def gerar_engajamento(formato, dados, tags, recentes_x):
 
 
 P_ROTEIRO_EDITORIAL = """
-LIVRO (FATOS): {fatos}
-OPINIAO_DONO: {opiniao}
-FORMATO EDITORIAL: {formato}
+CONTEXTO DISPONÍVEL (use apenas quando ajudar): {fatos}
+OPINIÃO/REFERÊNCIA DO CRIADOR: {opiniao}
+FORMATO: {formato}
+VÍDEOS RECENTES (não repetir ideia, gancho ou estrutura): {recentes}
 
-Crie o roteiro de um vídeo curto de TikTok (15 a 24 segundos) 100% EDITORIAL e de ENGAJAMENTO para este livro.
-REGRAS ANTI-QUEDA DE RETENÇÃO (OBRIGATÓRIAS):
-- PROIBIDO fazer resumo de sinopse ou contar enredo/plot. Foque em curiosidade, estética, sensação, bastidores ou escolha.
-- PROIBIDO falar de preço, desconto, promoção, média de preço, "link na bio", "compra", "oferta", "#ad" ou "link de afiliado".
-- NÃO invente fatos, citações literais ou prêmios que não estejam nos FATOS. Se faltar dado, use clima, estética do gênero e pergunta aberta.
+Você é roteirista de um perfil brasileiro de BookTok sobre fantasia, ficção científica,
+terror, RPG e cultura de leitura. Crie um vídeo que as pessoas assistiriam mesmo sem
+pretender comprar livro algum.
 
-Formatos editoriais:
-- vibe_microtrailer: estética e atmosfera do universo (sem resumo), 3-4 frases curtas sensoriais.
-- gancho_dialogo: abertura em tensão/pergunta de leitor (sem inventar fala literal do livro) + reação/debate.
-- curiosidade_bastidores: foco em contexto de publicação, edição ou inspiração do gênero (apenas se coerente com FATOS).
-- duelo_escolha: contrapõe duas leituras/humores opostos para forçar escolha nos comentários.
-- lista_sensacao: enquadra o livro em uma situação/humor de leitura ("para noites de...", "quando você quer...").
+OBJETIVO:
+Entreter, provocar identificação, ensinar algo curto ou iniciar uma conversa real.
+O vídeo NÃO é publicidade, vitrine, resenha promocional ou chamada de compra.
+Não precisa elogiar o livro nem convencer ninguém a ler.
 
-Campos obrigatórios:
-- "formato": devolva exatamente "{formato}".
-- "gancho": até 8 palavras. Forte, curioso, sem resumo.
-- "falas": lista de 4 a 5 frases curtas (8 a 13 palavras cada), fechando com pergunta aberta para comentários.
-- "subgenero_audio": escolha UMA palavra entre: "epico", "sombrio", "lofi".
-- "legenda_tiktok": até 160 caracteres, 1 pergunta real, no máximo 3 hashtags. SEM link, SEM afiliado, SEM #ad.
-- "comentario_fixado": uma pergunta curta para puxar conversa.
+RETENÇÃO:
+- Abra com uma opinião, dilema, situação reconhecível ou pergunta que gere curiosidade.
+- Desenvolva UMA ideia central; não faça uma lista desconexa.
+- Inclua contraste, surpresa, exemplo ou pequena virada no meio.
+- Termine com uma pergunta específica que seja fácil e interessante responder.
+- Escreva como alguém falando com a comunidade, não como texto de blog.
+- Evite "quem aí gosta de livros?" e "vocês concordam?" sem contexto.
+- Não comece com "Você já imaginou", "Prepare-se", "Neste vídeo" ou apresentação do perfil.
+- Pode ter humor, ironia e opinião forte, mas sem agressividade gratuita.
+
+FORMATOS:
+- debate_leitor: opinião discutível e defensável sobre hábitos, gêneros ou convenções da leitura.
+- duelo_de_leitura: duas experiências de leitura em conflito; faça o público escolher um lado.
+- habito_de_leitor: situação específica e identificável de quem lê fantasia/ficção.
+- trope_em_julgamento: julgue um trope/convenção do gênero; não diga que o livro contém esse trope sem evidência.
+- guia_de_genero: explique uma diferença ou conceito de gênero em linguagem simples e com exemplo.
+- lista_sensacao: 3 situações em que certo tipo de leitura combina; cada item precisa ter personalidade.
+- vibe_microtrailer: atmosfera sensorial, sem narrar enredo e sem vender o livro.
+- pergunta_comunidade: dilema concreto da comunidade leitora, com argumentos dos dois lados.
+
+USO DOS FATOS:
+- Título, categoria e tags são referências opcionais, não obrigação de aparecer.
+- Sinopse é contexto para evitar erros, NÃO é para ser resumida.
+- Não invente personagens, cenas, frases do autor, prêmios, números, bastidores ou curiosidades.
+- Se os dados forem escassos, faça conteúdo sobre o gênero ou hábitos de leitura.
+- Não transforme o título do livro em chamada para compra.
+- Não diga que o criador leu ou gostou, a menos que isso esteja na opinião fornecida.
+
+PROIBIÇÕES ABSOLUTAS:
+preço, desconto, promoção, oferta, afiliado, link, bio, Amazon, compre, comprar,
+estoque, cupom, "na loja", "garanta", "aproveite", #ad ou qualquer CTA comercial.
+Nada de "confira no perfil". A única chamada permitida é conversa nos comentários.
+
+ENTREGUE:
+- "formato": exatamente "{formato}".
+- "gancho": 3 a 8 palavras, impacto imediato, sem clickbait enganoso.
+- "falas": 4 a 6 frases; 5 a 12 palavras por frase; 28 a 65 palavras no total.
+  A primeira frase continua o gancho. A última termina em uma pergunta específica.
+- "subgenero_audio": uma palavra entre "epico", "sombrio", "lofi".
+- "legenda_tiktok": até 180 caracteres, uma pergunta real e até 3 hashtags relevantes.
+  Sem link, afiliado, #ad ou linguagem comercial.
+- "comentario_fixado": pergunta complementar à pergunta final, sem repetir a mesma frase.
+
+- "consultas_visuais": lista de 4 a 6 buscas de imagem em inglês, 3 a 7 palavras cada. Cada busca deve representar visualmente uma fala/cena usando apenas atmosfera, objetos, lugares ou elementos confirmados pelos FATOS. Não invente personagens, cenas ou locais. Evite texto em imagem, capas falsas, logos e imagens genéricas.
+""".strip()
+
+
+
+
+FORMATOS_EDITORIAIS = [
+    "debate_leitor", "duelo_de_leitura", "habito_de_leitor", "trope_em_julgamento",
+    "guia_de_genero", "lista_sensacao", "vibe_microtrailer", "pergunta_comunidade",
+]
+
+SYSTEM_EDITORIAL = """
+Você é um roteirista de BookTok brasileiro, espirituoso, inteligente e direto.
+Escreva como pessoa da comunidade leitora, não como vendedor nem como assessoria.
+Priorize naturalidade oral, especificidade, ritmo e uma ideia que gere conversa.
+Nunca invente fatos sobre livros, autores, personagens ou bastidores.
+Não use linguagem de propaganda, clichês motivacionais ou frases de engajamento vazias.
 """.strip()
 
 
 def _escolher_formato_editorial(categoria="", tags=""):
     texto = f"{categoria} {tags}".lower()
+    pool = list(FORMATOS_EDITORIAIS)
     if any(k in texto for k in ("cyberpunk", "ficção científica", "ficcao cientifica", "sci-fi", "distopia")):
-        pool = ["vibe_microtrailer", "gancho_dialogo", "duelo_escolha", "curiosidade_bastidores"]
+        pool += ["guia_de_genero", "debate_leitor", "duelo_de_leitura"]
     elif any(k in texto for k in ("terror", "gótico", "gotico", "horror", "sombria", "grimdark")):
-        pool = ["vibe_microtrailer", "curiosidade_bastidores", "gancho_dialogo", "lista_sensacao"]
+        pool += ["trope_em_julgamento", "vibe_microtrailer", "pergunta_comunidade"]
     else:
-        pool = ["vibe_microtrailer", "lista_sensacao", "duelo_escolha", "gancho_dialogo", "curiosidade_bastidores"]
+        pool += ["habito_de_leitor", "lista_sensacao", "debate_leitor"]
     return random.choice(pool)
 
 
-def gerar_roteiro_editorial(titulo, categoria="", tags="", sinopse="", edicao="", opiniao="", formato=None):
-    formato_escolhido = formato or _escolher_formato_editorial(categoria, tags)
+def gerar_roteiro_editorial(
+    titulo, categoria="", tags="", sinopse="", edicao="", opiniao="",
+    formato=None, recentes=None
+):
+    formato_escolhido = formato if formato in FORMATOS_EDITORIAIS else _escolher_formato_editorial(categoria, tags)
     fatos_ed = {
-        "titulo": titulo,
-        "categoria": categoria,
-        "tags": tags,
-        "edicao": edicao,
-        "tem_sinopse_base": bool((sinopse or "").strip()),
+        "titulo": titulo or "", "categoria": categoria or "", "tags": tags or "",
+        "sinopse": (sinopse or "")[:1200], "edicao": edicao or "",
     }
+    recentes = recentes or []
 
-    def gerar(fb):
+    def gerar(feedback):
         prompt = P_ROTEIRO_EDITORIAL.format(
-            fatos=_fj(fatos_ed),
-            opiniao=opiniao or "(vazio)",
-            formato=formato_escolhido,
+            fatos=_fj(fatos_ed), opiniao=opiniao or "(nenhuma)",
+            formato=formato_escolhido, recentes=_rec(recentes),
         )
-        res = chamar(prompt + fb, Roteiro)
+        res = gerar_json(prompt + feedback, Roteiro, SYSTEM_EDITORIAL, temperatura=0.85, prazo_s=120)
         if res:
             res.formato = formato_escolhido
         return res
 
-    def textos(o):
-        return [o.gancho, o.legenda_tiktok, o.comentario_fixado] + list(o.falas)
+    def textos(out):
+        return [out.gancho, out.legenda_tiktok, out.comentario_fixado] + list(out.falas)
 
-    def extra(o):
+    def extra(out):
         erros = []
-        proib_promo = re.compile(r"r\$|pre[cç]o|desconto|promo[cç][aã]o|oferta|afiliado|#ad\b|\bbio\b|\blink\b", re.I)
-        if any(proib_promo.search(t) for t in textos(o)):
-            erros.append("NÃO cite preço, desconto, link, bio, afiliado ou #ad")
-        if any(re.search(r"\b(sinopse|resumo da hist[oó]ria|cap[ií]tulo 1)\b", t, re.I) for t in textos(o)):
-            erros.append("evite resumo de sinopse")
-        if len(o.gancho.split()) > 9:
-            erros.append("gancho muito longo (máx 8 palavras)")
-        if not 4 <= len(o.falas) <= 6:
-            erros.append("use de 4 a 5 falas")
-        if len(o.legenda_tiktok) > 180:
-            erros.append("legenda muito longa")
+        proibidas = re.compile(
+            r"r\$|pre[cç]o|desconto|promo[cç][aã]o|oferta|afiliad|#ad\b|"
+            r"\blink\b|\bbio\b|\bamazon\b|\bcompr(ar|e|a|as)\b|\bcupom\b|"
+            r"\bestoque\b|\bgaranta\b|\baproveite\b", re.I
+        )
+        if any(proibidas.search(t) for t in textos(out)):
+            erros.append("remova qualquer linguagem comercial ou referência a compra")
+        if not 3 <= len(out.gancho.split()) <= 8:
+            erros.append("gancho precisa ter de 3 a 8 palavras")
+        if not 4 <= len(out.falas) <= 6:
+            erros.append("use de 4 a 6 falas")
+        total = sum(len(f.split()) for f in out.falas)
+        if not 28 <= total <= 65:
+            erros.append(f"roteiro precisa ter 28 a 65 palavras; veio com {total}")
+        if any(not 5 <= len(f.split()) <= 12 for f in out.falas):
+            erros.append("cada fala precisa ter de 5 a 12 palavras")
+        if not out.falas or not re.search(r"\?\s*$", out.falas[-1]):
+            erros.append("a última fala deve terminar com uma pergunta específica")
+        if len(out.legenda_tiktok) > 180:
+            erros.append("legenda acima de 180 caracteres")
+        if "?" not in out.legenda_tiktok:
+            erros.append("legenda precisa conter uma pergunta real")
+        if len(re.findall(r"#\w+", out.legenda_tiktok)) > 3:
+            erros.append("use no máximo 3 hashtags")
+        if any(EMOJI.search(f) for f in out.falas):
+            erros.append("não use emojis nas falas narradas")
         return erros
 
     return _tentar(gerar, textos, [], 3, 400, extra, permitir_hashtag=True)

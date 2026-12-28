@@ -13,8 +13,9 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-import edge_tts
 from PIL import Image, ImageDraw, ImageFont
+from src.legendas import transcrever_blocos
+from src.visuais import buscar_fundos_por_cena
 
 FFMPEG = os.getenv("FFMPEG", "ffmpeg")
 FFPROBE = os.getenv("FFPROBE", "ffprobe")
@@ -265,7 +266,7 @@ def _criar_assets_frente(capa_path, graf_path, ato1_png, ato2_png, ato3_png, fat
         for linha in linhas_titulo:
             d3.text((W // 2, y_leg3), linha, font=f_titulo_m, fill=(248, 244, 235, 255), anchor="mm")
             y_leg3 += 38
-        d3.text((W // 2, y_leg3 + 6), "E VOCÊ, JÁ LEU ESSE?", font=f_tag, fill=(235, 195, 105, 255), anchor="mm")
+        d3.text((W // 2, y_leg3 + 6), "E VOCÊ, DE QUE LADO FICA?", font=f_tag, fill=(235, 195, 105, 255), anchor="mm")
     else:
         if tem_preco:
             tx = card_x + mw + 68
@@ -344,94 +345,48 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 
 async def _sintetizar_blocos_frases(frases, audio_path):
-    """Sintetiza frase por frase garantindo que duas frases NUNCA se misturem na mesma legenda."""
-    partes_mp3 = []
-    blocos = []
+    """Uma chamada Gemini por vídeo; legendas sincronizadas por estimativa de sílabas."""
+    from src.tts import sintetizar_audio
+
+    frases = [str(f).strip() for f in frases if str(f).strip()]
+    if not frases:
+        return []
+
+    await asyncio.to_thread(sintetizar_audio, "\n".join(frases), audio_path)
+    dur_total = _duracao_audio(audio_path)
+
+    def peso_palavra(palavra):
+        limpa = re.sub(r"[^A-Za-zÀ-ÿ]", "", palavra.lower())
+        return max(1, len(re.findall(r"[aeiouáéíóúâêôãõàü]+", limpa)))
+
+    pesos_frases = []
+    for frase in frases:
+        peso = sum(peso_palavra(p) for p in frase.split())
+        peso += 1.2 * frase.count(",") + 2.0 * (frase.count(".") + frase.count("?") + frase.count("!"))
+        pesos_frases.append(max(1.0, peso))
+
+    total_peso = sum(pesos_frases)
     cursor = 0.0
-
-    with tempfile.TemporaryDirectory() as tmp_tts:
-        for idx, frase in enumerate(frases):
-            f_limpa = frase.strip()
-            if not f_limpa:
-                continue
-            p_mp3 = os.path.join(tmp_tts, f"p_{idx}.mp3")
-            try:
-                comm = edge_tts.Communicate(f_limpa, VOZ_TTS, rate=VELOCIDADE_TTS, boundary="WordBoundary")
-            except TypeError:
-                comm = edge_tts.Communicate(f_limpa, VOZ_TTS, rate=VELOCIDADE_TTS)
-
-            w_timings = []
-            for _tent in range(3):
-                try:
-                    w_timings = []
-                    with open(p_mp3, "wb") as f:
-                        async for chunk in comm.stream():
-                            if chunk["type"] == "audio":
-                                f.write(chunk["data"])
-                            elif chunk["type"] == "WordBoundary":
-                                ini = chunk["offset"] / 10_000_000
-                                dur = chunk["duration"] / 10_000_000
-                                w_timings.append((ini, ini + max(dur, 0.12), chunk["text"]))
-                    if os.path.exists(p_mp3) and os.path.getsize(p_mp3) > 0:
-                        break
-                except Exception:
-                    await asyncio.sleep(1.5 * (_tent + 1))
-
-            if not os.path.exists(p_mp3) or os.path.getsize(p_mp3) == 0:
-                continue
-
-            dur_f = _duracao_audio(p_mp3)
-            partes_mp3.append(p_mp3)
-
-            def _agrupar_3_4(itens):
-                grupos, i, n = [], 0, len(itens)
-                while i < n:
-                    rest = n - i
-                    tam = 4 if rest == 4 else (3 if rest >= 3 else rest)
-                    grupos.append(itens[i:i + tam])
-                    i += tam
-                return grupos
-
-            if w_timings:
-                grupos = _agrupar_3_4(w_timings)
-                for g_idx, sub in enumerate(grupos):
-                    ini_b = cursor + sub[0][0]
-                    fim_b = cursor + sub[-1][1] + 0.06
-                    if g_idx + 1 < len(grupos):
-                        prox_ini = cursor + grupos[g_idx + 1][0][0]
-                        fim_b = min(fim_b, max(ini_b + 0.22, prox_ini - 0.04))
-                    else:
-                        fim_b = min(fim_b, cursor + dur_f)
-                    if blocos and ini_b < blocos[-1][1]:
-                        ini_b = blocos[-1][1] + 0.03
-                    if fim_b > ini_b + 0.15:
-                        blocos.append((ini_b, fim_b, [x[2] for x in sub]))
-            else:
-                palavras = f_limpa.split()
-                passo = dur_f / max(1, len(palavras))
-                for sub in _agrupar_3_4(list(enumerate(palavras))):
-                    i0, i1_idx = sub[0][0], sub[-1][0] + 1
-                    ini_b = cursor + i0 * passo
-                    fim_b = min(cursor + dur_f, cursor + i1_idx * passo)
-                    if blocos and ini_b < blocos[-1][1]:
-                        ini_b = blocos[-1][1] + 0.03
-                    if fim_b > ini_b + 0.15:
-                        blocos.append((ini_b, fim_b, [x[1] for x in sub]))
-
-            cursor += dur_f
-
-        if not partes_mp3:
-            return []
-
-        lista_txt = os.path.join(tmp_tts, "concat.txt")
-        with open(lista_txt, "w", encoding="utf-8") as f:
-            for p in partes_mp3:
-                f.write(f"file '{p.replace(chr(92), '/')}'\n")
-        subprocess.run([FFMPEG, "-y", "-f", "concat", "-safe", "0", "-i", lista_txt, "-c", "copy", audio_path],
-                       capture_output=True, check=True)
-
+    blocos = []
+    for frase, peso_frase in zip(frases, pesos_frases):
+        dur_frase = dur_total * peso_frase / total_peso
+        palavras = frase.split()
+        grupos, i = [], 0
+        while i < len(palavras):
+            tamanho = 3 if len(palavras) - i >= 3 else len(palavras) - i
+            grupos.append(palavras[i:i + tamanho])
+            i += tamanho
+        pesos_grupos = [sum(peso_palavra(p) for p in grupo) for grupo in grupos]
+        soma_grupos = sum(pesos_grupos) or 1
+        dentro = cursor
+        for grupo, peso_grupo in zip(grupos, pesos_grupos):
+            dur_grupo = dur_frase * peso_grupo / soma_grupos
+            fim = min(dur_total, dentro + dur_grupo)
+            if fim > dentro + 0.12:
+                blocos.append((dentro, fim, grupo))
+            dentro = fim
+        cursor += dur_frase
     return blocos
-
 
 def _duracao_audio(audio_path):
     out = subprocess.check_output([
@@ -463,7 +418,7 @@ async def montar_video(roteiro, capa_path, graf_path, saida_mp4, fatos=None, for
     subgenero = getattr(roteiro, "subgenero_audio", "epico")
 
     with tempfile.TemporaryDirectory() as tmp:
-        audio_tts = os.path.join(tmp, "voz.mp3")
+        audio_tts = os.path.join(tmp, "voz.wav")
         ass_file = os.path.join(tmp, "legendas.ass")
 
         if modo_mudo:
@@ -479,15 +434,38 @@ async def montar_video(roteiro, capa_path, graf_path, saida_mp4, fatos=None, for
             blocos_texto = await _sintetizar_blocos_frases(frases, audio_tts)
             if not blocos_texto:
                 return False
-            dur_total = max(1.0, _duracao_audio(audio_tts) - 0.35)
+
+            # O Whisper ouve o arquivo final e marca cada palavra no tempo real.
+            if os.getenv("WHISPER_LEGENDAS", "1").strip().lower() in {"1", "true", "sim", "yes"}:
+                try:
+                    blocos_whisper = await asyncio.to_thread(
+                        transcrever_blocos, audio_tts, " ".join(frases), 3
+                    )
+                    if blocos_whisper:
+                        blocos_texto = blocos_whisper
+                    else:
+                        print("[Whisper] Sem alinhamento confiável; mantendo fallback do TTS.", flush=True)
+                except Exception as exc:
+                    print(f"[Whisper] Falha sem interromper o render: {exc}", flush=True)
+
+            dur_total = max(1.0, _duracao_audio(audio_tts) - 0.15)
             _gerar_ass_cinematico(blocos_texto, ass_file, modo_mudo=False)
 
         perfil = _perfil_visual_genero(fatos)
-        fundos = _sortear_fundos_humanizados(
-            perfil["chaves"][0] if perfil["chaves"] else subgenero,
-            qtd=3,
-            fatos=fatos,
-        )
+        # Prioriza imagens específicas de cada cena; se a busca falhar, usa os fundos locais.
+        consultas_visuais = getattr(roteiro, "consultas_visuais", None) or []
+        fundos = []
+        if consultas_visuais:
+            try:
+                fundos = await asyncio.to_thread(buscar_fundos_por_cena, consultas_visuais, fatos)
+            except Exception as exc:
+                print(f"[Visuais] Falha na busca; usando biblioteca local: {exc}", flush=True)
+        if len(fundos) < 2:
+            fundos = _sortear_fundos_humanizados(
+                perfil["chaves"][0] if perfil["chaves"] else subgenero,
+                qtd=3,
+                fatos=fatos,
+            )
         if not fundos:
             bg_capa = os.path.join(tmp, "bg_capa.jpg")
             im_c = Image.open(capa_path).convert("RGB").resize((W, H), Image.Resampling.LANCZOS)
@@ -515,7 +493,7 @@ async def montar_video(roteiro, capa_path, graf_path, saida_mp4, fatos=None, for
 
             filtros.append(
                 f"[{idx}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},"
-                f"gblur=sigma=3.8,{perfil_eq},setsar=1,format=yuv420p[bg{idx}]"
+                f"gblur=sigma=1.6,{perfil_eq},setsar=1,format=yuv420p[bg{idx}]"
             )
 
         atual_bg = "[bg0]"

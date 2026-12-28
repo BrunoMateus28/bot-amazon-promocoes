@@ -2090,3 +2090,52 @@ To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
    b917278f..3772249e  main -> main
 Finalizado em: 28/12/2026 as 11:04:00,08 
  
+========== 
+Iniciando coleta em: 28/12/2026 as 15:00:01,39 
+========== 
+Already up to date.
+Elegíveis: 389 de 439 (50 adiados por falta de estoque)
+🔥 Aprovado: Despertar
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 1 aprovados
+🌐 Site gerado: 413 livros, 279 guia(s).
+[main a8941fe5] Atualizacao automatica: Novos precos, graficos e artigos
+ 4 files changed, 8 insertions(+), 8 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   3fab7d33..a8941fe5  main -> main
+Finalizado em: 28/12/2026 as 15:02:18,30 
+ 
+========== 
+Iniciando coleta em: 28/12/2026 as 17:00:01,77 
+========== 
+Already up to date.
+Elegíveis: 390 de 439 (49 adiados por falta de estoque)
+📊 Rodada: 60 checados | 59 com preço | 1 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 413 livros, 279 guia(s).
+[main fe83a0d1] Atualizacao automatica: Novos precos, graficos e artigos
+ 11 files changed, 7 insertions(+), 7 deletions(-)
+ create mode 100644 assets/capa_editorial_a_senhora_do_lago_the_witcher_a_saga_do_bruxo_geralt_de_rivia_livro_7.jpg
+ create mode 100644 assets/capa_editorial_box_duologia_divinos_rivais.jpg
+ create mode 100644 assets/capa_editorial_box_harry_potter.jpg
+ create mode 100644 assets/capa_editorial_coracao_de_gelo_e_rosas.jpg
+ create mode 100644 assets/capa_editorial_encruzilhada_dos_corvos_the_witcher.jpg
+ create mode 100644 assets/capa_editorial_imperio_dos_malditos_imperio_do_vampiro_2.jpg
+ create mode 100644 assets/capa_editorial_nas_montanhas_da_loucura_vol_2.jpg
+ create mode 100644 assets/capa_editorial_o_cemiterio_de_gigantes.jpg
+ create mode 100644 assets/capa_editorial_slewfoot_a_fabula_das_bruxas.jpg
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   a8941fe5..fe83a0d1  main -> main
+Finalizado em: 28/12/2026 as 17:02:17,37 
+ 
+========== 
+Iniciando coleta em: 28/12/2026 as 19:00:01,58 
+========== 
+Already up to date.
+Elegíveis: 389 de 439 (50 adiados por falta de estoque)
+📊 Rodada: 60 checados | 60 com preço | 0 sem estoque na Amazon | 0 erros | 0 bloqueios | 0 aprovados
+🌐 Site gerado: 409 livros, 279 guia(s).
+[main 4a06d99c] Atualizacao automatica: Novos precos, graficos e artigos
+ 2 files changed, 21 insertions(+), 21 deletions(-)
+To https://github.com/BrunoMateus28/bot-amazon-promocoes.git
+   fe83a0d1..4a06d99c  main -> main
+Finalizado em: 28/12/2026 as 19:02:00,72 
+ 
