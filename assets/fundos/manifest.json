@@ -1,0 +1,30 @@
+{
+  "gotico": [],
+  "cyberpunk": [
+    {
+      "arquivo": "cyberpunk_01.mp4",
+      "origem": "wikimedia_commons",
+      "duracao": 8
+    },
+    {
+      "arquivo": "cyberpunk_02.mp4",
+      "origem": "wikimedia_commons",
+      "duracao": 8
+    },
+    {
+      "arquivo": "cyberpunk_03.mp4",
+      "origem": "wikimedia_commons",
+      "duracao": 8
+    }
+  ],
+  "aconchegante": [],
+  "epico": [
+    {
+      "arquivo": "epico_01.mp4",
+      "origem": "wikimedia_commons",
+      "duracao": 8
+    }
+  ],
+  "sombrio": [],
+  "lofi": []
+}
