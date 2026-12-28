@@ -14009,7 +14009,7 @@
       },
       {
         "data": "2026-12-28",
-        "preco": 33.46
+        "preco": 33.71
       }
     ]
   },
@@ -43145,13 +43145,13 @@
       },
       {
         "data": "2026-12-28",
-        "preco": 48.08
+        "preco": 48.09
       }
     ]
   },
   "despertar": {
     "menor_preco_historico": 45.3,
-    "ultimo_preco_divulgado": 54.1,
+    "ultimo_preco_divulgado": 53.42,
     "valores_30_dias": [
       {
         "data": "2026-11-29",
@@ -43255,7 +43255,7 @@
       },
       {
         "data": "2026-12-28",
-        "preco": 54.1
+        "preco": 53.42
       }
     ]
   },
