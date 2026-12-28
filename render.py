@@ -70,6 +70,8 @@ async def _render():
         fatos_ed = {
             "titulo": fatos_orig.get("titulo", it["titulo"]),
             "edicao": fatos_orig.get("edicao", of.get("edicao", "")),
+            "categoria": fatos_orig.get("categoria") or of.get("categoria", ""),
+            "tags": fatos_orig.get("tags") or of.get("tags", ""),
             "preco_atual": 0,
             "desconto_pct": 0,
         }
@@ -93,8 +95,11 @@ async def _render():
 
         legenda = re.sub(r"\(?link de afiliado\)?|#ad\b", "", roteiro.legenda_tiktok, flags=re.I)
         legenda = re.sub(r"\s{2,}", " ", legenda).strip()
-        enfileirar("tiktok", [legenda], video=saida, tipo="editorial",
-                   prioridade=0.5, expira_h=30)
+        if not enfileirar("tiktok", [legenda], video=saida, tipo="editorial",
+                          prioridade=0.5, expira_h=30):
+            it["video_falhou"] = it.get("video_falhou", 0) + 1
+            salvar_json(APROVADOS_FILE, aprov)
+            continue
         it["video_em"] = datetime.now().isoformat(timespec="seconds")
         if ENVIAR_VIDEO_TELEGRAM:
             await enviar_video_telegram(

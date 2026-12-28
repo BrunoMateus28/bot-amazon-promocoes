@@ -328,8 +328,8 @@ def gerar_roteiro(fatos, opiniao="", formato=None):
         if any(EMOJI.search(f) for f in o.falas):
             erros.append("emoji nas falas")
         total = sum(len(f.split()) for f in o.falas)
-        if not 50 <= total <= 85:
-            erros.append(f"falas com {total} palavras (precisa de 55 a 80)")
+        if not 32 <= total <= 85:
+            erros.append(f"falas com {total} palavras (precisa de 32 a 85)")
         if not 4 <= len(o.falas) <= 6:
             erros.append("use de 4 a 6 falas")
         if len(o.legenda_tiktok) > 185:

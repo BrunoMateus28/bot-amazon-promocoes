@@ -309,7 +309,7 @@ async def postar_tiktok(ctx, legenda, video, marca, dry=False, privado=False):
     await editor.click()
     await page.keyboard.press("Control+A")
     await page.keyboard.press("Delete")
-    await digitar(page, editor, legenda)
+    await digitar(page, editor, legenda.rstrip() + " ")
 
     if MARCAR_IA_TIKTOK or MARCAR_PROMO_TIKTOK:
         mais = page.get_by_text(re.compile(r"Mostrar mais|Show more", re.I)).first
@@ -369,8 +369,10 @@ async def executar(plat, item):
             if plat == "x":
                 await postar_x(ctx, item["textos"], item.get("video"), marca)
             else:
-                if _tiktok_permitido(item.get("tipo"), item.get("textos")):
-                    await postar_tiktok(ctx, item["textos"][0], item["video"], marca)
+                if not _tiktok_permitido(item.get("tipo"), item.get("textos")):
+                    fila.atualizar(item["id"], status="bloqueado")
+                    return
+                await postar_tiktok(ctx, item["textos"][0], item["video"], marca)
             fila.atualizar(item["id"], status="ok", postado_em=datetime.now().isoformat(timespec="seconds"),
                            postado_ts=time.time())
             print(f"✅ Postado no {plat}: {item['textos'][0][:60]}")

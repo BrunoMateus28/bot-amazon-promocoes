@@ -195,8 +195,8 @@ async def _rodada():
     # Artigo SEO: no máximo 1 por dia. Antes do site, para entrar no index e no sitemap.
     if estado.get("artigo_data") != hoje:
         try:
-            gerar_artigo_do_dia(aprov["itens"], ofertas)
-            estado["artigo_data"] = hoje
+            if gerar_artigo_do_dia(aprov["itens"], ofertas):
+                estado["artigo_data"] = hoje
         except Exception as e:
             print(f"⚠️ Falha ao gerar artigo (bot segue normalmente): {e}")
 

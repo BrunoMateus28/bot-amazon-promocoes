@@ -271,7 +271,8 @@ def pagina(*, titulo, descricao, caminho, corpo, ativo="", prefixo="", imagem=""
     url = BASE_URL + caminho
     og_img = (f'<meta property="og:image" content="{esc(imagem)}">\n'
               f'<meta name="twitter:image" content="{esc(imagem)}">') if imagem else ""
-    ld = "".join(f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False).replace("</", "<\\/")}</script>\n'
+    fecha = "<\\/"
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False).replace("</", fecha)}</script>\n'
                  for d in (jsonld or []))
     favicon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E"
     return f"""<!DOCTYPE html>

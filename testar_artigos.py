@@ -68,7 +68,7 @@ def main():
         compile(bot, "bot.py", "exec")  # só checa sintaxe, não executa
         ok("bot.py com sintaxe válida")
         for trecho in ["from src.artigos import gerar_artigo_do_dia", "from src.site import gerar_site",
-                       "aprovados.append", "gerar_artigo_do_dia(aprovados, ofertas)", "gerar_site(ofertas, historico)"]:
+                       "aprov[\"itens\"].append", "gerar_artigo_do_dia(aprov[\"itens\"], ofertas)", "gerar_site(ofertas, historico)"]:
             checar(trecho in bot, f"bot.py contém {trecho!r}", f"bot.py NÃO contém {trecho!r}")
     except Exception as e:
         erro(f"bot.py: {e}")

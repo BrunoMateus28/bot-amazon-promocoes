@@ -574,7 +574,7 @@ async def montar_video(roteiro, capa_path, graf_path, saida_mp4, fatos=None, for
                 f"afade=t=out:st={max(0, dur_total-1.5):.2f}:d=1.5[bg];"
                 f"[{idx_a1}:a]aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=7,asplit=2[sc][voz];"
                 f"[bg][sc]sidechaincompress=threshold=0.03:ratio=6:attack=50:release=400:makeup=1[ducked];"
-                f"[voz][ducked]amix=inputs=2:duration=first:weights=1 1[aout]"
+                f"[voz][ducked]amix=inputs=2:duration=first:weights=1 1:normalize=0,alimiter=limit=0.95:level=false[aout]"
             )
 
         cadeia = ";".join(filtros) + ";" + audio_mix
