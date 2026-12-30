@@ -1193,7 +1193,7 @@
       },
       {
         "data": "2026-12-30",
-        "preco": 318.15
+        "preco": 319.67
       }
     ]
   },
@@ -1309,7 +1309,7 @@
   },
   "mistborn_1": {
     "menor_preco_historico": 52.26,
-    "ultimo_preco_divulgado": 83.92,
+    "ultimo_preco_divulgado": 92.42,
     "valores_30_dias": [
       {
         "data": "2026-12-01",
@@ -1413,7 +1413,7 @@
       },
       {
         "data": "2026-12-30",
-        "preco": 85.93
+        "preco": 92.42
       }
     ]
   },
@@ -3757,7 +3757,7 @@
       },
       {
         "data": "2026-12-30",
-        "preco": 98.63
+        "preco": 100.41
       }
     ]
   },
@@ -3867,7 +3867,7 @@
       },
       {
         "data": "2026-12-30",
-        "preco": 67.25
+        "preco": 66.56
       }
     ]
   },
@@ -41075,7 +41075,7 @@
   },
   "efeito_de_rede_5": {
     "menor_preco_historico": 56.61,
-    "ultimo_preco_divulgado": 56.61,
+    "ultimo_preco_divulgado": 59.75,
     "valores_30_dias": [
       {
         "data": "2026-12-01",
@@ -41179,7 +41179,7 @@
       },
       {
         "data": "2026-12-30",
-        "preco": 59.37
+        "preco": 59.75
       }
     ]
   },
