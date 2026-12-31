@@ -4,10 +4,6 @@
     "ultimo_preco_divulgado": 279.9,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 263.88
-      },
-      {
         "data": "2026-12-03",
         "preco": 209.92
       },
@@ -106,6 +102,10 @@
       {
         "data": "2026-12-30",
         "preco": 276.38
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 276.59
       }
     ]
   },
@@ -113,10 +113,6 @@
     "menor_preco_historico": 53.56,
     "ultimo_preco_divulgado": 77.45,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 68.3
-      },
       {
         "data": "2026-12-03",
         "preco": 68.3
@@ -216,6 +212,10 @@
       {
         "data": "2026-12-30",
         "preco": 77.45
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 77.45
       }
     ]
   },
@@ -223,10 +223,6 @@
     "menor_preco_historico": 32.04,
     "ultimo_preco_divulgado": 49.78,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 46.09
-      },
       {
         "data": "2026-12-03",
         "preco": 46.09
@@ -325,6 +321,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 44.01
+      },
+      {
+        "data": "2026-12-31",
         "preco": 44.01
       }
     ]
@@ -432,10 +432,6 @@
     "ultimo_preco_divulgado": 49.76,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 49.76
-      },
-      {
         "data": "2026-12-02",
         "preco": 48.88
       },
@@ -534,6 +530,10 @@
       {
         "data": "2026-12-30",
         "preco": 49.78
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 49.78
       }
     ]
   },
@@ -541,10 +541,6 @@
     "menor_preco_historico": 113.8,
     "ultimo_preco_divulgado": 139.9,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 127.79
-      },
       {
         "data": "2026-12-02",
         "preco": 129.35
@@ -640,6 +636,10 @@
       {
         "data": "2026-12-30",
         "preco": 141.47
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 141.47
       }
     ]
   },
@@ -647,10 +647,6 @@
     "menor_preco_historico": 103.96,
     "ultimo_preco_divulgado": 114.03,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 126.25
-      },
       {
         "data": "2026-12-02",
         "preco": 126.25
@@ -749,6 +745,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 114.03
+      },
+      {
+        "data": "2026-12-31",
         "preco": 114.03
       }
     ]
@@ -888,10 +888,6 @@
     "ultimo_preco_divulgado": 101.08,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 67.28
-      },
-      {
         "data": "2026-12-02",
         "preco": 67.28
       },
@@ -978,6 +974,10 @@
       {
         "data": "2026-12-30",
         "preco": 101.08
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 101.05
       }
     ]
   },
@@ -985,10 +985,6 @@
     "menor_preco_historico": 57.07,
     "ultimo_preco_divulgado": 73.7,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 87.5
-      },
       {
         "data": "2026-12-02",
         "preco": 87.5
@@ -1084,17 +1080,17 @@
       {
         "data": "2026-12-30",
         "preco": 73.7
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 73.7
       }
     ]
   },
   "box_torre_negra": {
     "menor_preco_historico": 316.24,
-    "ultimo_preco_divulgado": 316.24,
+    "ultimo_preco_divulgado": 340.08,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 424.59
-      },
       {
         "data": "2026-12-02",
         "preco": 424.59
@@ -1194,6 +1190,10 @@
       {
         "data": "2026-12-30",
         "preco": 319.67
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 340.08
       }
     ]
   },
@@ -1626,10 +1626,6 @@
     "ultimo_preco_divulgado": 59.75,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 59.75
-      },
-      {
         "data": "2026-12-02",
         "preco": 62.9
       },
@@ -1727,6 +1723,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 59.75
+      },
+      {
+        "data": "2026-12-31",
         "preco": 59.75
       }
     ]
@@ -2710,10 +2710,6 @@
     "ultimo_preco_divulgado": 64.56,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 62.16
-      },
-      {
         "data": "2026-12-02",
         "preco": 86.35
       },
@@ -2812,6 +2808,10 @@
       {
         "data": "2026-12-30",
         "preco": 66.02
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 66.02
       }
     ]
   },
@@ -2819,10 +2819,6 @@
     "menor_preco_historico": 57.89,
     "ultimo_preco_divulgado": 73.37,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 57.89
-      },
       {
         "data": "2026-12-02",
         "preco": 71.78
@@ -2922,6 +2918,10 @@
       {
         "data": "2026-12-30",
         "preco": 73.37
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 73.37
       }
     ]
   },
@@ -2929,10 +2929,6 @@
     "menor_preco_historico": 196.86,
     "ultimo_preco_divulgado": 259.22,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 285.85
-      },
       {
         "data": "2026-12-02",
         "preco": 285.85
@@ -3035,6 +3031,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 261.16
+      },
+      {
+        "data": "2026-12-31",
         "preco": 261.16
       }
     ]
@@ -3310,10 +3310,6 @@
     "ultimo_preco_divulgado": 49.82,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 49.06
-      },
-      {
         "data": "2026-12-02",
         "preco": 49.06
       },
@@ -3415,6 +3411,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 50.19
+      },
+      {
+        "data": "2026-12-31",
         "preco": 50.19
       }
     ]
@@ -3538,10 +3538,6 @@
     "ultimo_preco_divulgado": 47.08,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 39.8
-      },
-      {
         "data": "2026-12-02",
         "preco": 39.8
       },
@@ -3643,6 +3639,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 47.08
+      },
+      {
+        "data": "2026-12-31",
         "preco": 47.08
       }
     ]
@@ -31314,10 +31314,6 @@
     "ultimo_preco_divulgado": 158.33,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 171.52
-      },
-      {
         "data": "2026-12-02",
         "preco": 171.52
       },
@@ -31424,6 +31420,10 @@
       {
         "data": "2026-12-30",
         "preco": 164.25
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 164.25
       }
     ]
   },
@@ -31431,10 +31431,6 @@
     "menor_preco_historico": 45.89,
     "ultimo_preco_divulgado": 53.6,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 53.6
-      },
       {
         "data": "2026-12-02",
         "preco": 53.6
@@ -31533,6 +31529,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 55.0
+      },
+      {
+        "data": "2026-12-31",
         "preco": 55.0
       }
     ]
@@ -31758,10 +31758,6 @@
     "ultimo_preco_divulgado": 120.13,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 132.9
-      },
-      {
         "data": "2026-12-02",
         "preco": 132.9
       },
@@ -31860,6 +31856,10 @@
       {
         "data": "2026-12-30",
         "preco": 123.77
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 123.77
       }
     ]
   },
@@ -31867,10 +31867,6 @@
     "menor_preco_historico": 59.18,
     "ultimo_preco_divulgado": 64.97,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 68.73
-      },
       {
         "data": "2026-12-02",
         "preco": 68.73
@@ -31969,6 +31965,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 64.97
+      },
+      {
+        "data": "2026-12-31",
         "preco": 64.97
       }
     ]
@@ -32842,10 +32842,6 @@
     "ultimo_preco_divulgado": 83.9,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 83.78
-      },
-      {
         "data": "2026-12-03",
         "preco": 83.78
       },
@@ -32936,6 +32932,10 @@
       {
         "data": "2026-12-30",
         "preco": 83.9
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 83.9
       }
     ]
   },
@@ -32943,10 +32943,6 @@
     "menor_preco_historico": 60.77,
     "ultimo_preco_divulgado": 71.32,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 71.32
-      },
       {
         "data": "2026-12-03",
         "preco": 71.32
@@ -33037,6 +33033,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 71.56
+      },
+      {
+        "data": "2026-12-31",
         "preco": 71.56
       }
     ]
@@ -33258,10 +33258,6 @@
     "ultimo_preco_divulgado": 45.1,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 46.08
-      },
-      {
         "data": "2026-12-02",
         "preco": 46.08
       },
@@ -33363,6 +33359,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 46.43
+      },
+      {
+        "data": "2026-12-31",
         "preco": 46.43
       }
     ]
@@ -33482,10 +33482,6 @@
     "ultimo_preco_divulgado": 99.9,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 44.02
-      },
-      {
         "data": "2026-12-02",
         "preco": 44.02
       },
@@ -33580,6 +33576,10 @@
       {
         "data": "2026-12-30",
         "preco": 85.67
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 85.67
       }
     ]
   },
@@ -33587,10 +33587,6 @@
     "menor_preco_historico": 57.56,
     "ultimo_preco_divulgado": 70.32,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 70.32
-      },
       {
         "data": "2026-12-02",
         "preco": 70.32
@@ -33694,6 +33690,10 @@
       {
         "data": "2026-12-30",
         "preco": 71.38
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 70.35
       }
     ]
   },
@@ -33816,10 +33816,6 @@
     "ultimo_preco_divulgado": 71.38,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 78.23
-      },
-      {
         "data": "2026-12-02",
         "preco": 78.23
       },
@@ -33922,6 +33918,10 @@
       {
         "data": "2026-12-30",
         "preco": 71.38
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 71.38
       }
     ]
   },
@@ -33929,10 +33929,6 @@
     "menor_preco_historico": 54.06,
     "ultimo_preco_divulgado": 88.82,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 88.82
-      },
       {
         "data": "2026-12-02",
         "preco": 88.82
@@ -34032,6 +34028,10 @@
       {
         "data": "2026-12-30",
         "preco": 78.99
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 78.99
       }
     ]
   },
@@ -34039,10 +34039,6 @@
     "menor_preco_historico": 59.92,
     "ultimo_preco_divulgado": 66.38,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 62.69
-      },
       {
         "data": "2026-12-02",
         "preco": 62.69
@@ -34142,6 +34138,10 @@
       {
         "data": "2026-12-30",
         "preco": 66.3
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 66.13
       }
     ]
   },
@@ -34386,10 +34386,6 @@
     "ultimo_preco_divulgado": 59.75,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 59.75
-      },
-      {
         "data": "2026-12-02",
         "preco": 59.75
       },
@@ -34495,6 +34491,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 59.75
+      },
+      {
+        "data": "2026-12-31",
         "preco": 59.75
       }
     ]
@@ -34936,10 +34936,6 @@
     "ultimo_preco_divulgado": 15.52,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 19.0
-      },
-      {
         "data": "2026-12-02",
         "preco": 19.0
       },
@@ -35038,6 +35034,10 @@
       {
         "data": "2026-12-30",
         "preco": 15.52
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 15.52
       }
     ]
   },
@@ -35045,10 +35045,6 @@
     "menor_preco_historico": 55.08,
     "ultimo_preco_divulgado": 71.03,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 71.76
-      },
       {
         "data": "2026-12-02",
         "preco": 71.76
@@ -35148,6 +35144,10 @@
       {
         "data": "2026-12-30",
         "preco": 71.03
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 71.03
       }
     ]
   },
@@ -35155,10 +35155,6 @@
     "menor_preco_historico": 35.24,
     "ultimo_preco_divulgado": 42.19,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 42.19
-      },
       {
         "data": "2026-12-02",
         "preco": 42.19
@@ -35257,6 +35253,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 42.51
+      },
+      {
+        "data": "2026-12-31",
         "preco": 42.51
       }
     ]
@@ -35266,10 +35266,6 @@
     "ultimo_preco_divulgado": 39.44,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 55.64
-      },
-      {
         "data": "2026-12-02",
         "preco": 55.64
       },
@@ -35368,6 +35364,10 @@
       {
         "data": "2026-12-30",
         "preco": 39.44
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 39.44
       }
     ]
   },
@@ -35375,10 +35375,6 @@
     "menor_preco_historico": 10.9,
     "ultimo_preco_divulgado": 10.9,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 24.9
-      },
       {
         "data": "2026-12-02",
         "preco": 24.9
@@ -35470,6 +35466,10 @@
       {
         "data": "2026-12-30",
         "preco": 10.9
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 10.9
       }
     ]
   },
@@ -35477,10 +35477,6 @@
     "menor_preco_historico": 25.54,
     "ultimo_preco_divulgado": 25.54,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 53.05
-      },
       {
         "data": "2026-12-02",
         "preco": 52.88
@@ -35580,6 +35576,10 @@
       {
         "data": "2026-12-30",
         "preco": 25.54
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 25.54
       }
     ]
   },
@@ -35587,10 +35587,6 @@
     "menor_preco_historico": 55.23,
     "ultimo_preco_divulgado": 71.84,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 71.84
-      },
       {
         "data": "2026-12-02",
         "preco": 71.84
@@ -35686,6 +35682,10 @@
       {
         "data": "2026-12-30",
         "preco": 69.66
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 69.66
       }
     ]
   },
@@ -35693,10 +35693,6 @@
     "menor_preco_historico": 32.64,
     "ultimo_preco_divulgado": 36.74,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 36.74
-      },
       {
         "data": "2026-12-02",
         "preco": 36.74
@@ -35783,6 +35779,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 37.02
+      },
+      {
+        "data": "2026-12-31",
         "preco": 37.02
       }
     ]
@@ -35953,12 +35953,8 @@
   },
   "box_h_p_lovecraft_o_panteao_dos_mitos_poster_marcadores_o_panteao_dos_mitos_poster_marcadores": {
     "menor_preco_historico": 35.1,
-    "ultimo_preco_divulgado": 39.01,
+    "ultimo_preco_divulgado": 35.1,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 69.9
-      },
       {
         "data": "2026-12-02",
         "preco": 53.83
@@ -36062,6 +36058,10 @@
       {
         "data": "2026-12-30",
         "preco": 35.1
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 35.1
       }
     ]
   },
@@ -36069,10 +36069,6 @@
     "menor_preco_historico": 32.47,
     "ultimo_preco_divulgado": 46.45,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 43.68
-      },
       {
         "data": "2026-12-02",
         "preco": 43.7
@@ -36176,6 +36172,10 @@
       {
         "data": "2026-12-30",
         "preco": 45.72
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 45.72
       }
     ]
   },
@@ -36183,10 +36183,6 @@
     "menor_preco_historico": 43.9,
     "ultimo_preco_divulgado": 56.9,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 56.9
-      },
       {
         "data": "2026-12-02",
         "preco": 56.9
@@ -36285,6 +36281,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 52.05
+      },
+      {
+        "data": "2026-12-31",
         "preco": 52.05
       }
     ]
@@ -36404,10 +36404,6 @@
     "ultimo_preco_divulgado": 78.9,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 71.15
-      },
-      {
         "data": "2026-12-02",
         "preco": 71.15
       },
@@ -36505,6 +36501,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 74.9
+      },
+      {
+        "data": "2026-12-31",
         "preco": 74.9
       }
     ]
@@ -37874,10 +37874,6 @@
     "ultimo_preco_divulgado": 90.93,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 129.9
-      },
-      {
         "data": "2026-12-02",
         "preco": 129.9
       },
@@ -37971,6 +37967,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 90.93
+      },
+      {
+        "data": "2026-12-31",
         "preco": 90.93
       }
     ]
@@ -38128,10 +38128,6 @@
     "ultimo_preco_divulgado": 73.7,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 87.5
-      },
-      {
         "data": "2026-12-02",
         "preco": 87.5
       },
@@ -38230,6 +38226,10 @@
       {
         "data": "2026-12-30",
         "preco": 73.7
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 73.7
       }
     ]
   },
@@ -38237,10 +38237,6 @@
     "menor_preco_historico": 63.3,
     "ultimo_preco_divulgado": 71.82,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 81.37
-      },
       {
         "data": "2026-12-02",
         "preco": 81.37
@@ -38340,6 +38336,10 @@
       {
         "data": "2026-12-30",
         "preco": 71.82
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 71.82
       }
     ]
   },
@@ -38390,10 +38390,6 @@
     "ultimo_preco_divulgado": 78.37,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 78.99
-      },
-      {
         "data": "2026-12-02",
         "preco": 78.99
       },
@@ -38491,6 +38487,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 78.37
+      },
+      {
+        "data": "2026-12-31",
         "preco": 78.37
       }
     ]
@@ -38500,10 +38500,6 @@
     "ultimo_preco_divulgado": 78.99,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 77.13
-      },
-      {
         "data": "2026-12-02",
         "preco": 77.13
       },
@@ -38601,6 +38597,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 78.99
+      },
+      {
+        "data": "2026-12-31",
         "preco": 78.99
       }
     ]
@@ -38844,10 +38844,6 @@
     "ultimo_preco_divulgado": 444.39,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 444.39
-      },
-      {
         "data": "2026-12-02",
         "preco": 444.39
       },
@@ -38946,6 +38942,10 @@
       {
         "data": "2026-12-30",
         "preco": 444.39
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 444.39
       }
     ]
   },
@@ -38953,10 +38953,6 @@
     "menor_preco_historico": 17.09,
     "ultimo_preco_divulgado": 28.72,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 32.9
-      },
       {
         "data": "2026-12-02",
         "preco": 32.9
@@ -39047,6 +39043,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 28.72
+      },
+      {
+        "data": "2026-12-31",
         "preco": 28.72
       }
     ]
@@ -39166,10 +39166,6 @@
     "ultimo_preco_divulgado": 56.9,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 57.17
-      },
-      {
         "data": "2026-12-02",
         "preco": 57.17
       },
@@ -39260,6 +39256,10 @@
       {
         "data": "2026-12-30",
         "preco": 56.9
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 56.9
       }
     ]
   },
@@ -39267,10 +39267,6 @@
     "menor_preco_historico": 54.05,
     "ultimo_preco_divulgado": 54.05,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 56.9
-      },
       {
         "data": "2026-12-02",
         "preco": 56.9
@@ -39361,6 +39357,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 55.69
+      },
+      {
+        "data": "2026-12-31",
         "preco": 55.69
       }
     ]
@@ -39628,10 +39628,6 @@
     "ultimo_preco_divulgado": 192.75,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 192.75
-      },
-      {
         "data": "2026-12-02",
         "preco": 192.75
       },
@@ -39681,6 +39677,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 196.76
+      },
+      {
+        "data": "2026-12-31",
         "preco": 196.76
       }
     ]
@@ -41192,10 +41192,6 @@
     "ultimo_preco_divulgado": 36.48,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 36.48
-      },
-      {
         "data": "2026-12-02",
         "preco": 36.48
       },
@@ -41290,6 +41286,10 @@
       {
         "data": "2026-12-30",
         "preco": 36.48
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 36.48
       }
     ]
   },
@@ -41297,10 +41297,6 @@
     "menor_preco_historico": 32.14,
     "ultimo_preco_divulgado": 38.4,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 36.48
-      },
       {
         "data": "2026-12-02",
         "preco": 36.48
@@ -41396,6 +41392,10 @@
       {
         "data": "2026-12-30",
         "preco": 36.48
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 36.48
       }
     ]
   },
@@ -41403,10 +41403,6 @@
     "menor_preco_historico": 32.76,
     "ultimo_preco_divulgado": 36.48,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 38.4
-      },
       {
         "data": "2026-12-02",
         "preco": 38.4
@@ -41497,6 +41493,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 36.48
+      },
+      {
+        "data": "2026-12-31",
         "preco": 36.48
       }
     ]
@@ -43124,10 +43124,6 @@
     "ultimo_preco_divulgado": 78.38,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 78.38
-      },
-      {
         "data": "2026-12-02",
         "preco": 78.38
       },
@@ -43209,6 +43205,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 78.38
+      },
+      {
+        "data": "2026-12-31",
         "preco": 78.38
       }
     ]
@@ -43459,6 +43459,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 59.79
+      },
+      {
+        "data": "2026-12-31",
         "preco": 59.79
       }
     ]
@@ -49910,10 +49914,6 @@
     "ultimo_preco_divulgado": 89.9,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 62.93
-      },
-      {
         "data": "2026-12-02",
         "preco": 62.93
       },
@@ -50012,6 +50012,10 @@
       {
         "data": "2026-12-30",
         "preco": 89.9
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 89.9
       }
     ]
   },
@@ -50019,10 +50023,6 @@
     "menor_preco_historico": 62.97,
     "ultimo_preco_divulgado": 66.87,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 67.92
-      },
       {
         "data": "2026-12-02",
         "preco": 68.05
@@ -50118,6 +50118,10 @@
       {
         "data": "2026-12-30",
         "preco": 66.87
+      },
+      {
+        "data": "2026-12-31",
+        "preco": 66.87
       }
     ]
   },
@@ -50125,10 +50129,6 @@
     "menor_preco_historico": 69.0,
     "ultimo_preco_divulgado": 73.15,
     "valores_30_dias": [
-      {
-        "data": "2026-12-01",
-        "preco": 75.08
-      },
       {
         "data": "2026-12-02",
         "preco": 75.08
@@ -50223,6 +50223,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 75.94
+      },
+      {
+        "data": "2026-12-31",
         "preco": 75.94
       }
     ]
@@ -51628,10 +51632,6 @@
     "ultimo_preco_divulgado": 160.22,
     "valores_30_dias": [
       {
-        "data": "2026-12-01",
-        "preco": 136.32
-      },
-      {
         "data": "2026-12-02",
         "preco": 136.32
       },
@@ -51729,6 +51729,10 @@
       },
       {
         "data": "2026-12-30",
+        "preco": 160.22
+      },
+      {
+        "data": "2026-12-31",
         "preco": 160.22
       }
     ]
