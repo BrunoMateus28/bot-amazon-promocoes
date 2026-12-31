@@ -423,7 +423,7 @@
       },
       {
         "data": "2026-12-31",
-        "preco": 38.36
+        "preco": 38.65
       }
     ]
   },
@@ -21927,7 +21927,7 @@
   },
   "tormenta20_livro_basico_versao_economica": {
     "menor_preco_historico": 63.71,
-    "ultimo_preco_divulgado": 76.9,
+    "ultimo_preco_divulgado": 83.2,
     "valores_30_dias": [
       {
         "data": "2026-12-02",
@@ -22027,7 +22027,7 @@
       },
       {
         "data": "2026-12-31",
-        "preco": 79.04
+        "preco": 83.2
       }
     ]
   },
@@ -27533,7 +27533,7 @@
       },
       {
         "data": "2026-12-31",
-        "preco": 61.55
+        "preco": 63.08
       }
     ]
   },
