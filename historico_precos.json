@@ -2283,7 +2283,7 @@
   },
   "o_nome_do_vento": {
     "menor_preco_historico": 51.18,
-    "ultimo_preco_divulgado": 59.75,
+    "ultimo_preco_divulgado": 62.9,
     "valores_30_dias": [
       {
         "data": "2026-12-04",
@@ -2383,7 +2383,7 @@
       },
       {
         "data": "2027-01-01",
-        "preco": 59.75
+        "preco": 62.9
       }
     ]
   },
@@ -7745,7 +7745,7 @@
       },
       {
         "data": "2027-01-01",
-        "preco": 59.75
+        "preco": 60.2
       }
     ]
   },
@@ -9327,7 +9327,7 @@
       },
       {
         "data": "2027-01-01",
-        "preco": 45.12
+        "preco": 45.46
       }
     ]
   },
@@ -11517,7 +11517,7 @@
   },
   "sopro_dos_deuses_os_ancestrais_do_amanha": {
     "menor_preco_historico": 33.89,
-    "ultimo_preco_divulgado": 53.1,
+    "ultimo_preco_divulgado": 55.9,
     "valores_30_dias": [
       {
         "data": "2026-12-03",
@@ -11613,7 +11613,7 @@
       },
       {
         "data": "2027-01-01",
-        "preco": 53.1
+        "preco": 55.9
       }
     ]
   },
@@ -15097,7 +15097,7 @@
   },
   "cenas_de_um_futuro_socialista_uma_distopia_sobre_a_alemanha_escrita_em_1890": {
     "menor_preco_historico": 19.0,
-    "ultimo_preco_divulgado": 20.57,
+    "ultimo_preco_divulgado": 22.86,
     "valores_30_dias": [
       {
         "data": "2026-12-03",
@@ -15205,7 +15205,7 @@
       },
       {
         "data": "2027-01-01",
-        "preco": 20.57
+        "preco": 22.86
       }
     ]
   },
@@ -19059,7 +19059,7 @@
       },
       {
         "data": "2027-01-01",
-        "preco": 56.66
+        "preco": 56.62
       }
     ]
   },
@@ -19689,7 +19689,7 @@
   },
   "o_horror_sobrenatural_em_literatura": {
     "menor_preco_historico": 46.53,
-    "ultimo_preco_divulgado": 49.68,
+    "ultimo_preco_divulgado": 55.2,
     "valores_30_dias": [
       {
         "data": "2026-12-03",
@@ -19789,7 +19789,7 @@
       },
       {
         "data": "2027-01-01",
-        "preco": 49.68
+        "preco": 55.2
       }
     ]
   },
@@ -19895,7 +19895,7 @@
       },
       {
         "data": "2027-01-01",
-        "preco": 68.89
+        "preco": 71.58
       }
     ]
   },
@@ -20289,7 +20289,7 @@
   },
   "colecao_supernatural_edicao_oficial_de_colecionador_box_com_3_livros": {
     "menor_preco_historico": 70.37,
-    "ultimo_preco_divulgado": 189.0,
+    "ultimo_preco_divulgado": 127.38,
     "valores_30_dias": [
       {
         "data": "2026-12-03",
@@ -20393,7 +20393,7 @@
       },
       {
         "data": "2027-01-01",
-        "preco": 131.78
+        "preco": 127.38
       }
     ]
   },
@@ -40327,7 +40327,7 @@
   },
   "kit_cidade_da_lua_crescente": {
     "menor_preco_historico": 69.95,
-    "ultimo_preco_divulgado": 93.0,
+    "ultimo_preco_divulgado": 97.9,
     "valores_30_dias": [
       {
         "data": "2026-12-03",
@@ -40435,7 +40435,7 @@
       },
       {
         "data": "2027-01-01",
-        "preco": 93.0
+        "preco": 97.9
       }
     ]
   },
@@ -47545,7 +47545,7 @@
       },
       {
         "data": "2027-01-01",
-        "preco": 46.74
+        "preco": 46.71
       }
     ]
   },
@@ -48019,7 +48019,7 @@
       },
       {
         "data": "2027-01-01",
-        "preco": 43.41
+        "preco": 46.92
       }
     ]
   },
